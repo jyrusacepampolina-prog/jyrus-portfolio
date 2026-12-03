@@ -23,6 +23,41 @@ npm run build        # production build
 npm run lint
 ```
 
+## Admin Dashboard
+
+The private Admin Dashboard lives at **`/admin`** (redirects to `/admin/login`).
+
+1. Create the administrator account (password is never stored in code):
+
+   ```bash
+   npm run admin:set-password -- "your-strong-password"
+   ```
+
+   Credentials are stored in `data/admin.json` (gitignored) with scrypt-hashed
+   password and a session secret. The login email defaults to
+   `jyrusacepampolina@gmail.com` (configurable via `ADMIN_EMAIL`).
+
+2. Sign in with email + password. Sessions are HMAC-signed, httpOnly cookies
+   (7 days). `/admin/*` is guarded by a Node.js-runtime proxy with full
+   signature verification; every admin API route re-verifies independently.
+
+Dashboard capabilities: overview + storage status, activity management
+(add/edit/reorder/publish/feature, PDF + image uploads), media (portrait,
+background music with title/artist), content editing (profile, about, goals,
+interests, teacher, acknowledgments, dedication, learning-journey entries,
+reflections), archive PDF upload, and JSON backup download / restore.
+Content versioning prevents accidental overwriting of newer data (409 on
+stale saves). Magic-link login becomes available once Supabase credentials
+are configured (Stage 5).
+
+## Data & Storage
+
+- `data/content.json` — the structured portfolio database (versioned)
+- `data/media/` — uploaded files: portrait, music, archive PDF, activity PDFs/images
+- `data/admin.json` — hashed admin credentials (never commit)
+- All of `data/` is gitignored. Back up it and download JSON backups from
+  Settings → Backup & Restore.
+
 ## Environment Variables
 
 ```bash

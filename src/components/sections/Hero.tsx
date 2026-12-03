@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { site } from "@/lib/site";
+import type { Content } from "@/lib/types";
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
@@ -9,7 +9,8 @@ const fade = (delay: number) => ({
   transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
 });
 
-export default function Hero() {
+export default function Hero({ content }: { content: Content }) {
+  const { profile } = content;
   return (
     <section id="home" className="relative flex min-h-screen items-center px-5 pt-28 pb-20 md:px-8">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
@@ -18,31 +19,31 @@ export default function Hero() {
             {...fade(0.1)}
             className="mb-6 text-[11px] font-medium tracking-[0.4em] text-[var(--gold)] uppercase"
           >
-            {site.subject} · S.Y. {site.schoolYear}
+            {profile.subject} · S.Y. {profile.schoolYear}
           </motion.p>
 
           <motion.h1
             {...fade(0.25)}
             className="font-display text-5xl leading-[1.05] text-[var(--foreground)] sm:text-6xl lg:text-7xl"
           >
-            {site.fullName}
+            {profile.fullName}
           </motion.h1>
 
           <motion.div {...fade(0.4)} className="mt-6 space-y-2">
             <p className="text-sm font-medium tracking-[0.25em] text-[var(--foreground)] uppercase">
-              {site.gradeSection}
+              {profile.gradeSection}
             </p>
             <p className="text-sm tracking-[0.15em] text-[var(--muted)] uppercase">
-              {site.school}
+              {profile.school}
             </p>
           </motion.div>
 
           <motion.div {...fade(0.55)} className="mt-10">
             <p className="font-serif text-2xl font-light text-[var(--gold-soft)] italic md:text-3xl">
-              &ldquo;{site.tagline}&rdquo;
+              &ldquo;{profile.tagline}&rdquo;
             </p>
             <p className="mt-3 font-serif text-base italic text-[var(--muted)]">
-              {site.filipinoTagline}
+              {profile.filipinoTagline}
             </p>
           </motion.div>
 
@@ -83,27 +84,35 @@ export default function Hero() {
             aria-hidden
             className="absolute -inset-6 rounded-[2rem] opacity-60 blur-2xl"
             style={{
-              background:
-                "radial-gradient(ellipse at center, var(--glow), transparent 70%)",
+              background: "radial-gradient(ellipse at center, var(--glow), transparent 70%)",
             }}
           />
           <div className="animate-float-slow relative overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)]">
-            <div
-              className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-4 text-center"
-              style={{
-                background:
-                  "linear-gradient(160deg, var(--surface) 0%, var(--background-elevated) 100%)",
-              }}
-            >
-              <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--gold-dim)] font-display text-3xl tracking-[0.2em] text-[var(--gold)]">
-                {site.initials}
-              </span>
-              <p className="px-8 font-serif text-sm italic text-[var(--muted)]">
-                Portrait space reserved.
-                <br />
-                Ang larawan ay idadagdag ng may-akda.
-              </p>
-            </div>
+            {profile.portrait ? (
+              <img
+                src={`/api/media/${profile.portrait}`}
+                alt={`Portrait of ${profile.fullName}`}
+                className="aspect-[4/5] w-full object-cover object-top"
+                loading="eager"
+              />
+            ) : (
+              <div
+                className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-4 text-center"
+                style={{
+                  background:
+                    "linear-gradient(160deg, var(--surface) 0%, var(--background-elevated) 100%)",
+                }}
+              >
+                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--gold-dim)] font-display text-3xl tracking-[0.2em] text-[var(--gold)]">
+                  JP
+                </span>
+                <p className="px-8 font-serif text-sm italic text-[var(--muted)]">
+                  Portrait space reserved.
+                  <br />
+                  Ang larawan ay idadagdag ng may-akda.
+                </p>
+              </div>
+            )}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 rounded-[1.75rem]"

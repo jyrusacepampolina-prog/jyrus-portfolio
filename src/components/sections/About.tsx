@@ -1,8 +1,9 @@
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/sections/SectionHeading";
-import { site } from "@/lib/site";
+import type { Content } from "@/lib/types";
 
-export default function About() {
+export default function About({ content }: { content: Content }) {
+  const { profile } = content;
   return (
     <section id="about" className="relative px-5 py-28 md:px-8">
       <div className="mx-auto max-w-6xl">
@@ -15,17 +16,17 @@ export default function About() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal delay={0.1}>
             <p className="font-serif text-xl leading-relaxed font-light text-[var(--foreground)] md:text-2xl">
-              {site.aboutIntro}
+              {profile.aboutIntro}
             </p>
             <div className="hairline my-10 w-full max-w-sm" />
             <h3 className="mb-4 text-[11px] font-medium tracking-[0.3em] text-[var(--gold)] uppercase">
               Mga Layunin
             </h3>
-            <p className="max-w-2xl leading-relaxed text-[var(--muted)]">{site.goals}</p>
+            <p className="max-w-2xl leading-relaxed text-[var(--muted)]">{profile.goals}</p>
           </Reveal>
 
           <div className="space-y-4">
-            {site.interests.map((interest, i) => (
+            {profile.interests.map((interest, i) => (
               <Reveal key={interest.title} delay={0.15 + i * 0.1}>
                 <div className="card-sheen glass-card group rounded-2xl p-6 transition-colors duration-500 hover:border-[var(--gold-dim)]">
                   <div className="flex items-center gap-4">

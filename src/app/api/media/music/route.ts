@@ -1,52 +1,44 @@
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
-
-const MEDIA_DIR = join(process.cwd(), "data", "media");
-const FORMATS = ["music.mp3", "music.wav", "music.ogg", "music.m4a"] as const;
-
-function findTrack(): string | null {
-  for (const name of FORMATS) {
-    const p = join(MEDIA_DIR, name);
-    if (existsSync(p)) return p;
-  }
-  return null;
-}
-
-function readMeta(): { title: string; artist: string } {
-  const p = join(MEDIA_DIR, "music.json");
-  try {
-    if (existsSync(p)) {
-      const raw = JSON.parse(readFileSync(p, "utf-8"));
-      return { title: raw.title || "Portfolio Theme", artist: raw.artist || "" };
-    }
-  } catch {}
-  return { title: "Portfolio Theme", artist: "" };
-}
+import { MEDIA_DIR, readContent } from "@/lib/db";
 
 export async function HEAD() {
-  const track = findTrack();
-  if (!track) return new NextResponse(null, { status: 404 });
-  const meta = readMeta();
+  const content = readContent();
+  if (!content.music.file || !existsSync(join(MEDIA_DIR, content.music.file))) {
+    return new NextResponse(null, { status: 404 });
+  }
   return new NextResponse(null, {
     status: 200,
     headers: {
-      "x-track-title": meta.title,
-      "x-track-artist": meta.artist,
-      "content-type": "audio/mpeg",
+      "x-track-title": content.music.title,
+      "x-track-artist": content.music.artist,
     },
   });
 }
 
 export async function GET() {
-  const track = findTrack();
-  if (!track) return NextResponse.json({ error: "Music not configured" }, { status: 404 });
-  const stat = statSync(track);
-  const stream = Readable.toWeb(createReadStream(track)) as unknown as ReadableStream;
+  const content = readContent();
+  if (!content.music.file) {
+    return NextResponse.json({ error: "Music not configured" }, { status: 404 });
+  }
+  const path = join(MEDIA_DIR, content.music.file);
+  if (!existsSync(path)) {
+    return NextResponse.json({ error: "Music file is missing" }, { status: 404 });
+  }
+  const ext = content.music.file.split(".").pop() || "mp3";
+  const types: Record<string, string> = {
+    mp3: "audio/mpeg",
+    wav: "audio/wav",
+    ogg: "audio/ogg",
+    m4a: "audio/mp4",
+  };
+  const stat = statSync(path);
+  const stream = Readable.toWeb(createReadStream(path)) as unknown as ReadableStream;
   return new NextResponse(stream, {
     headers: {
-      "content-type": track.endsWith(".wav") ? "audio/wav" : "audio/mpeg",
+      "content-type": types[ext] || "audio/mpeg",
       "content-length": String(stat.size),
       "cache-control": "private, max-age=3600",
     },

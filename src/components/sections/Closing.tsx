@@ -8,8 +8,7 @@ export default function Closing() {
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 100%, var(--glow), transparent 70%)",
+          background: "radial-gradient(ellipse 60% 50% at 50% 100%, var(--glow), transparent 70%)",
         }}
       />
       <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
