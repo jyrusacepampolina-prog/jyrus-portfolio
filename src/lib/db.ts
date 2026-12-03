@@ -86,8 +86,20 @@ export function readContent(): Content {
   }
 }
 
+export function ensureDirs(): void {
+  try {
+    if (!existsSync(MEDIA_DIR)) {
+      mkdirSync(MEDIA_DIR, { recursive: true });
+    }
+  } catch {
+    throw new Error(
+      `Data directory is not writable: ${DATA_DIR}. Set JP_DATA_DIR to a writable path (e.g. /tmp/data on Vercel).`
+    );
+  }
+}
+
 export function writeContent(content: Content): void {
-  mkdirSync(DATA_DIR, { recursive: true });
+  ensureDirs();
   const updated: Content = { ...content, updatedAt: new Date().toISOString() };
   const tmp = `${CONTENT_FILE}.tmp`;
   writeFileSync(tmp, JSON.stringify(updated, null, 2), "utf-8");
@@ -102,8 +114,4 @@ export function publishedActivities(content: Content): Activity[] {
 
 export function newId(): string {
   return `a${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-}
-
-if (!existsSync(MEDIA_DIR)) {
-  mkdirSync(MEDIA_DIR, { recursive: true });
 }

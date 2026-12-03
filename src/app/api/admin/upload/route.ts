@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/request-auth";
-import { MEDIA_DIR, readContent, writeContent } from "@/lib/db";
+import { MEDIA_DIR, ensureDirs, readContent, writeContent } from "@/lib/db";
 
 const MAX_SIZE = 50 * 1024 * 1024;
 
@@ -45,6 +45,7 @@ export async function POST(request: Request) {
     : `${kind}-${Date.now().toString(36)}`;
   const filename = `${base}.${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+  ensureDirs();
   await writeFile(join(MEDIA_DIR, filename), buffer);
 
   const content = readContent();

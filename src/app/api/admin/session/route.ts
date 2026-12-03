@@ -8,6 +8,6 @@ export async function GET() {
   return NextResponse.json({
     authenticated: authed,
     initialized: Boolean(admin),
-    email: admin?.email ?? null,
+    email: authed ? admin?.email ?? null : null,
   });
 }

@@ -55,8 +55,13 @@ are configured (Stage 5).
 - `data/content.json` — the structured portfolio database (versioned)
 - `data/media/` — uploaded files: portrait, music, archive PDF, activity PDFs/images
 - `data/admin.json` — hashed admin credentials (never commit)
-- All of `data/` is gitignored. Back up it and download JSON backups from
+- All of `data/` is gitignored. Back it up and download JSON backups from
   Settings → Backup & Restore.
+- The storage root is configurable via `JP_DATA_DIR`. On serverless hosting
+  (Vercel) the project filesystem is **read-only**, so set
+  `JP_DATA_DIR=/tmp/data` there — and note that `/tmp` is **ephemeral**:
+  uploads and content edits reset on every redeploy/instance. For durable
+  cloud persistence, connect a free Supabase project (Stage 5 path).
 
 ## Environment Variables
 
@@ -97,10 +102,16 @@ data/
 3. Add environment variables from `.env.example` in Project Settings.
 4. Deploy.
 
+5. Set `JP_DATA_DIR=/tmp/data` in Vercel environment variables (the deployed
+   filesystem is read-only; see Data & Storage above).
+
 Notes: free-tier storage/bandwidth is **not** unlimited; large media (music,
-PDF) counts against limits. The site uses `noindex` metadata and a
-`robots.txt` that blocks all crawlers. An unlisted URL is **not** the same as
-password protection — the Admin Dashboard provides the actual access control.
+PDF) counts against limits. On Vercel's free tier, dashboard edits/uploads
+live in `/tmp` and **reset on redeploy** — download a JSON backup after each
+editing session and re-upload media, or wire Supabase for durable storage.
+The site uses `noindex` metadata and a `robots.txt` that blocks all crawlers.
+An unlisted URL is **not** the same as password protection — the Admin
+Dashboard provides the actual access control.
 
 ## Backup & Restore
 
@@ -108,10 +119,12 @@ password protection — the Admin Dashboard provides the actual access control.
 - Media files → local `data/media/` directory and/or Supabase Storage.
 - Backups are manual exports; browser storage is never treated as a backup.
 
-## Remaining Tasks (awaiting user assets)
+## Remaining Tasks (awaiting user assets / access)
 
-- [ ] Compiled portfolio PDF → extract activity inventory (with approval) → build gallery
-- [ ] Personal portrait photo → hero section
+- [ ] Compiled portfolio PDF → extract activity inventory (with approval) → populate gallery
+- [ ] Personal portrait photo → hero section (upload via Dashboard → Media)
 - [ ] Background music file (MP3/WAV) + track title/artist (optional)
-- [ ] Supabase project credentials → Stage 5 admin dashboard
-- [ ] GitHub repository for deployment
+- [ ] Supabase project credentials → durable cloud storage + magic-link login (optional)
+- [ ] GitHub write access for the session token → push the finished source
+      (repo `jyrusacepampolina-prog/jyrus-portfolio` exists; pushes currently
+      return 403 because the token is read-only)
