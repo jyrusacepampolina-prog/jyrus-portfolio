@@ -79,7 +79,11 @@ export default function JourneyReflections({ content }: { content: Content }) {
             <div className="grid gap-6 md:grid-cols-2">
               {content.reflections.entries.map((entry, i) => (
                 <Reveal key={entry.id} delay={i * 0.08}>
-                  <div className="card-sheen glass-card h-full rounded-3xl p-8">
+                  <div
+                    className={`card-sheen glass-card h-full rounded-3xl p-8 ${
+                      content.reflections.entries.length === 1 ? "md:col-span-2" : ""
+                    }`}
+                  >
                     <h3 className="font-serif text-2xl font-light text-[var(--gold-soft)]">
                       {entry.title}
                     </h3>

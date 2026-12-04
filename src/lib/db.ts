@@ -44,7 +44,29 @@ function defaultContent(): Content {
     },
     reflections: {
       intro: "Mga personal na realisasyon at pananaw mula sa pag-aaral.",
-      entries: [],
+      entries: [
+        {
+          id: "ref-piling-larang",
+          title: "My Reflection on Piling Larang",
+          body: `“Learning is not only about discovering new knowledge, but also about discovering what we are capable of expressing.”
+
+Throughout our journey sa Piling Larang, marami akong natutunan tungkol sa kahalagahan ng wika, pagsusulat, at pagpapahayag ng ating mga saloobin. Dito ko mas naunawaan na ang wika ay hindi lamang ginagamit para makipagkomunikasyon, kundi isa rin itong paraan upang maibahagi natin ang ating mga ideya, karanasan, at damdamin sa ibang tao.
+
+Sa simula, may mga activities at lessons na nahirapan akong gawin, especially when it came to organizing my thoughts, choosing the right words, and expressing my ideas through writing. May mga pagkakataon din na hindi ko alam kung paano sisimulan o kung paano ko maipapahayag nang maayos ang gusto kong sabihin. However, as we continued with our lessons, I gradually learned that writing is not about using complicated words. It is about delivering a meaningful message that other people can understand.
+
+One of the most important lessons I learned is that every word has its own purpose. Sa bawat sanaysay na ginagawa natin, bawat ideyang ibinabahagi, at bawat gawaing tinatapos, may pagkakataon tayong mas makilala ang ating sarili at mas mahasa ang ating kakayahan. I realized that making mistakes is part of learning, and improvement does not happen overnight.
+
+As the saying goes, “A journey of a thousand miles begins with a single step.” Para sa akin, bawat activity at challenge na pinagdaanan natin sa subject na ito ay isang hakbang tungo sa pagiging mas mahusay na manunulat at tagapagpahayag. Hindi man naging madali ang lahat, bawat karanasan ay may naituro sa akin.
+
+Higit sa lahat, mas natutunan kong pahalagahan ang wikang Filipino. Bilang mga Pilipino, mahalagang hindi natin makalimutan ang sariling wika dahil bahagi ito ng ating kultura, pagkakakilanlan, at kasaysayan. Hindi lamang ito isang subject na kailangan nating ipasa, kundi isang mahalagang bahagi ng kung sino tayo bilang mamamayan ng ating bansa.
+
+Looking back, masasabi kong ang Piling Larang ay hindi lamang tungkol sa pagsusulat at paggawa ng mga academic activities. It also taught me to become more thoughtful, creative, and confident in expressing my ideas. Maaaring marami pa akong kailangang matutunan at pagbutihin, pero alam kong may mga bagay akong dadalhin mula sa subject na ito.
+
+As I end this journey, I want to remember one simple saying: “Hindi kailangang maging perpekto ang bawat salitang isinusulat, ang mahalaga ay may katotohanan at kahulugang nais itong ipahayag.”
+
+Sa huli, natutunan ko na ang bawat salita ay may kakayahang magbigay ng kahulugan, magbahagi ng karanasan, at mag-iwan ng aral. And perhaps, that is one of the greatest things Piling Larang has taught me—not just how to write, but how to give meaning to the words I express.`,
+        },
+      ],
     },
     acknowledgments: {
       teacherMessage:
