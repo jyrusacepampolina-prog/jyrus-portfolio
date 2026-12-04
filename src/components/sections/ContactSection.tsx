@@ -58,17 +58,17 @@ function SocialRow({ social }: { social: SocialLink }) {
       href={social.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-3.5 rounded-xl border border-[#eeeef1] bg-[#fbfafb] px-4 py-3 transition-all duration-200 hover:border-[rgba(53,101,240,0.4)] hover:shadow-[0_10px_24px_-16px_rgba(53,101,240,0.5)]"
+      className="group flex items-center gap-3.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3 transition-all duration-200 hover:border-[rgba(53,101,240,0.4)] hover:shadow-[0_10px_24px_-16px_rgba(53,101,240,0.5)]"
     >
       <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[rgba(53,101,240,0.09)] text-[var(--accent)]">
         <PlatformIcon platform={social.platform} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-[#292929]">{social.platform}</span>
-        <span className="block truncate text-xs text-[#737373]">{social.handle}</span>
+        <span className="block text-sm font-semibold text-[var(--fg)]">{social.platform}</span>
+        <span className="block truncate text-xs text-[var(--fg-muted)]">{social.handle}</span>
       </span>
       <svg
-        className="flex-none text-[#c4c4c9] transition-colors group-hover:text-[var(--accent)]"
+        className="flex-none text-[var(--fg-soft)] transition-colors group-hover:text-[var(--accent)]"
         width="14"
         height="14"
         viewBox="0 0 24 24"
@@ -93,8 +93,8 @@ export default function ContactSection({ content }: { content: Content }) {
       <div className="grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full">
         <section aria-label="Social connections" className="card-light h-full p-8">
-          <h3 className="text-2xl font-bold text-[#292929]">Let&rsquo;s Connect</h3>
-          <p className="mt-2 text-sm text-[#737373]">
+          <h3 className="text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>
+          <p className="mt-2 text-sm text-[var(--fg-muted)]">
             Find me on these platforms, or send a message by email.
           </p>
 
@@ -116,11 +116,11 @@ export default function ContactSection({ content }: { content: Content }) {
             </svg>
             Contact Me
           </a>
-          <p className="mt-2 text-[11px] text-[#9c9ca1]">
+          <p className="mt-2 text-[11px] text-[var(--fg-soft)]">
             Opens your email app — the address stays private.
           </p>
 
-          <div className="mt-7 overflow-hidden rounded-xl border border-[#eeeef1]">
+          <div className="mt-7 overflow-hidden rounded-xl border border-[var(--surface-border)]">
             <img
               src={profile.portrait ? `/api/media/${profile.portrait}` : "/portrait-default.jpeg"}
               alt={`Portrait of ${profile.fullName}`}
@@ -133,7 +133,7 @@ export default function ContactSection({ content }: { content: Content }) {
         <Reveal className="h-full" delay={0.12}>
         <section aria-label="Visitor comments" className="card-light h-full p-8">
           <div className="flex items-baseline justify-between">
-            <h3 className="text-2xl font-bold text-[#292929]">Comments</h3>
+            <h3 className="text-2xl font-bold text-[var(--fg)]">Comments</h3>
             {testimonials.length > 0 && (
               <span className="rounded-full bg-[rgba(53,101,240,0.08)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
                 {testimonials.length}
@@ -142,12 +142,12 @@ export default function ContactSection({ content }: { content: Content }) {
           </div>
 
           {testimonials.length === 0 ? (
-            <p className="mt-8 text-sm leading-relaxed text-[#9c9ca1]">
+            <p className="mt-8 text-sm leading-relaxed text-[var(--fg-soft)]">
               Messages from classmates, teachers, and visitors will appear here
               once added through the dashboard.
             </p>
           ) : (
-            <ul className="mt-4 max-h-[560px] divide-y divide-[#eeeef1] overflow-y-auto pr-1">
+            <ul className="mt-4 max-h-[560px] divide-y divide-[var(--surface-border)] overflow-y-auto pr-1">
               {testimonials.map((testimonial) => (
                 <li key={testimonial.id} className="flex gap-3.5 py-5 first:pt-2">
                   <span
@@ -158,14 +158,14 @@ export default function ContactSection({ content }: { content: Content }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="truncate text-sm font-bold text-[#292929]">
+                      <p className="truncate text-sm font-bold text-[var(--fg)]">
                         {testimonial.name}
                       </p>
-                      <span className="flex-none text-[11px] text-[#9c9ca1]">
+                      <span className="flex-none text-[11px] text-[var(--fg-soft)]">
                         {testimonial.date}
                       </span>
                     </div>
-                    <p className="mt-1 text-[13px] leading-relaxed text-[#56565c]">
+                    <p className="mt-1 text-[13px] leading-relaxed text-[var(--fg-muted)]">
                       {testimonial.text}
                     </p>
                   </div>
@@ -177,7 +177,7 @@ export default function ContactSection({ content }: { content: Content }) {
         </Reveal>
       </div>
 
-      <p className="mt-16 text-center text-xs text-[#9c9ca1]">
+      <p className="mt-16 text-center text-xs text-[var(--fg-soft)]">
         {contact.footerText ||
           `© ${new Date().getFullYear()} ${profile.fullName}. All Rights Reserved.`}
       </p>

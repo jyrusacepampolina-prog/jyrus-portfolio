@@ -27,13 +27,13 @@ function Timeline({
 }) {
   return (
     <div>
-      <h3 className="text-xl font-bold text-white">{title}</h3>
+      <h3 className="text-xl font-bold text-[var(--fg)]">{title}</h3>
       <div className="relative mt-7 space-y-9 pl-1">
         {entries.length === 0 ? (
-          <p className="relative pl-10 text-sm leading-relaxed text-white/45">
+          <p className="relative pl-10 text-sm leading-relaxed text-[var(--fg-soft)]">
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-[#12204a] text-[10px] font-bold text-white/50"
+              className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--surface-border)] bg-[var(--surface-strong)] text-[10px] font-bold text-[var(--fg-soft)]"
             >
               1
             </span>
@@ -47,7 +47,7 @@ function Timeline({
                 {index < entries.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-[11px] top-8 h-[calc(100%-0.5rem)] w-px bg-white/15"
+                    className="absolute left-[11px] top-8 h-[calc(100%-0.5rem)] w-px bg-[var(--surface-border)]"
                   />
                 )}
                 <div className="flex items-start gap-4">
@@ -55,8 +55,8 @@ function Timeline({
                     aria-hidden="true"
                     className={`relative z-10 mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full text-[10px] font-bold ${
                       current
-                        ? "bg-white text-[#050b19]"
-                        : "border border-white/15 bg-[#12204a] text-white/60"
+                        ? "bg-[var(--fg)] text-[var(--section-bg)]"
+                        : "border border-[var(--surface-border)] bg-[var(--surface-strong)] text-[var(--fg-muted)]"
                     }`}
                   >
                     {index + 1}
@@ -65,22 +65,22 @@ function Timeline({
                     <img
                       src={`/api/media/${entry.logo}`}
                       alt=""
-                      className="h-10 w-10 flex-none rounded-lg border border-white/10 object-cover"
+                      className="h-10 w-10 flex-none rounded-lg border border-[var(--surface-border)] object-cover"
                     />
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-xs font-bold text-[var(--accent-soft)]"
+                      className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] text-xs font-bold text-[var(--accent-soft)]"
                     >
                       {entry.primary.slice(0, 2).toUpperCase()}
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h4 className="text-[15px] font-semibold leading-snug text-white">
+                      <h4 className="text-[15px] font-semibold leading-snug text-[var(--fg)]">
                         {entry.primary}
                       </h4>
-                      <span className="flex-none text-[11px] font-medium text-white/45">
+                      <span className="flex-none text-[11px] font-medium text-[var(--fg-soft)]">
                         {entry.range}
                       </span>
                     </div>
@@ -88,7 +88,7 @@ function Timeline({
                       {entry.secondary}
                     </p>
                     {entry.description ? (
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-white/50">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--fg-soft)]">
                         {entry.description}
                       </p>
                     ) : null}
@@ -109,7 +109,7 @@ export default function AboutIntro({ content }: { content: Content }) {
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-24 pt-28">
       <Reveal>
-        <h2 className="text-center text-[40px] font-extrabold leading-tight text-white sm:text-[44px]">
+        <h2 className="text-center text-[40px] font-extrabold leading-tight text-[var(--fg)] sm:text-[44px]">
           About Me
         </h2>
       </Reveal>
@@ -119,7 +119,7 @@ export default function AboutIntro({ content }: { content: Content }) {
           <div>
           <h3 className="text-[44px] font-extrabold leading-[1.08] tracking-tight sm:text-[50px]">
             <span className="text-[var(--accent-soft)]">Hi, I&rsquo;m</span>
-            <span className="mt-1 block text-white">{profile.fullName}</span>
+            <span className="mt-1 block text-[var(--fg)]">{profile.fullName}</span>
           </h3>
           <a
             href={content.archive.pdf ? `/api/media/${content.archive.pdf}` : "#archive"}
@@ -154,11 +154,11 @@ export default function AboutIntro({ content }: { content: Content }) {
 
         <Reveal className="order-3" delay={0.25}>
           <div>
-          <p className="text-[15px] leading-[1.85] text-white/70">{profile.aboutIntro}</p>
-          <p className="mt-5 text-[15px] leading-[1.85] text-white/70">{profile.goals}</p>
+          <p className="text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.aboutIntro}</p>
+          <p className="mt-5 text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.goals}</p>
           <ul className="mt-6 space-y-2.5">
             {profile.interests.map((interest) => (
-              <li key={interest.title} className="flex items-center gap-3 text-[13px] font-medium text-white/80">
+              <li key={interest.title} className="flex items-center gap-3 text-[13px] font-medium text-[var(--fg-muted)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 {interest.title}
               </li>

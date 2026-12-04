@@ -77,11 +77,11 @@ export default function FolderCards({ content }: { content: Content }) {
         >
           <span
             aria-hidden="true"
-            className="absolute left-3 top-0 z-0 h-10 w-16 rounded-t-xl border border-b-0 border-white/10 bg-white/5"
+            className="absolute left-3 top-0 z-0 h-10 w-16 rounded-t-xl border border-b-0 border-[var(--surface-border)] bg-[var(--surface-bg)]"
           />
           <div
             aria-hidden="true"
-            className="absolute -top-5 left-8 z-10 flex h-14 w-24 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#0d1730] shadow-lg shadow-black/40 transition-transform duration-300 group-hover:-translate-y-1"
+            className="absolute -top-5 left-8 z-10 flex h-14 w-24 items-center justify-center overflow-hidden rounded-lg border border-[var(--surface-border)] bg-[var(--surface-strong)] shadow-lg shadow-black/40 transition-transform duration-300 group-hover:-translate-y-1"
           >
             {card.previews[0] ? (
               <img
@@ -90,14 +90,14 @@ export default function FolderCards({ content }: { content: Content }) {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="topo-dark flex h-full w-full items-center justify-center text-xs font-bold text-white/30">
+              <span className="topo-section flex h-full w-full items-center justify-center text-xs font-bold text-[var(--fg-faint)]">
                 {String(card.count || 0).padStart(2, "0")}
               </span>
             )}
           </div>
           <div
             aria-hidden="true"
-            className="absolute -top-3 left-20 z-20 hidden h-12 w-20 rotate-6 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#13204a] shadow-lg shadow-black/40 sm:flex"
+            className="absolute -top-3 left-20 z-20 hidden h-12 w-20 rotate-6 items-center justify-center overflow-hidden rounded-lg border border-[var(--surface-border)] bg-[var(--surface-strong)] shadow-lg shadow-black/40 sm:flex"
           >
             {card.previews[1] ? (
               <img
@@ -106,30 +106,30 @@ export default function FolderCards({ content }: { content: Content }) {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="topo-dark flex h-full w-full items-center justify-center text-[10px] font-bold text-white/25">
+              <span className="topo-section flex h-full w-full items-center justify-center text-[10px] font-bold text-[var(--fg-faint)]">
                 +
               </span>
             )}
           </div>
 
-          <div className="relative z-30 mt-8 h-[120px] rounded-b-2xl rounded-tr-lg border border-white/13 bg-white/[0.07] p-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md">
+          <div className="relative z-30 mt-8 h-[120px] rounded-b-2xl rounded-tr-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] p-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md">
             <div className="flex h-full flex-col justify-end">
               <div className="flex items-end justify-between gap-2">
                 <div>
-                  <p className="text-3xl font-extrabold leading-none text-white">
+                  <p className="text-3xl font-extrabold leading-none text-[var(--fg)]">
                     <AnimatedNumber value={card.count} />
                   </p>
-                  <p className="mt-1.5 text-xs font-semibold text-white/65">
+                  <p className="mt-1.5 text-xs font-semibold text-[var(--fg-muted)]">
                     {card.label}
                   </p>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="flex h-7 w-7 flex-none items-center justify-center gap-[3px] rounded-lg border border-white/10 bg-white/[0.08] transition-colors duration-200 group-hover:border-white/25"
+                  className="flex h-7 w-7 flex-none items-center justify-center gap-[3px] rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] transition-colors duration-200 group-hover:border-[var(--accent-dim)]"
                 >
-                  <span className="h-0.5 w-0.5 rounded-full bg-white/70" />
-                  <span className="h-0.5 w-0.5 rounded-full bg-white/70" />
-                  <span className="h-0.5 w-0.5 rounded-full bg-white/70" />
+                  <span className="h-0.5 w-0.5 rounded-full bg-[var(--fg-muted)]" />
+                  <span className="h-0.5 w-0.5 rounded-full bg-[var(--fg-muted)]" />
+                  <span className="h-0.5 w-0.5 rounded-full bg-[var(--fg-muted)]" />
                 </span>
               </div>
             </div>

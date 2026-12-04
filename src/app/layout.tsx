@@ -3,6 +3,8 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import MusicPlayer from "@/components/MusicPlayer";
+import ThemeProvider from "@/components/ThemeProvider";
+import ScrollProgress from "@/components/ScrollProgress";
 import { site } from "@/lib/site";
 
 const poppins = Poppins({
@@ -48,9 +50,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <main className="relative z-10 flex-1">{children}</main>
-        <MusicPlayer />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("jp-theme")==="light"){document.documentElement.classList.add("theme-light");document.documentElement.style.colorScheme="light"}}catch(e){}',
+          }}
+        />
+        <ThemeProvider>
+          <ScrollProgress />
+          <Navbar />
+          <main className="relative z-10 flex-1">{children}</main>
+          <MusicPlayer />
+        </ThemeProvider>
       </body>
     </html>
   );

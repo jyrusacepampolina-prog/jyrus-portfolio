@@ -58,7 +58,7 @@ async function HomeSections() {
         </PhotoBackdrop>
       </div>
 
-      <div id="portfolio" className="topo-light theme-light">
+      <div id="portfolio" className="topo-section">
         <PortfolioClient
           activities={published}
           certificates={content.certificates}
@@ -66,7 +66,7 @@ async function HomeSections() {
         />
       </div>
 
-      <div id="contact" className="topo-light theme-light">
+      <div id="contact" className="topo-section">
         <ContactSection content={content} />
       </div>
     </>

@@ -21,8 +21,23 @@
   --gold: #3565f0;
   --gold-soft: #5b85f5;
   --gold-dim: rgba(53, 101, 240, 0.35);
+
+  --section-bg: #050b19;
+  --topo-image: url("/topo-dark.svg");
+  --fg: #ffffff;
+  --fg-muted: rgba(255, 255, 255, 0.72);
+  --fg-soft: rgba(255, 255, 255, 0.5);
+  --fg-faint: rgba(255, 255, 255, 0.3);
+  --surface-bg: rgba(255, 255, 255, 0.07);
+  --surface-border: rgba(255, 255, 255, 0.13);
+  --surface-strong: #0d1730;
+  --backdrop-overlay: rgba(5, 11, 25, 0.84);
+  --nav-bg: rgba(5, 11, 25, 0.72);
+  --nav-fg: rgba(255, 255, 255, 0.78);
+  --nav-border: rgba(255, 255, 255, 0.1);
 }
 
+html.theme-light,
 .theme-light {
   --background: #fbfafb;
   --background-elevated: #ffffff;
@@ -43,6 +58,20 @@
   --gold: #3565f0;
   --gold-soft: #5b85f5;
   --gold-dim: rgba(53, 101, 240, 0.3);
+
+  --section-bg: #fbfafb;
+  --topo-image: url("/topo-light.svg");
+  --fg: #292929;
+  --fg-muted: #56565c;
+  --fg-soft: #8a8a90;
+  --fg-faint: #b6b6bc;
+  --surface-bg: #ffffff;
+  --surface-border: #eeeef1;
+  --surface-strong: #f0f0f4;
+  --backdrop-overlay: rgba(251, 250, 251, 0.9);
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --nav-fg: #292929;
+  --nav-border: rgba(0, 0, 0, 0.06);
 }
 
 @theme inline {
@@ -111,16 +140,25 @@ body {
   background-color: var(--background-section);
 }
 
-.topo-dark {
-  background-color: var(--background-section);
-  background-image: url("/topo-dark.svg");
+.topo-dark,
+.topo-light,
+.topo-section {
+  background-color: var(--section-bg);
+  background-image: var(--topo-image);
   background-size: 900px 900px;
 }
 
-.topo-light {
-  background-color: #fbfafb;
-  background-image: url("/topo-light.svg");
-  background-size: 900px 900px;
+body,
+.topo-dark,
+.topo-light,
+.topo-section,
+.section-dark,
+.card-light,
+.glass-card {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease;
 }
 
 .hairline {
@@ -201,8 +239,8 @@ body {
 }
 
 .card-light {
-  background: #ffffff;
-  border: 1px solid #eeeef1;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
   border-radius: 1rem;
   box-shadow: 0 18px 44px -26px rgba(41, 41, 41, 0.28);
 }
@@ -227,6 +265,19 @@ body {
     animation: none;
     transition: none;
   }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-zoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes float-slow {
@@ -259,7 +310,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
-  .animate-pulse-glow {
+  .animate-pulse-glow,
+  .animate-hero-zoom {
     animation: none;
   }
 }

@@ -73,7 +73,7 @@ function EmptyState({ note }: { note: string }) {
           <path d="M12 5v14m-7-7h14" />
         </svg>
       </span>
-      <p className="mt-3 text-[13px] leading-relaxed text-[#9c9ca1]">{note}</p>
+      <p className="mt-3 text-[13px] leading-relaxed text-[var(--fg-soft)]">{note}</p>
     </div>
   );
 }
@@ -187,14 +187,14 @@ export default function PortfolioClient({
 
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-28 pt-24">
-      <h2 className="text-center text-[36px] font-extrabold text-[#292929] sm:text-[40px]">
+      <h2 className="text-center text-[36px] font-extrabold text-[var(--fg)] sm:text-[40px]">
         Portfolio
       </h2>
 
       <div
         role="tablist"
         aria-label="Portfolio categories"
-        className="mx-auto mt-10 grid w-full max-w-[540px] grid-cols-3 rounded-2xl border border-[#eeeef1] bg-white p-1.5 shadow-[0_16px_40px_-24px_rgba(41,41,41,0.35)]"
+        className="mx-auto mt-10 grid w-full max-w-[540px] grid-cols-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-bg)] p-1.5 shadow-[0_16px_40px_-24px_rgba(41,41,41,0.35)]"
       >
         {TABS.map((t) => {
           const active = tab === t.id;
@@ -205,7 +205,7 @@ export default function PortfolioClient({
               aria-selected={active}
               onClick={() => setTab(t.id)}
               className={`relative flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors duration-200 ${
-                active ? "text-white" : "text-[#292929] hover:text-[var(--accent)]"
+                active ? "text-white" : "text-[var(--fg)] hover:text-[var(--accent)]"
               }`}
             >
               {active && (
@@ -239,7 +239,7 @@ export default function PortfolioClient({
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
                 className="card-light card-sheen group w-[300px] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(53,101,240,0.45)] sm:w-[330px]"
               >
-                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[#12234d] to-[#050b19]">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[var(--surface-strong)] to-[var(--section-bg)]">
                   {activity.images[0] ? (
                     <img
                       src={`/api/media/${activity.images[0]}`}
@@ -250,9 +250,9 @@ export default function PortfolioClient({
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="topo-dark absolute inset-0 flex items-center justify-center"
+                      className="topo-section absolute inset-0 flex items-center justify-center"
                     >
-                      <span className="text-4xl font-extrabold text-white/20">
+                      <span className="text-4xl font-extrabold text-[var(--fg-faint)]">
                         {String(activity.number).padStart(2, "0")}
                       </span>
                     </span>
@@ -262,14 +262,14 @@ export default function PortfolioClient({
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#292929]">
+                  <h3 className="line-clamp-2 text-base font-semibold leading-snug text-[var(--fg)]">
                     {activity.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#737373]">
+                  <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[var(--fg-muted)]">
                     {activity.preview}
                   </p>
                   <div className="mt-5 flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-[#737373]">
+                    <span className="text-[11px] font-medium text-[var(--fg-muted)]">
                       {activity.date || ""}
                     </span>
                     <Link
@@ -311,7 +311,7 @@ export default function PortfolioClient({
                       title: certificate.title,
                     })
                   }
-                  className="block w-full cursor-zoom-in bg-white p-5"
+                  className="block w-full cursor-zoom-in bg-[var(--surface-strong)] p-5"
                   aria-label={`Enlarge preview of ${certificate.title}`}
                 >
                   {certificate.image ? (
@@ -322,21 +322,21 @@ export default function PortfolioClient({
                       className="mx-auto max-h-72 w-full object-contain"
                     />
                   ) : (
-                    <span className="flex h-44 items-center justify-center rounded-lg border border-[#eeeef1] bg-[#fbfafb] text-sm text-[#737373]">
+                    <span className="flex h-44 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] text-sm text-[var(--fg-muted)]">
                       No preview image yet
                     </span>
                   )}
                 </button>
-                <figcaption className="flex items-baseline justify-between gap-3 border-t border-[#eeeef1] p-5">
+                <figcaption className="flex items-baseline justify-between gap-3 border-t border-[var(--surface-border)] p-5">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-[#292929]">
+                    <h3 className="truncate text-sm font-semibold text-[var(--fg)]">
                       {certificate.title}
                     </h3>
-                    <p className="mt-0.5 truncate text-xs text-[#737373]">
+                    <p className="mt-0.5 truncate text-xs text-[var(--fg-muted)]">
                       {certificate.issuer || ""}
                     </p>
                   </div>
-                  <span className="flex-none text-xs text-[#737373]">{certificate.date}</span>
+                  <span className="flex-none text-xs text-[var(--fg-muted)]">{certificate.date}</span>
                 </figcaption>
               </motion.figure>
             ))}
@@ -357,7 +357,7 @@ export default function PortfolioClient({
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
                 className="card-light group w-[360px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
               >
-                <div className="flex h-52 items-center justify-center overflow-hidden bg-white p-5">
+                <div className="flex h-52 items-center justify-center overflow-hidden bg-[var(--surface-strong)] p-5">
                   {award.image ? (
                     <img
                       src={`/api/media/${award.image}`}
@@ -371,13 +371,13 @@ export default function PortfolioClient({
                     </svg>
                   )}
                 </div>
-                <div className="border-t border-[#eeeef1] p-5">
-                  <h3 className="text-base font-semibold text-[#292929]">{award.title}</h3>
+                <div className="border-t border-[var(--surface-border)] p-5">
+                  <h3 className="text-base font-semibold text-[var(--fg)]">{award.title}</h3>
                   <p className="mt-0.5 text-xs font-medium text-[var(--accent)]">
                     {[award.issuer, award.date].filter(Boolean).join(" · ")}
                   </p>
                   {award.description ? (
-                    <p className="mt-2.5 text-[13px] leading-relaxed text-[#737373]">
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--fg-muted)]">
                       {award.description}
                     </p>
                   ) : null}

@@ -18,12 +18,12 @@ export default function PhotoBackdrop({
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[#050b19]/[0.84]" />
+      <div className="absolute inset-0 bg-[var(--backdrop-overlay)]" />
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
-          backgroundImage: "url(/topo-dark.svg)",
+          backgroundImage: "var(--topo-image)",
           backgroundSize: "900px 900px",
           opacity: 0.5,
         }}
