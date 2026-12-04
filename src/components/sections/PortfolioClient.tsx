@@ -5,6 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import TiltCard from "@/components/TiltCard";
+import GoldDust from "@/components/GoldDust";
+import MorphBlob from "@/components/MorphBlob";
+import SplitChars from "@/components/SplitChars";
 import type { Activity, Award, Certificate } from "@/lib/types";
 import {
   PORTFOLIO_TAB_EVENT,
@@ -226,12 +229,17 @@ export default function PortfolioClient({
   }, [lightbox]);
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pb-28 pt-24">
-      <p className="text-center font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold)]">
-        Academic Outputs
+    <div className="relative mx-auto max-w-[1100px] px-6 pb-28 pt-24">
+      <GoldDust density={20} />
+      <MorphBlob
+        className="right-[-220px] top-[60px] hidden h-[520px] w-[520px] lg:block"
+        color="rgba(182, 154, 98, 0.1)"
+      />
+      <p className="relative text-center font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold)]">
+        <SplitChars text="Academic Outputs" />
       </p>
-      <h2 className="title-shimmer mt-3 text-center font-serif text-4xl font-bold sm:text-5xl">
-        Mga Gawain at Output
+      <h2 className="title-shimmer relative mt-3 text-center font-serif text-4xl font-bold sm:text-5xl">
+        <SplitChars text="Mga Gawain at Output" delay={0.1} stagger={0.022} />
       </h2>
 
       <div

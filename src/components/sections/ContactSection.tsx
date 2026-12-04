@@ -4,6 +4,7 @@ import SpideyPhoto from "@/components/sections/SpideyPhoto";
 import GlowOrb from "@/components/sections/GlowOrb";
 import Magnetic from "@/components/Magnetic";
 import SplitChars from "@/components/SplitChars";
+import FluidField from "@/components/FluidField";
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -99,6 +100,15 @@ export default function ContactSection({ content }: { content: Content }) {
         <span />
         <span />
       </div>
+      <FluidField
+        opacity={0.35}
+        colors={[
+          "rgba(182, 154, 98, 0.38)",
+          "rgba(112, 45, 58, 0.2)",
+          "rgba(52, 76, 61, 0.24)",
+          "rgba(233, 224, 209, 0.38)",
+        ]}
+      />
       <GlowOrb className="right-[-160px] top-[-80px] h-[340px] w-[340px] opacity-50" />
       <div className="relative grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full" direction="left">

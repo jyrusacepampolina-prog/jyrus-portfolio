@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import SplitChars from "@/components/SplitChars";
+import GoldDust from "@/components/GoldDust";
 
 const ITEMS = [
   { n: "01", label: "About Me", fil: "Tungkol sa Akin", href: "#about" },
@@ -79,6 +80,7 @@ export default function TableOfContents() {
       className="topo-section relative z-10 -mt-24 rounded-t-[44px] shadow-[0_-24px_60px_rgba(23,17,13,0.18)]"
       aria-label="Table of contents"
     >
+      <GoldDust density={22} />
       <div className="mx-auto max-w-[1100px] px-6 pb-24 pt-24 lg:hidden">
         <Heading />
         <ol className="mt-12 border-y border-[var(--surface-border)]">
