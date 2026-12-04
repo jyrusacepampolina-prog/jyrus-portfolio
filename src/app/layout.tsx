@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ParticleField from "@/components/ParticleField";
-import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
-import ReadingProgress from "@/components/ReadingProgress";
 import MusicPlayer from "@/components/MusicPlayer";
 import { site } from "@/lib/site";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,19 +45,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col cursor-native-off">
-        <ThemeProvider>
-          <ParticleField />
-          <CustomCursor />
-          <ReadingProgress />
-          <Navbar />
-          <main className="relative z-10 flex-1">{children}</main>
-          <Footer />
-          <BackToTop />
-          <MusicPlayer />
-        </ThemeProvider>
+      <body className="min-h-full flex flex-col">
+        <Navbar />
+        <main className="relative z-10 flex-1">{children}</main>
+        <MusicPlayer />
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function ActivitiesIndexPage() {
-  redirect("/portfolio");
+export default function ActivitiesPage() {
+  redirect("/#portfolio");
 }

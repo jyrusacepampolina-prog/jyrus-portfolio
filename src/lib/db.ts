@@ -76,7 +76,7 @@ function defaultContent(): Content {
     testimonials: [],
     contact: {
       note: "Para sa mga katanungan tungkol sa portfolio na ito, maaari akong kontakin sa pamamagitan ng pindutan sa ibaba.",
-      footerText: "© 2027 Jyrus Ace P. Pampolina · Bicol Regional Science High School",
+      footerText: "© 2027 Jyrus Ace P. Pampolina. All Rights Reserved.",
     },
     music: {
       file: null,

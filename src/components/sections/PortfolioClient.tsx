@@ -5,15 +5,17 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Activity, Award, Certificate } from "@/lib/types";
+import {
+  PORTFOLIO_TAB_EVENT,
+  type PortfolioTab,
+} from "@/lib/portfolio-tab";
 
-type Tab = "projects" | "certificates" | "awards";
-
-const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
+const TABS: { id: PortfolioTab; label: string; icon: React.ReactNode }[] = [
   {
     id: "projects",
     label: "Projects",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
       </svg>
     ),
@@ -22,7 +24,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
     id: "certificates",
     label: "Certificates",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="9" r="5" />
         <path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7" />
       </svg>
@@ -32,7 +34,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
     id: "awards",
     label: "Awards",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3Z" />
       </svg>
     ),
@@ -53,10 +55,10 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={direction === "left" ? "Scroll left" : "Scroll right"}
-      className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-lg shadow-[rgba(48,101,242,0.4)] transition hover:bg-[var(--accent-soft)] hover:scale-105 active:scale-95 disabled:opacity-30 disabled:hover:scale-100"
+      aria-label={direction === "left" ? "Scroll backward" : "Scroll forward"}
+      className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-[0_10px_24px_-8px_rgba(53,101,240,0.7)] transition-all duration-200 hover:scale-105 hover:bg-[var(--accent-soft)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {direction === "left" ? <path d="M19 12H5m6 6-6-6 6-6" /> : <path d="M5 12h14m-6-6 6 6-6 6" />}
       </svg>
     </button>
@@ -65,35 +67,26 @@ function ArrowButton({
 
 function EmptyState({ note }: { note: string }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[rgba(41,45,53,0.12)] bg-white px-8 py-16 text-center">
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(48,101,242,0.08)] text-[var(--accent)]">
+    <div className="card-light flex flex-col items-center justify-center px-8 py-16 text-center">
+      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(53,101,240,0.08)] text-[var(--accent)]">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 5v14m-7-7h14" />
         </svg>
       </span>
-      <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#8a91a0]">{note}</p>
+      <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#737373]">{note}</p>
     </div>
   );
 }
 
-export default function PortfolioClient({
-  activities,
-  certificates,
-  awards,
+function Carousel({
+  empty,
+  emptyNote,
+  children,
 }: {
-  activities: Pick<Activity, "id" | "number" | "title" | "category" | "date" | "preview" | "images">[];
-  certificates: Certificate[];
-  awards: Award[];
+  empty: boolean;
+  emptyNote: string;
+  children: React.ReactNode;
 }) {
-  const searchParams = useSearchParams();
-  const initialTab = (["projects", "certificates", "awards"] as const).includes(
-    searchParams.get("tab") as Tab
-  )
-    ? (searchParams.get("tab") as Tab)
-    : "projects";
-
-  const [tab, setTab] = useState<Tab>(initialTab);
-  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
@@ -115,13 +108,73 @@ export default function PortfolioClient({
       el.removeEventListener("scroll", updateArrows);
       window.removeEventListener("resize", updateArrows);
     };
-  }, [updateArrows, tab]);
+  }, [updateArrows, empty]);
 
-  const scrollBy = (direction: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * Math.min(el.clientWidth * 0.8, 640), behavior: "smooth" });
-  };
+  if (empty) return <EmptyState note={emptyNote} />;
+
+  return (
+    <div className="relative">
+      <div className="absolute -left-2 top-1/2 z-20 -translate-y-1/2 sm:-left-5">
+        <ArrowButton
+          direction="left"
+          onClick={() =>
+            trackRef.current?.scrollBy({
+              left: -Math.min(trackRef.current.clientWidth * 0.8, 640),
+              behavior: "smooth",
+            })
+          }
+          disabled={!canLeft}
+        />
+      </div>
+      <div className="absolute -right-2 top-1/2 z-20 -translate-y-1/2 sm:-right-5">
+        <ArrowButton
+          direction="right"
+          onClick={() =>
+            trackRef.current?.scrollBy({
+              left: Math.min(trackRef.current.clientWidth * 0.8, 640),
+              behavior: "smooth",
+            })
+          }
+          disabled={!canRight}
+        />
+      </div>
+      <div
+        ref={trackRef}
+        className="flex snap-x snap-mandatory gap-7 overflow-x-auto scroll-smooth px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default function PortfolioClient({
+  activities,
+  certificates,
+  awards,
+}: {
+  activities: Pick<Activity, "id" | "number" | "title" | "category" | "date" | "preview" | "images">[];
+  certificates: Certificate[];
+  awards: Award[];
+}) {
+  const searchParams = useSearchParams();
+  const initialTab = (["projects", "certificates", "awards"] as const).includes(
+    searchParams.get("tab") as PortfolioTab
+  )
+    ? (searchParams.get("tab") as PortfolioTab)
+    : "projects";
+
+  const [tab, setTab] = useState<PortfolioTab>(initialTab);
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+
+  useEffect(() => {
+    const onTabEvent = (e: Event) => {
+      const detail = (e as CustomEvent).detail as PortfolioTab;
+      if (["projects", "certificates", "awards"].includes(detail)) setTab(detail);
+    };
+    window.addEventListener(PORTFOLIO_TAB_EVENT, onTabEvent);
+    return () => window.removeEventListener(PORTFOLIO_TAB_EVENT, onTabEvent);
+  }, []);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -133,19 +186,15 @@ export default function PortfolioClient({
   }, [lightbox]);
 
   return (
-    <div className="relative mx-auto max-w-6xl px-6 py-24">
-      <h2 className="text-center text-4xl font-extrabold tracking-tight text-[#292d35] sm:text-5xl">
-        Academic Portfolio
+    <div className="mx-auto max-w-[1100px] px-6 pb-28 pt-24">
+      <h2 className="text-center text-[36px] font-extrabold text-[#292929] sm:text-[40px]">
+        Portfolio
       </h2>
-      <p className="mx-auto mt-4 max-w-xl text-center text-[#8a91a0]">
-        School activities, written outputs, performance tasks, certificates, and
-        academic achievements.
-      </p>
 
       <div
         role="tablist"
         aria-label="Portfolio categories"
-        className="mx-auto mt-12 flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[rgba(41,45,53,0.08)] bg-white p-1.5 shadow-[0_16px_40px_-24px_rgba(41,45,53,0.4)]"
+        className="mx-auto mt-10 grid w-full max-w-[540px] grid-cols-3 rounded-2xl border border-[#eeeef1] bg-white p-1.5 shadow-[0_16px_40px_-24px_rgba(41,41,41,0.35)]"
       >
         {TABS.map((t) => {
           const active = tab === t.id;
@@ -155,16 +204,14 @@ export default function PortfolioClient({
               role="tab"
               aria-selected={active}
               onClick={() => setTab(t.id)}
-              className={`relative flex flex-none items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                active
-                  ? "text-white"
-                  : "text-[#292d35] hover:text-[var(--accent)]"
+              className={`relative flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors duration-200 ${
+                active ? "text-white" : "text-[#292929] hover:text-[var(--accent)]"
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="portfolio-tab"
-                  className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-[0_10px_24px_-10px_rgba(48,101,242,0.8)]"
+                  className="absolute inset-0 rounded-xl bg-[var(--accent)] shadow-[0_10px_24px_-10px_rgba(53,101,240,0.8)]"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -179,169 +226,153 @@ export default function PortfolioClient({
 
       <div className="mt-14">
         {tab === "projects" && (
-          <div>
-            {activities.length === 0 ? (
-              <EmptyState note="No academic projects have been published yet. Activities will appear here once they are added through the dashboard from the compiled portfolio document." />
-            ) : (
-              <div className="relative">
-                <div
-                  ref={trackRef}
-                  className="-mx-2 flex snap-x snap-mandatory gap-6 overflow-x-auto px-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                >
-                  {activities.map((activity) => (
-                    <article
-                      key={activity.id}
-                      className="card-sheen group w-[300px] flex-none snap-start overflow-hidden rounded-3xl border border-[rgba(41,45,53,0.08)] bg-white shadow-[0_16px_40px_-24px_rgba(41,45,53,0.4)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(48,101,242,0.45)] sm:w-[340px]"
+          <Carousel
+            empty={activities.length === 0}
+            emptyNote="No academic projects have been published yet. Activities will appear here once they are added through the dashboard from the compiled portfolio document."
+          >
+            {activities.map((activity) => (
+              <article
+                key={activity.id}
+                className="card-light card-sheen group w-[300px] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(53,101,240,0.45)] sm:w-[330px]"
+              >
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[#12234d] to-[#050b19]">
+                  {activity.images[0] ? (
+                    <img
+                      src={`/api/media/${activity.images[0]}`}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="topo-dark absolute inset-0 flex items-center justify-center"
                     >
-                      <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[#12234d] to-[#050b19]">
-                        {activity.images[0] ? (
-                          <img
-                            src={`/api/media/${activity.images[0]}`}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        ) : (
-                          <span
-                            aria-hidden="true"
-                            className="topo-hero absolute inset-0 flex items-center justify-center"
-                          >
-                            <span className="text-4xl font-extrabold text-white/20">
-                              {String(activity.number).padStart(2, "0")}
-                            </span>
-                          </span>
-                        )}
-                        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[var(--accent)]">
-                          {activity.category || "Project"}
-                        </span>
-                      </div>
-                      <div className="p-6">
-                        <h3 className="line-clamp-2 text-lg font-bold leading-snug text-[#292d35]">
-                          {activity.title}
-                        </h3>
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#8a91a0]">
-                          {activity.preview}
-                        </p>
-                        <div className="mt-5 flex items-center justify-between">
-                          <span className="text-xs font-medium uppercase tracking-wide text-[#8a91a0]">
-                            {activity.date || ""}
-                          </span>
-                          <Link
-                            href={`/activities/${activity.id}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white transition hover:bg-[var(--accent-soft)]"
-                          >
-                            Open
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M7 17 17 7m0 0H8m9 0v9" />
-                            </svg>
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
+                      <span className="text-4xl font-extrabold text-white/20">
+                        {String(activity.number).padStart(2, "0")}
+                      </span>
+                    </span>
+                  )}
+                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-[var(--accent)]">
+                    {activity.category || "Project"}
+                  </span>
                 </div>
-
-                {activities.length > 2 && (
-                  <div className="mt-6 flex items-center justify-center gap-4">
-                    <ArrowButton direction="left" onClick={() => scrollBy(-1)} disabled={!canLeft} />
-                    <ArrowButton direction="right" onClick={() => scrollBy(1)} disabled={!canRight} />
+                <div className="p-6">
+                  <h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#292929]">
+                    {activity.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#737373]">
+                    {activity.preview}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-[#737373]">
+                      {activity.date || ""}
+                    </span>
+                    <Link
+                      href={`/activities/${activity.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-soft)]"
+                    >
+                      View details
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7m0 0H8m9 0v9" />
+                      </svg>
+                    </Link>
                   </div>
-                )}
-              </div>
-            )}
-          </div>
+                </div>
+              </article>
+            ))}
+          </Carousel>
         )}
 
         {tab === "certificates" && (
-          <div>
-            {certificates.length === 0 ? (
-              <EmptyState note="Certificates will appear here once they are uploaded through the dashboard. The structure is ready." />
-            ) : (
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {certificates.map((certificate) => (
-                  <figure
-                    key={certificate.id}
-                    className="group overflow-hidden rounded-3xl border border-[rgba(41,45,53,0.08)] bg-white shadow-[0_16px_40px_-24px_rgba(41,45,53,0.4)] transition-all duration-300 hover:-translate-y-1.5"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        certificate.image &&
-                        setLightbox({
-                          src: `/api/media/${certificate.image}`,
-                          title: certificate.title,
-                        })
-                      }
-                      className="block w-full cursor-zoom-in bg-[#f0f2f8] p-4"
-                      aria-label={`Enlarge preview of ${certificate.title}`}
-                    >
-                      {certificate.image ? (
-                        <img
-                          src={`/api/media/${certificate.image}`}
-                          alt={certificate.title}
-                          loading="lazy"
-                          className="mx-auto max-h-64 w-full object-contain"
-                        />
-                      ) : (
-                        <span className="flex h-40 items-center justify-center text-sm text-[#8a91a0]">
-                          No preview image
-                        </span>
-                      )}
-                    </button>
-                    <figcaption className="p-5">
-                      <h3 className="font-bold text-[#292d35]">{certificate.title}</h3>
-                      <p className="mt-1 text-sm text-[#8a91a0]">
-                        {[certificate.issuer, certificate.date].filter(Boolean).join(" · ")}
-                      </p>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
-          </div>
+          <Carousel
+            empty={certificates.length === 0}
+            emptyNote="Certificates will appear here once they are uploaded through the dashboard. The structure is ready."
+          >
+            {certificates.map((certificate) => (
+              <figure
+                key={certificate.id}
+                className="card-light group w-[420px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    certificate.image &&
+                    setLightbox({
+                      src: `/api/media/${certificate.image}`,
+                      title: certificate.title,
+                    })
+                  }
+                  className="block w-full cursor-zoom-in bg-white p-5"
+                  aria-label={`Enlarge preview of ${certificate.title}`}
+                >
+                  {certificate.image ? (
+                    <img
+                      src={`/api/media/${certificate.image}`}
+                      alt={certificate.title}
+                      loading="lazy"
+                      className="mx-auto max-h-72 w-full object-contain"
+                    />
+                  ) : (
+                    <span className="flex h-44 items-center justify-center rounded-lg border border-[#eeeef1] bg-[#fbfafb] text-sm text-[#737373]">
+                      No preview image yet
+                    </span>
+                  )}
+                </button>
+                <figcaption className="flex items-baseline justify-between gap-3 border-t border-[#eeeef1] p-5">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-semibold text-[#292929]">
+                      {certificate.title}
+                    </h3>
+                    <p className="mt-0.5 truncate text-xs text-[#737373]">
+                      {certificate.issuer || ""}
+                    </p>
+                  </div>
+                  <span className="flex-none text-xs text-[#737373]">{certificate.date}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </Carousel>
         )}
 
         {tab === "awards" && (
-          <div>
-            {awards.length === 0 ? (
-              <EmptyState note="Awards and academic recognitions will appear here once they are added through the dashboard." />
-            ) : (
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {awards.map((award) => (
-                  <article
-                    key={award.id}
-                    className="group overflow-hidden rounded-3xl border border-[rgba(41,45,53,0.08)] bg-white shadow-[0_16px_40px_-24px_rgba(41,45,53,0.4)] transition-all duration-300 hover:-translate-y-1.5"
-                  >
-                    <div className="flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#12234d] to-[#050b19]">
-                      {award.image ? (
-                        <img
-                          src={`/api/media/${award.image}`}
-                          alt=""
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3Z" />
-                        </svg>
-                      )}
-                    </div>
-                    <div className="p-6">
-                      <h3 className="text-lg font-bold text-[#292d35]">{award.title}</h3>
-                      <p className="mt-1 text-sm font-semibold text-[var(--accent)]">
-                        {[award.issuer, award.date].filter(Boolean).join(" · ")}
-                      </p>
-                      {award.description ? (
-                        <p className="mt-3 text-sm leading-relaxed text-[#8a91a0]">
-                          {award.description}
-                        </p>
-                      ) : null}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </div>
+          <Carousel
+            empty={awards.length === 0}
+            emptyNote="Awards and academic recognitions will appear here once they are added through the dashboard."
+          >
+            {awards.map((award) => (
+              <article
+                key={award.id}
+                className="card-light group w-[360px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+              >
+                <div className="flex h-52 items-center justify-center overflow-hidden bg-white p-5">
+                  {award.image ? (
+                    <img
+                      src={`/api/media/${award.image}`}
+                      alt=""
+                      loading="lazy"
+                      className="max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(53,101,240,0.35)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3Z" />
+                    </svg>
+                  )}
+                </div>
+                <div className="border-t border-[#eeeef1] p-5">
+                  <h3 className="text-base font-semibold text-[#292929]">{award.title}</h3>
+                  <p className="mt-0.5 text-xs font-medium text-[var(--accent)]">
+                    {[award.issuer, award.date].filter(Boolean).join(" · ")}
+                  </p>
+                  {award.description ? (
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-[#737373]">
+                      {award.description}
+                    </p>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </Carousel>
         )}
       </div>
 
@@ -361,25 +392,17 @@ export default function PortfolioClient({
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
-              className="max-h-full max-w-4xl"
+              transition={{ duration: 0.25 }}
+              className="max-h-full max-w-5xl"
               onClick={(e) => e.stopPropagation()}
             >
               <img
                 src={lightbox.src}
                 alt={lightbox.title}
-                className="max-h-[80vh] w-full rounded-2xl bg-white object-contain"
+                className="max-h-[80vh] w-full rounded-2xl object-contain"
               />
-              <figcaption className="mt-4 text-center text-sm font-semibold text-white">
+              <figcaption className="mt-4 text-center text-sm font-medium text-white/80">
                 {lightbox.title}
-                <span className="mx-2 text-white/40">·</span>
-                <button
-                  type="button"
-                  onClick={() => setLightbox(null)}
-                  className="text-white/60 underline-offset-4 hover:text-white hover:underline"
-                >
-                  Close
-                </button>
               </figcaption>
             </motion.figure>
           </motion.div>

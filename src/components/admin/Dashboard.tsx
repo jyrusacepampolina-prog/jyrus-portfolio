@@ -547,7 +547,7 @@ export default function Dashboard({ email }: { email: string }) {
               />
             ) : (
               <p className="mb-4 text-sm text-[var(--muted)]">
-                No hero image yet — the homepage uses the topographic navy background.
+                No hero image yet — the homepage shows a replaceable landscape placeholder.
               </p>
             )}
             <HeroUpload onDone={load} />
