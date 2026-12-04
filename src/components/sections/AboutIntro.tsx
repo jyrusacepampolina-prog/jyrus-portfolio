@@ -137,23 +137,11 @@ export default function AboutIntro({ content }: { content: Content }) {
               className="w-[270px] object-cover object-top sm:w-[290px] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
             />
           ) : (
-            <div
-              role="img"
-              aria-label="Portrait placeholder — upload through the dashboard"
-              className="flex w-[270px] flex-col items-center justify-center border border-white/10 bg-gradient-to-b from-[#0d1a3c] to-[#0a1226] sm:w-[290px]"
-              style={{ minHeight: "360px", maskImage: "linear-gradient(to bottom, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%)" }}
-            >
-              <span className="text-6xl font-extrabold tracking-tight text-white/15">
-                {profile.fullName
-                  .split(" ")
-                  .map((w) => w[0])
-                  .slice(0, 2)
-                  .join("")}
-              </span>
-              <span className="mt-4 text-[11px] uppercase tracking-[0.25em] text-white/35">
-                Portrait coming soon
-              </span>
-            </div>
+            <img
+              src="/portrait-default.jpeg"
+              alt={`Portrait of ${profile.fullName}`}
+              className="w-[270px] object-cover object-top sm:w-[290px] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
+            />
           )}
         </div>
 

@@ -80,8 +80,8 @@ function defaultContent(): Content {
     },
     music: {
       file: null,
-      title: "Portfolio Theme",
-      artist: "",
+      title: "Favorite Vice",
+      artist: "Arthur Nery",
     },
   };
 }

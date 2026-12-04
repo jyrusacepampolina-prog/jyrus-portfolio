@@ -122,23 +122,11 @@ export default function ContactSection({ content }: { content: Content }) {
           </p>
 
           <div className="mt-7 overflow-hidden rounded-xl border border-[#eeeef1]">
-            {profile.portrait ? (
-              <img
-                src={`/api/media/${profile.portrait}`}
-                alt={`Portrait of ${profile.fullName}`}
-                className="h-44 w-full object-cover object-top"
-              />
-            ) : (
-              <div className="topo-dark flex h-44 items-center justify-center">
-                <span className="text-3xl font-extrabold text-white/20">
-                  {profile.fullName
-                    .split(" ")
-                    .map((w) => w[0])
-                    .slice(0, 2)
-                    .join("")}
-                </span>
-              </div>
-            )}
+            <img
+              src={profile.portrait ? `/api/media/${profile.portrait}` : "/portrait-default.jpeg"}
+              alt={`Portrait of ${profile.fullName}`}
+              className="h-44 w-full object-cover object-top"
+            />
           </div>
         </section>
 

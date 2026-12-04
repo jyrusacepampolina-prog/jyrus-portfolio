@@ -570,7 +570,7 @@ export default function Dashboard({ email }: { email: string }) {
           <div className="glass-card rounded-2xl p-6">
             <p className={labelCls}>Background music</p>
             <p className="mb-4 text-sm text-[var(--muted)]">
-              Current: {content.music.file ? `${content.music.file} — ${content.music.title}` : "none"}
+              Current: {content.music.file ? `${content.music.file} — ${content.music.title}` : "default track (Favorite Vice — Arthur Nery)"}
             </p>
             <MusicUpload
               currentTitle={content.music.title}
