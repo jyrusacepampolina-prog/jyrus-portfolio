@@ -28,12 +28,21 @@ async function HomeSections() {
       images: a.images,
     }));
 
-  const gallery = content.gallery.filter((g) => g.src);
-  const backdrops = [
-    gallery[0]?.src ?? "/gallery-1.jpeg",
-    gallery[1]?.src ?? "/gallery-2.jpeg",
-    gallery[2]?.src ?? "/gallery-3.jpeg",
+  const galleryImages = content.gallery
+    .filter((g) => g.src)
+    .map((g) => g.src as string);
+  const fallbackBackdrops = [
+    "/gallery-1.jpeg",
+    "/gallery-2.jpeg",
+    "/gallery-3.jpeg",
   ];
+  const perSection = Math.max(1, Math.ceil(galleryImages.length / 3));
+  const backdrops = [0, 1, 2].map((i) => {
+    const slice = galleryImages.slice(i * perSection, (i + 1) * perSection);
+    return slice.length > 0
+      ? slice
+      : [galleryImages[i] ?? fallbackBackdrops[i]];
+  });
 
   return (
     <>
@@ -41,17 +50,17 @@ async function HomeSections() {
 
       <div id="about" className="topo-dark">
         <AboutIntro content={content} />
-        <PhotoBackdrop src={backdrops[0]}>
+        <PhotoBackdrop srcs={backdrops[0]}>
           <div className="mx-auto max-w-[1100px] px-6 pb-24">
             <JourneyReflections content={content} />
           </div>
         </PhotoBackdrop>
-        <PhotoBackdrop src={backdrops[1]}>
+        <PhotoBackdrop srcs={backdrops[1]}>
           <div id="archive" className="mx-auto max-w-[1100px] px-6 pb-24">
             <Archive content={content} />
           </div>
         </PhotoBackdrop>
-        <PhotoBackdrop src={backdrops[2]}>
+        <PhotoBackdrop srcs={backdrops[2]}>
           <div className="mx-auto max-w-[1100px] px-6 pb-24">
             <Acknowledgments content={content} />
           </div>

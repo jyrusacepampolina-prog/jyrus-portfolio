@@ -78,6 +78,8 @@ function defaultContent(): Content {
       { id: "gal-1", src: "/gallery-1.jpeg", caption: "" },
       { id: "gal-2", src: "/gallery-2.jpeg", caption: "" },
       { id: "gal-3", src: "/gallery-3.jpeg", caption: "" },
+      { id: "gal-4", src: "/gallery-4.jpeg", caption: "" },
+      { id: "gal-5", src: "/gallery-5.jpeg", caption: "" },
     ],
     contact: {
       note: "Para sa mga katanungan tungkol sa portfolio na ito, maaari akong kontakin sa pamamagitan ng pindutan sa ibaba.",
