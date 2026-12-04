@@ -12,6 +12,16 @@ const ITEMS = [
   { id: "contact", label: "Contact" },
 ];
 
+const MENU_LINKS = [
+  { id: "home", num: "01", label: "Home", fil: "Simula" },
+  { id: "about", num: "02", label: "About Me", fil: "Tungkol sa Akin" },
+  { id: "portfolio", num: "03", label: "Academic Outputs", fil: "Mga Gawain" },
+  { id: "journey", num: "04", label: "Learning Journey", fil: "Lakbay ng Pagkatuto" },
+  { id: "reflections", num: "05", label: "Reflection", fil: "Repleksyon" },
+  { id: "archive", num: "06", label: "Portfolio Archive", fil: "Arkibo" },
+  { id: "contact", num: "07", label: "Contact", fil: "Makipag-ugnayan" },
+];
+
 function SunIcon() {
   return (
     <svg
@@ -51,7 +61,21 @@ function MoonIcon() {
 
 export default function Navbar() {
   const [active, setActive] = useState<string>("home");
+  const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggle } = useTheme();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (window.location.pathname !== "/") {
@@ -151,6 +175,89 @@ export default function Navbar() {
           </motion.span>
         </AnimatePresence>
       </motion.button>
+
+      <motion.button
+        type="button"
+        onClick={() => setMenuOpen(true)}
+        whileTap={{ scale: 0.85 }}
+        transition={{ type: "spring", stiffness: 400, damping: 20 }}
+        aria-label="Open menu"
+        aria-expanded={menuOpen}
+        className="pointer-events-auto absolute left-4 top-0 flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-[var(--nav-border)] bg-[var(--nav-bg)] shadow-md backdrop-blur-md transition-colors duration-300"
+      >
+        <span className="h-[1.5px] w-4 rounded-full bg-[var(--fg)]" />
+        <span className="h-[1.5px] w-4 rounded-full bg-[var(--fg)]" />
+      </motion.button>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="menu-overlay"
+            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+            className="topo-section fixed inset-0 z-[200] flex flex-col bg-[var(--section-bg)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full menu"
+          >
+            <div className="flex items-center justify-between px-6 pt-7 md:px-10">
+              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold)]">
+                Piling Larang sa Filipino
+              </span>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--fg)] transition-colors hover:border-[var(--gold)] hover:text-[var(--accent)]"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <nav aria-label="Full menu" className="flex flex-1 flex-col justify-center px-6 md:px-10">
+              <ul className="mx-auto w-full max-w-[880px]">
+                {MENU_LINKS.map((item, index) => (
+                  <motion.li
+                    key={item.id}
+                    initial={{ opacity: 0, y: 26 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 12 }}
+                    transition={{ delay: 0.18 + index * 0.055, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="border-b border-[var(--surface-border)] last:border-b-0"
+                  >
+                    <a
+                      href={hrefFor(item.id)}
+                      onClick={() => setMenuOpen(false)}
+                      className="hover-sweep group relative flex items-baseline gap-5 py-3.5 md:py-4"
+                    >
+                      <span className="font-label text-[11px] font-semibold tracking-[0.25em] text-[var(--gold)]">
+                        {item.num}
+                      </span>
+                      <span className="font-serif text-2xl font-medium text-[var(--fg)] transition-all duration-300 group-hover:translate-x-2 group-hover:text-[var(--accent)] sm:text-3xl md:text-4xl">
+                        {item.label}
+                      </span>
+                      <span className="ml-auto hidden font-label text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--fg-soft)] sm:inline">
+                        {item.fil}
+                      </span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="px-6 pb-8 text-center md:px-10">
+              <div className="hairline mx-auto mb-5 w-full max-w-[220px]" />
+              <p className="font-label text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--fg-soft)]">
+                {site.fullName} · Grade 12 — Patient
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

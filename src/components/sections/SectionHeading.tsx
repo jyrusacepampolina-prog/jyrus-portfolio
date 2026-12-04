@@ -17,7 +17,7 @@ export default function SectionHeading({
       {numeral ? (
         <span
           aria-hidden="true"
-          className="section-numeral pointer-events-none absolute -top-14 right-0 hidden font-serif text-[150px] font-bold leading-none opacity-70 md:block"
+          className="section-numeral pointer-events-auto absolute -top-14 right-0 hidden font-serif text-[150px] font-bold leading-none opacity-70 md:block"
         >
           {numeral}
         </span>

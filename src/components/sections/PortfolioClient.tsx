@@ -69,7 +69,7 @@ function ArrowButton({
 function EmptyState({ note }: { note: string }) {
   return (
     <div className="card-light mx-auto flex max-w-lg flex-col items-center justify-center px-8 py-10 text-center">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(53,101,240,0.08)] text-[var(--accent)]">
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(112,45,58,0.08)] text-[var(--accent)]">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 5v14m-7-7h14" />
         </svg>
@@ -168,13 +168,33 @@ export default function PortfolioClient({
   const [tab, setTab] = useState<PortfolioTab>(initialTab);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortMode, setSortMode] = useState<"default" | "az" | "za" | "newest" | "oldest">("default");
 
   const categories = [
     ...new Set(activities.map((a) => a.category).filter((c): c is string => Boolean(c))),
   ];
-  const visibleActivities = selectedCategory
-    ? activities.filter((a) => a.category === selectedCategory)
-    : activities;
+  const visibleActivities = (() => {
+    let list = selectedCategory
+      ? activities.filter((a) => a.category === selectedCategory)
+      : [...activities];
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (a) =>
+          a.title.toLowerCase().includes(q) ||
+          (a.preview ?? "").toLowerCase().includes(q) ||
+          (a.category ?? "").toLowerCase().includes(q)
+      );
+    }
+    if (sortMode === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sortMode === "za") list.sort((a, b) => b.title.localeCompare(a.title));
+    else if (sortMode === "newest")
+      list.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+    else if (sortMode === "oldest")
+      list.sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
+    return list;
+  })();
 
   const tabCounts: Record<PortfolioTab, number> = {
     projects: activities.length,
@@ -277,6 +297,63 @@ export default function PortfolioClient({
               {category}
             </button>
           ))}
+        </div>
+      )}
+
+      {effectiveTab === "projects" && activities.length > 0 && (
+        <div className="mx-auto mt-8 flex max-w-[540px] flex-col gap-3 sm:flex-row">
+          <label className="relative flex-1">
+            <span className="sr-only">Search outputs</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--fg-soft)]"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Hanapin ang gawain..."
+              className="w-full rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] py-2.5 pl-10 pr-4 text-[13px] text-[var(--fg)] outline-none transition-colors placeholder:text-[var(--fg-faint)] focus:border-[var(--gold)]"
+            />
+          </label>
+          <label className="relative">
+            <span className="sr-only">Sort outputs</span>
+            <select
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as typeof sortMode)}
+              className="w-full cursor-pointer appearance-none rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] py-2.5 pl-4 pr-9 text-[13px] text-[var(--fg)] outline-none transition-colors focus:border-[var(--gold)]"
+            >
+              <option value="default">Default order</option>
+              <option value="az">A to Z</option>
+              <option value="za">Z to A</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--fg-soft)]"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </label>
         </div>
       )}
 
@@ -424,7 +501,7 @@ export default function PortfolioClient({
                       className="max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(53,101,240,0.35)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(112,45,58,0.35)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3Z" />
                     </svg>
                   )}

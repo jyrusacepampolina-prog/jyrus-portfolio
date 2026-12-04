@@ -140,7 +140,7 @@ export default function JourneyReflections({ content }: { content: Content }) {
                     <div className="card-sheen glass-card relative h-full rounded-3xl p-8 md:p-12">
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-6 top-0 select-none font-serif text-[130px] leading-none text-[var(--accent)] opacity-[0.08] md:text-[170px]"
+                        className="pointer-events-none absolute right-6 top-0 select-none font-serif text-[130px] leading-none text-[var(--accent)] opacity-[0.08] animate-float-slow md:text-[170px]"
                       >
                         &rdquo;
                       </span>

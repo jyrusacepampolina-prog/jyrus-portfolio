@@ -59,14 +59,20 @@ export default function AboutIntro({ content }: { content: Content }) {
           <div>
           <p className="text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.aboutIntro}</p>
           <p className="mt-5 text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.goals}</p>
-          <ul className="mt-6 space-y-2.5">
-            {profile.interests.map((interest) => (
-              <li key={interest.title} className="flex items-center gap-3 text-[13px] font-medium text-[var(--fg-muted)]">
+          <div className="mt-6 space-y-2.5">
+            {profile.interests.map((interest, i) => (
+              <Reveal
+                key={interest.title}
+                delay={0.1 + i * 0.06}
+                y={12}
+                blur={false}
+                className="flex items-center gap-3 text-[13px] font-medium text-[var(--fg-muted)]"
+              >
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 {interest.title}
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </div>
           <Magnetic className="mt-9">
           <a href="#portfolio" className="btn-accent">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

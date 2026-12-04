@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 const INTERACTIVE = "a, button, [role='button'], input, textarea, select, [data-cursor]";
+const MEDIA = "img, .tilt-card, figure, .glass-card";
 
 export default function CursorGlow() {
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(false);
-  const [hovering, setHovering] = useState(false);
+  const [hoverKind, setHoverKind] = useState<"none" | "link" | "media">("none");
 
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
@@ -28,7 +29,9 @@ export default function CursorGlow() {
       rawY.set(event.clientY);
       setVisible(true);
       const target = event.target instanceof Element ? event.target : null;
-      setHovering(Boolean(target?.closest(INTERACTIVE)));
+      if (target?.closest(INTERACTIVE)) setHoverKind("link");
+      else if (target?.closest(MEDIA)) setHoverKind("media");
+      else setHoverKind("none");
     };
     const onLeave = () => setVisible(false);
 
@@ -45,7 +48,7 @@ export default function CursorGlow() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[90]"
+      className="pointer-events-none fixed inset-0 z-[250]"
       style={{ opacity: visible ? 1 : 0, transition: "opacity 200ms" }}
     >
       <motion.div
@@ -66,10 +69,15 @@ export default function CursorGlow() {
           y: ringY,
           translateX: "-50%",
           translateY: "-50%",
-          backgroundColor: hovering ? "rgba(182, 154, 98, 0.12)" : "transparent",
+          backgroundColor:
+            hoverKind === "none"
+              ? "transparent"
+              : hoverKind === "media"
+                ? "rgba(182, 154, 98, 0.1)"
+                : "rgba(182, 154, 98, 0.14)",
           willChange: "transform",
         }}
-        animate={{ scale: hovering ? 1.55 : 1 }}
+        animate={{ scale: hoverKind === "link" ? 1.6 : hoverKind === "media" ? 2.1 : 1 }}
         transition={{ type: "spring", stiffness: 320, damping: 22 }}
       />
       <motion.div
@@ -81,6 +89,8 @@ export default function CursorGlow() {
           translateY: "-50%",
           willChange: "transform",
         }}
+        animate={{ opacity: hoverKind === "media" ? 0 : 1 }}
+        transition={{ duration: 0.2 }}
       />
     </div>
   );
