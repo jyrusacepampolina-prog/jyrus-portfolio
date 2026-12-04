@@ -1,5 +1,6 @@
 import type { Content } from "@/lib/types";
 import Reveal from "@/components/Reveal";
+import DrawLine from "@/components/DrawLine";
 
 export default function Closing({ content }: { content: Content }) {
   const { profile, contact } = content;
@@ -15,17 +16,23 @@ export default function Closing({ content }: { content: Content }) {
         }}
       />
       <div className="relative mx-auto max-w-3xl px-6 py-24 text-center md:py-28">
-        <Reveal>
+        <Reveal blur={false}>
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold-soft)]">
             Payapang Pagtatapos
           </p>
+        </Reveal>
+        <Reveal delay={0.12}>
           <blockquote className="mt-8 font-quote text-3xl italic leading-snug md:text-4xl">
             &ldquo;Ang hindi marunong magmahal sa sariling wika, ay masahol pa sa malansang isda.&rdquo;
           </blockquote>
+        </Reveal>
+        <Reveal delay={0.22} blur={false}>
           <p className="mt-5 font-label text-xs font-semibold uppercase tracking-[0.3em] text-[#f7f3e9]/70">
             — Gat Jose Rizal
           </p>
-          <div className="hairline mx-auto mt-10 w-full max-w-[160px]" />
+        </Reveal>
+        <DrawLine className="hairline mx-auto mt-10 w-full max-w-[160px]" delay={0.3} />
+        <Reveal delay={0.35}>
           <p className="mt-10 font-quote text-xl italic text-[#f7f3e9]/85">
             {profile.tagline}
           </p>
@@ -33,7 +40,27 @@ export default function Closing({ content }: { content: Content }) {
       </div>
 
       <div className="relative border-t border-[#f7f3e9]/15">
-        <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-2 px-6 py-8 text-center">
+        <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-4 px-6 py-8 text-center">
+          <a
+            href="#home"
+            aria-label="Return to top"
+            className="group flex h-11 w-11 items-center justify-center rounded-full border border-[var(--gold)]/60 text-[var(--gold-soft)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gold)] hover:bg-[rgba(182,154,98,0.12)] hover:text-[#f7f3e9]"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-translate-y-0.5"
+            >
+              <path d="M12 19V5m-7 7 7-7 7 7" />
+            </svg>
+          </a>
           <p className="font-label text-[11px] font-medium uppercase tracking-[0.25em] text-[#f7f3e9]/70">
             {profile.subject} &middot; {profile.gradeSection} &middot; S.Y. {profile.schoolYear}
           </p>

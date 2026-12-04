@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/sections/SectionHeading";
+import DrawLine from "@/components/DrawLine";
 import type { Content } from "@/lib/types";
 
 function formatDate(date: string | null): string | null {
@@ -67,7 +68,11 @@ export default function JourneyReflections({ content }: { content: Content }) {
             subtitle={content.journey.intro}
           />
           {hasJourney ? (
-            <div className="relative space-y-10 border-l border-[var(--border)] pl-8 md:pl-12">
+            <div className="relative space-y-10 pl-8 md:pl-12">
+              <DrawLine
+                orientation="vertical"
+                className="absolute bottom-0 left-0 top-0 w-px bg-[var(--border)]"
+              />
               {content.journey.entries.map((entry, i) => (
                 <Reveal key={entry.id} delay={i * 0.08}>
                   <div className="relative">

@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 export default function TableOfContents() {
   const items = [
     { n: "01", label: "About Me", fil: "Tungkol sa Akin", href: "#about" },
@@ -5,8 +7,7 @@ export default function TableOfContents() {
     { n: "03", label: "Learning Journey", fil: "Lakbay ng Pagkatuto", href: "#journey" },
     { n: "04", label: "Reflection", fil: "Repleksyon", href: "#reflections" },
     { n: "05", label: "Portfolio Archive", fil: "Arkibo", href: "#archive" },
-    { n: "06", label: "Gallery", fil: "Mga Larawan", href: "#gallery" },
-    { n: "07", label: "Contact", fil: "Makipag-ugnayan", href: "#contact" },
+    { n: "06", label: "Contact", fil: "Makipag-ugnayan", href: "#contact" },
   ];
 
   return (
@@ -20,11 +21,12 @@ export default function TableOfContents() {
         </h2>
 
         <ol className="mt-12 border-y border-[var(--surface-border)]">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <li key={item.n} className="border-b border-[var(--surface-border)] last:border-b-0">
+              <Reveal delay={index * 0.06} y={14} blur={false}>
               <a
                 href={item.href}
-                className="group flex items-center justify-between gap-6 px-2 py-5 transition-colors duration-200 hover:bg-[var(--glow)] md:py-6"
+                className="hover-sweep group relative flex items-center justify-between gap-6 px-2 py-5 transition-colors duration-200 md:py-6"
               >
                 <span className="flex min-w-0 items-baseline gap-6">
                   <span className="font-label text-xs font-semibold tracking-[0.2em] text-[var(--gold)]">
@@ -54,6 +56,7 @@ export default function TableOfContents() {
                   </svg>
                 </span>
               </a>
+              </Reveal>
             </li>
           ))}
         </ol>

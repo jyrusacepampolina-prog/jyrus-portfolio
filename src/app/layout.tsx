@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import MusicPlayer from "@/components/MusicPlayer";
 import ThemeProvider from "@/components/ThemeProvider";
 import ScrollProgress from "@/components/ScrollProgress";
+import CursorGlow from "@/components/CursorGlow";
 import { site } from "@/lib/site";
 
 const inter = Inter({
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <ThemeProvider>
           <ScrollProgress />
+          <CursorGlow />
           <Navbar />
           <main className="relative z-10 flex-1">{children}</main>
           <MusicPlayer />

@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import DrawLine from "@/components/DrawLine";
 
 export default function SectionHeading({
   eyebrow,
@@ -20,7 +21,7 @@ export default function SectionHeading({
       {subtitle ? (
         <p className="mt-4 max-w-2xl font-serif text-lg italic text-[var(--muted)]">{subtitle}</p>
       ) : null}
-      <div className="hairline mt-8 w-full max-w-xs" />
+      <DrawLine className="hairline mt-8 w-full max-w-xs" delay={0.15} />
     </Reveal>
   );
 }

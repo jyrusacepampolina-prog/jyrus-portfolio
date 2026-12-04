@@ -9,6 +9,8 @@ export default function Hero({ content }: { content: Content }) {
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 700], [0, 130]);
   const bgScale = useTransform(scrollY, [0, 700], [1.06, 1]);
+  const textY = useTransform(scrollY, [0, 600], [0, -60]);
+  const textOpacity = useTransform(scrollY, [0, 450], [1, 0]);
 
   return (
     <section
@@ -31,29 +33,36 @@ export default function Hero({ content }: { content: Content }) {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--section-bg)]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1100px] flex-col justify-end px-6 pb-24 md:pb-28">
+      <motion.div
+        style={reduce ? undefined : { y: textY, opacity: textOpacity }}
+        className="relative z-10 mx-auto flex h-full max-w-[1100px] flex-col justify-end px-6 pb-24 md:pb-28"
+      >
         <motion.p
-          initial={reduce ? undefined : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="font-label text-[11px] font-semibold uppercase tracking-[0.45em] text-[var(--gold-soft)]"
+          initial={reduce ? undefined : { opacity: 0, letterSpacing: "0.9em" }}
+          animate={{ opacity: 1, letterSpacing: "0.45em" }}
+          transition={{ delay: 0.3, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          className="font-label text-[11px] font-semibold uppercase text-[var(--gold-soft)]"
         >
           Akademikong Portfolio &middot; S.Y. {profile.schoolYear}
         </motion.p>
 
-        <motion.h1
-          initial={reduce ? undefined : { opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
-        >
-          PILING LARANG
-        </motion.h1>
+        <h1 className="mt-4">
+          <span className="block overflow-hidden">
+            <motion.span
+              initial={reduce ? undefined : { y: "112%" }}
+              animate={{ y: "0%" }}
+              transition={{ delay: 0.45, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              className="block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
+            >
+              PILING LARANG
+            </motion.span>
+          </span>
+        </h1>
 
         <motion.p
           initial={reduce ? undefined : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
+          transition={{ delay: 0.9, duration: 0.8 }}
           className="mt-3 font-quote text-2xl italic text-[#f7f3e9]/90 md:text-3xl"
         >
           {profile.filipinoTagline}
@@ -62,20 +71,23 @@ export default function Hero({ content }: { content: Content }) {
         <motion.div
           initial={reduce ? undefined : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.05, duration: 0.8 }}
+          transition={{ delay: 1.1, duration: 0.8 }}
           className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-label text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f7f3e9]/80"
         >
-          <span>{profile.fullName}</span>
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--gold)]" />
-          <span>{profile.gradeSection}</span>
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--gold)]" />
-          <span>{profile.school}</span>
+          {[profile.fullName, profile.gradeSection, profile.school].map((label, i) => (
+            <span key={label} className="flex items-center gap-x-3">
+              {i > 0 ? (
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--gold)]" />
+              ) : null}
+              <span>{label}</span>
+            </span>
+          ))}
         </motion.div>
 
         <motion.div
           initial={reduce ? undefined : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.25, duration: 0.8 }}
+          transition={{ delay: 1.3, duration: 0.8 }}
           className="mt-9"
         >
           <a href="#toc" className="btn-accent">
@@ -85,7 +97,7 @@ export default function Hero({ content }: { content: Content }) {
             </svg>
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
       <motion.a
         href="#toc"

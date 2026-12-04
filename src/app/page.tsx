@@ -3,13 +3,13 @@ import { connection } from "next/server";
 import IntroSequence from "@/components/IntroSequence";
 import Hero from "@/components/sections/Hero";
 import TableOfContents from "@/components/sections/TableOfContents";
+import Marquee from "@/components/sections/Marquee";
 import AboutIntro from "@/components/sections/AboutIntro";
 import PortfolioClient from "@/components/sections/PortfolioClient";
 import ContactSection from "@/components/sections/ContactSection";
 import JourneyReflections from "@/components/sections/JourneyReflections";
 import Archive from "@/components/sections/Archive";
 import Acknowledgments from "@/components/sections/Acknowledgments";
-import Gallery from "@/components/sections/Gallery";
 import Closing from "@/components/sections/Closing";
 import PhotoBackdrop from "@/components/sections/PhotoBackdrop";
 import { readContent } from "@/lib/db";
@@ -51,6 +51,10 @@ async function HomeSections() {
     <>
       <Hero content={content} />
 
+      <Marquee
+        text={`${content.profile.subject} — Akademikong Portfolio — S.Y. ${content.profile.schoolYear}`}
+      />
+
       <TableOfContents />
 
       <div id="about" className="topo-section">
@@ -79,8 +83,6 @@ async function HomeSections() {
           awards={content.awards}
         />
       </div>
-
-      <Gallery images={content.gallery.filter((g) => g.src)} />
 
       <div id="contact" className="topo-section">
         <ContactSection content={content} />

@@ -400,3 +400,46 @@ body,
     transition: none;
   }
 }
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.hover-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-101%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(182, 154, 98, 0.1) 45%,
+    rgba(182, 154, 98, 0.16) 55%,
+    transparent
+  );
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hover-sweep:hover::before {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .hover-sweep::before {
+    display: none;
+  }
+}

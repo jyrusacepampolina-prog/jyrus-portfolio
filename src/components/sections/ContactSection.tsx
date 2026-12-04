@@ -92,7 +92,7 @@ export default function ContactSection({ content }: { content: Content }) {
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-10 pt-24">
       <div className="grid gap-7 lg:grid-cols-2">
-        <Reveal className="h-full">
+        <Reveal className="h-full" direction="left">
         <section aria-label="Social connections" className="card-light card-sheen h-full p-8">
           <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>
           <p className="mt-2 text-sm text-[var(--fg-muted)]">
@@ -101,8 +101,10 @@ export default function ContactSection({ content }: { content: Content }) {
 
           {socials.length > 0 && (
             <div className="mt-6 space-y-3">
-              {socials.map((social) => (
-                <SocialRow key={social.id} social={social} />
+              {socials.map((social, index) => (
+                <Reveal key={social.id} delay={0.1 + index * 0.07} y={12} blur={false}>
+                  <SocialRow social={social} />
+                </Reveal>
               ))}
             </div>
           )}
@@ -129,7 +131,7 @@ export default function ContactSection({ content }: { content: Content }) {
         </section>
         </Reveal>
 
-        <Reveal className="h-full" delay={0.12}>
+        <Reveal className="h-full" delay={0.12} direction="right">
         <section aria-label="Visitor comments" className="card-light card-sheen h-full p-8">
           <div className="flex items-baseline justify-between">
             <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Comments</h3>
