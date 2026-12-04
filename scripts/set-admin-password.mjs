@@ -25,3 +25,10 @@ record.passwordHash = scryptSync(password, salt, 64).toString("hex");
 record.sessionSecret = record.sessionSecret || randomBytes(32).toString("hex");
 writeFileSync(file, JSON.stringify(record, null, 2));
 console.log(`Admin credentials updated for ${email} (stored in data/admin.json — never commit this file).`);
+if (process.env.PRINT_ENV === "1") {
+  console.log("\nFor Vercel/serverless deployment, add these environment variables:");
+  console.log(`ADMIN_EMAIL=${email}`);
+  console.log(`ADMIN_PASSWORD_HASH=${record.passwordHash}`);
+  console.log(`ADMIN_SALT=${record.salt}`);
+  console.log(`ADMIN_SESSION_SECRET=${record.sessionSecret}`);
+}

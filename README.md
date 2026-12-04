@@ -41,6 +41,10 @@ The private Admin Dashboard lives at **`/admin`** (redirects to `/admin/login`).
    (7 days). `/admin/*` is guarded by a Node.js-runtime proxy with full
    signature verification; every admin API route re-verifies independently.
 
+On serverless hosts (Vercel), where `data/admin.json` cannot exist, the same
+credentials are read from the `ADMIN_PASSWORD_HASH`, `ADMIN_SALT`, and
+`ADMIN_SESSION_SECRET` environment variables instead (see Deployment).
+
 Dashboard capabilities: overview + storage status, activity management
 (add/edit/reorder/publish/feature, PDF + image uploads), media (portrait,
 background music with title/artist), content editing (profile, about, goals,
@@ -102,8 +106,18 @@ data/
 3. Add environment variables from `.env.example` in Project Settings.
 4. Deploy.
 
-5. Set `JP_DATA_DIR=/tmp/data` in Vercel environment variables (the deployed
-   filesystem is read-only; see Data & Storage above).
+5. Set the admin environment variables in Vercel (the deployed site cannot
+   run the password script). Generate them locally, then add each line as an
+   environment variable in Vercel Project Settings:
+
+   ```bash
+   PRINT_ENV=1 npm run admin:set-password -- "your-strong-password"
+   # copy ADMIN_EMAIL, ADMIN_PASSWORD_HASH, ADMIN_SALT,
+   # ADMIN_SESSION_SECRET into Vercel → Settings → Environment Variables
+   ```
+
+6. Also set `JP_DATA_DIR=/tmp/data` (the deployed filesystem is read-only;
+   see Data & Storage above).
 
 Notes: free-tier storage/bandwidth is **not** unlimited; large media (music,
 PDF) counts against limits. On Vercel's free tier, dashboard edits/uploads

@@ -17,11 +17,19 @@ type AdminRecord = {
 
 export function getAdmin(): AdminRecord | null {
   try {
-    if (!existsSync(ADMIN_FILE)) return null;
-    return JSON.parse(readFileSync(ADMIN_FILE, "utf-8")) as AdminRecord;
+    if (existsSync(ADMIN_FILE)) {
+      return JSON.parse(readFileSync(ADMIN_FILE, "utf-8")) as AdminRecord;
+    }
   } catch {
     return null;
   }
+  const hash = process.env.ADMIN_PASSWORD_HASH;
+  const salt = process.env.ADMIN_SALT;
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (hash && salt && secret) {
+    return { email: ADMIN_EMAIL, passwordHash: hash, salt, sessionSecret: secret };
+  }
+  return null;
 }
 
 export function setAdminPassword(email: string, password: string): AdminRecord {
