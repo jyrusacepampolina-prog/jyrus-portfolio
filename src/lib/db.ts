@@ -109,8 +109,8 @@ Sa huli, natutunan ko na ang bawat salita ay may kakayahang magbigay ng kahuluga
     },
     music: {
       file: null,
-      title: "Favorite Vice",
-      artist: "Arthur Nery",
+      title: "Pahintulot",
+      artist: "Shirebound & Busking",
     },
   };
 }
