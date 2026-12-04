@@ -26,6 +26,9 @@ export default function Hero({ content }: { content: Content }) {
         <motion.div
           className="h-full w-full"
           style={reduce ? undefined : { y: bgY, scale: bgScale }}
+          initial={reduce ? undefined : { clipPath: "inset(14% 10% 14% 10%)" }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          transition={{ duration: 1.7, ease: [0.76, 0, 0.24, 1] }}
         >
           <img
             src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
@@ -52,12 +55,20 @@ export default function Hero({ content }: { content: Content }) {
           Akademikong Portfolio &middot; S.Y. {profile.schoolYear}
         </motion.p>
 
-        <h1 className="mt-4">
+        <h1 className="relative mt-4">
           <SplitWords
             text="PILING LARANG"
             delay={0.45}
             stagger={0.16}
+            depth
             className="title-glow block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
+          />
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#f7f3e9]/15 to-transparent"
+            initial={reduce ? undefined : { x: "-180%", opacity: 0 }}
+            animate={{ x: "440%", opacity: [0, 1, 1, 0] }}
+            transition={{ delay: 2, duration: 1.25, ease: "easeInOut" }}
           />
         </h1>
 

@@ -44,6 +44,7 @@ export default function Magnetic({
       style={{ x: springX, y: springY }}
       onMouseMove={onMove}
       onMouseLeave={reset}
+      whileTap={reduce ? undefined : { scale: 0.93 }}
     >
       {children}
     </motion.div>

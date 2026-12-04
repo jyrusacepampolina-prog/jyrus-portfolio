@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import type { Content } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import SectionDivider from "@/components/SectionDivider";
+import SectionCurtain from "@/components/SectionCurtain";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
 import SplitChars from "@/components/SplitChars";
@@ -28,6 +29,7 @@ export default function Closing({ content }: { content: Content }) {
       className="relative overflow-hidden bg-[var(--forest)] text-[#f7f3e9]"
       aria-label="Closing"
     >
+      <SectionCurtain color="var(--section-bg)" variant="layered" />
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-50"
@@ -58,6 +60,7 @@ export default function Closing({ content }: { content: Content }) {
               text="“Ang hindi marunong magmahal sa sariling wika, ay masahol pa sa malansang isda.”"
               delay={0.2}
               stagger={0.05}
+              depth
             />
           </blockquote>
         </Reveal>

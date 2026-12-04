@@ -11,6 +11,8 @@ import JourneyReflections from "@/components/sections/JourneyReflections";
 import Archive from "@/components/sections/Archive";
 import Acknowledgments from "@/components/sections/Acknowledgments";
 import Closing from "@/components/sections/Closing";
+import SectionCurtain from "@/components/SectionCurtain";
+import SectionDivider from "@/components/SectionDivider";
 import PhotoBackdrop from "@/components/sections/PhotoBackdrop";
 import { readContent } from "@/lib/db";
 import type { Content } from "@/lib/types";
@@ -57,7 +59,8 @@ async function HomeSections() {
 
       <TableOfContents />
 
-      <div id="about" className="topo-section">
+      <div id="about" className="topo-section relative">
+        <SectionCurtain color="var(--surface)" variant="wipe" />
         <AboutIntro content={content} />
         <PhotoBackdrop srcs={backdrops[0]}>
           <div className="mx-auto max-w-[1100px] px-6 pb-24">
@@ -76,7 +79,8 @@ async function HomeSections() {
         </PhotoBackdrop>
       </div>
 
-      <div id="portfolio" className="topo-section">
+      <div id="portfolio" className="topo-section relative">
+        <SectionCurtain color="var(--surface)" variant="diagonal" />
         <PortfolioClient
           activities={published}
           certificates={content.certificates}
@@ -84,7 +88,9 @@ async function HomeSections() {
         />
       </div>
 
-      <div id="contact" className="topo-section">
+      <div id="contact" className="topo-section relative">
+        <SectionCurtain color="var(--surface)" variant="circle" />
+        <SectionDivider className="pt-16" />
         <ContactSection content={content} />
       </div>
 
