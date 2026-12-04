@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 export default function SplitWords({
   text,
@@ -14,12 +15,14 @@ export default function SplitWords({
   stagger?: number;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const words = text.split(" ");
 
   if (reduce) return <span className={className}>{text}</span>;
 
   return (
-    <span className={className} aria-label={text}>
+    <span ref={ref} className={className} aria-label={text}>
       {words.map((word, i) => (
         <span
           key={`${word}-${i}`}
@@ -29,8 +32,7 @@ export default function SplitWords({
           <motion.span
             className="inline-block will-change-transform"
             initial={{ y: "115%", rotate: 3 }}
-            whileInView={{ y: "0%", rotate: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
+            animate={inView ? { y: "0%", rotate: 0 } : { y: "115%", rotate: 3 }}
             transition={{
               duration: 0.75,
               delay: delay + i * stagger,

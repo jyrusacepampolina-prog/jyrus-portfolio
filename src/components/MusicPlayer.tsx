@@ -15,11 +15,27 @@ export default function MusicPlayer() {
   const [volume, setVolume] = useState(0.6);
   const [muted, setMuted] = useState(false);
   const [track, setTrack] = useState<TrackInfo | null>(null);
+  const [hidden, setHidden] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const barsRef = useRef<Array<HTMLSpanElement | null>>([]);
   const playingRef = useRef(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (Math.abs(delta) > 12) {
+        setHidden(delta > 0 && y > 160 && !playingRef.current);
+        lastY = y;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
 
   useEffect(() => {
     playingRef.current = playing;
@@ -123,8 +139,8 @@ export default function MusicPlayer() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1, duration: 0.6 }}
+      animate={{ opacity: 1, y: hidden ? 96 : 0 }}
+      transition={{ delay: hidden ? 0 : 1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="fixed bottom-6 right-6 z-[90]"
     >
       <div
