@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import WordFlow from "@/components/WordFlow";
 import SectionHeading from "@/components/sections/SectionHeading";
 import type { Content } from "@/lib/types";
 
@@ -29,7 +30,9 @@ export default function Acknowledgments({ content }: { content: Content }) {
               </p>
               <div className="hairline my-8 w-full max-w-[140px]" />
               <p className="font-serif text-lg leading-relaxed italic text-[var(--foreground)]">
-                &ldquo;{content.acknowledgments.teacherMessage}&rdquo;
+                &ldquo;
+                <WordFlow text={content.acknowledgments.teacherMessage} delay={0.15} stagger={0.012} />
+                &rdquo;
               </p>
             </div>
           </Reveal>
@@ -42,7 +45,9 @@ export default function Acknowledgments({ content }: { content: Content }) {
               <h3 className="font-serif text-3xl font-light text-[var(--foreground)]">Paglalaan</h3>
               <div className="hairline my-8 w-full max-w-[140px]" />
               <p className="flex-1 font-serif text-lg leading-relaxed italic text-[var(--foreground)]">
-                &ldquo;{content.acknowledgments.dedication}&rdquo;
+                &ldquo;
+                <WordFlow text={content.acknowledgments.dedication} delay={0.25} stagger={0.012} />
+                &rdquo;
               </p>
               <p className="mt-8 text-[11px] tracking-[0.25em] text-[var(--muted)] uppercase">
                 Editable via Admin Dashboard

@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import WordFlow from "@/components/WordFlow";
 import SectionHeading from "@/components/sections/SectionHeading";
 import DrawLine from "@/components/DrawLine";
 import type { Content } from "@/lib/types";
@@ -198,13 +199,24 @@ export default function JourneyReflections({ content }: { content: Content }) {
                             return (
                               <p
                                 key={k}
-                                className={`mb-8 text-[15px] leading-[1.95] tracking-[0.01em] text-[var(--foreground)] md:text-[16.5px] ${
-                                  isFirstText
-                                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:font-normal first-letter:leading-[0.85] first-letter:text-[var(--accent-soft)]"
-                                    : ""
-                                }`}
+                                className="mb-8 text-[15px] leading-[1.95] tracking-[0.01em] text-[var(--foreground)] md:text-[16.5px]"
                               >
-                                {piece.text}
+                                {isFirstText ? (
+                                  <>
+                                    <span
+                                      aria-hidden="true"
+                                      className="float-left mr-3 font-serif text-[52px] font-normal leading-[0.85] text-[var(--accent-soft)]"
+                                    >
+                                      {Array.from(piece.text)[0]}
+                                    </span>
+                                    <WordFlow
+                                      text={piece.text.slice(Array.from(piece.text)[0].length)}
+                                      stagger={0.008}
+                                    />
+                                  </>
+                                ) : (
+                                  <WordFlow text={piece.text} stagger={0.008} />
+                                )}
                               </p>
                             );
                           });
