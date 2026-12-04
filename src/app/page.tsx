@@ -13,6 +13,7 @@ import Acknowledgments from "@/components/sections/Acknowledgments";
 import Closing from "@/components/sections/Closing";
 import SectionCurtain from "@/components/SectionCurtain";
 import SectionDivider from "@/components/SectionDivider";
+import KineticStrip from "@/components/KineticStrip";
 import PhotoBackdrop from "@/components/sections/PhotoBackdrop";
 import { readContent } from "@/lib/db";
 import type { Content } from "@/lib/types";
@@ -79,6 +80,8 @@ async function HomeSections() {
         </PhotoBackdrop>
       </div>
 
+      <KineticStrip text="Mga Gawain Akademiko" className="topo-section" />
+
       <div id="portfolio" className="topo-section relative">
         <SectionCurtain color="var(--surface)" variant="diagonal" />
         <PortfolioClient
@@ -93,6 +96,12 @@ async function HomeSections() {
         <SectionDivider className="pt-16" />
         <ContactSection content={content} />
       </div>
+
+      <KineticStrip
+        text="Hanggang sa Muli"
+        reverse
+        className="topo-section"
+      />
 
       <Closing content={content} />
     </>

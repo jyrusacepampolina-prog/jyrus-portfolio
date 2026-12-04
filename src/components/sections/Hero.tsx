@@ -24,6 +24,8 @@ export default function Hero({ content }: { content: Content }) {
   const bgBlur = useTransform(scrollY, [450, 950], ["blur(0px)", "blur(9px)"]);
   const textY = useTransform(scrollY, [0, 600], [0, -60]);
   const textOpacity = useTransform(scrollY, [0, 450], [1, 0]);
+  const recede = useTransform(scrollY, [0, 520], [1, 0.9]);
+  const recedeRadius = useTransform(scrollY, [0, 520], [0, 44]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -47,6 +49,10 @@ export default function Hero({ content }: { content: Content }) {
       aria-label="Home"
       onPointerMove={onOrient}
     >
+      <motion.div
+        className="absolute inset-0 overflow-hidden"
+        style={reduce ? undefined : { scale: recede, borderRadius: recedeRadius }}
+      >
       <div className="absolute inset-0">
         <motion.div
           className="h-full w-full"
@@ -156,6 +162,7 @@ export default function Hero({ content }: { content: Content }) {
           <span className="h-2 w-1 animate-bounce rounded-full bg-[#f7f3e9]/80" />
         </span>
       </motion.a>
+      </motion.div>
     </section>
   );
 }

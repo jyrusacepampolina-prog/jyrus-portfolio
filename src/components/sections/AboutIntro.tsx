@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Content } from "@/lib/types";
 import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
@@ -9,9 +13,17 @@ import Magnetic from "@/components/Magnetic";
 
 export default function AboutIntro({ content }: { content: Content }) {
   const { profile } = content;
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [26, 0]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
   return (
-    <div className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-28">
+    <div ref={ref} className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-28">
       <div aria-hidden="true" className="aurora opacity-60">
         <span />
         <span />
@@ -86,12 +98,23 @@ export default function AboutIntro({ content }: { content: Content }) {
         </Reveal>
 
         <Reveal className="order-1 flex justify-center lg:order-2" delay={0.15}>
-          <div className="flex justify-center">
+          <motion.div
+            className="flex justify-center"
+            style={
+              reduce
+                ? undefined
+                : {
+                    y: portraitY,
+                    scale: portraitScale,
+                    transformPerspective: 900,
+                  }
+            }
+          >
             <PortraitFrame
               src={profile.portrait ? `/api/media/${profile.portrait}` : "/portrait-default.jpeg"}
               alt={`Portrait of ${profile.fullName}`}
             />
-          </div>
+          </motion.div>
         </Reveal>
 
         <Reveal className="order-3" delay={0.25}>
