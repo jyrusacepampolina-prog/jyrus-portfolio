@@ -11,6 +11,11 @@ export default function AboutIntro({ content }: { content: Content }) {
 
   return (
     <div className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-28">
+      <div aria-hidden="true" className="aurora opacity-60">
+        <span />
+        <span />
+        <span />
+      </div>
       <GlowOrb className="left-[-180px] top-[-60px] h-[360px] w-[360px] opacity-50" />
       <MorphBlob
         className="left-[-170px] top-[320px] hidden h-[430px] w-[430px] lg:block"

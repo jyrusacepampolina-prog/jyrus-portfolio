@@ -94,6 +94,11 @@ export default function ContactSection({ content }: { content: Content }) {
 
   return (
     <div className="relative mx-auto max-w-[1100px] px-6 pb-10 pt-24">
+      <div aria-hidden="true" className="aurora opacity-50">
+        <span />
+        <span />
+        <span />
+      </div>
       <GlowOrb className="right-[-160px] top-[-80px] h-[340px] w-[340px] opacity-50" />
       <div className="relative grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full" direction="left">

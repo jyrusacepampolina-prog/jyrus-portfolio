@@ -27,6 +27,7 @@ export default function PhotoBackdrop({
     offset: ["start end", "end start"],
   });
   const parY = useTransform(scrollYProgress, [0, 1], ["-3.5%", "3.5%"]);
+  const driftScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.16]);
   const [index, setIndex] = useState(0);
   const [capped, setCapped] = useState(false);
   const current = srcs.length > 0 ? index % srcs.length : 0;
@@ -71,7 +72,7 @@ export default function PhotoBackdrop({
       ) : null}
       <motion.div
         className="absolute inset-0"
-        style={reduce ? undefined : { y: parY, scale: 1.09 }}
+        style={reduce ? { scale: 1.09 } : { y: parY, scale: driftScale }}
       >
       {srcs.map((src, i) => (
         <img
