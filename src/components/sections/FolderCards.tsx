@@ -112,7 +112,7 @@ export default function FolderCards({ content }: { content: Content }) {
             )}
           </div>
 
-          <div className="relative z-30 mt-8 h-[120px] rounded-b-2xl rounded-tr-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] p-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md transition-shadow duration-300 group-hover:shadow-[0_26px_54px_-18px_rgba(53,101,240,0.55)]">
+          <div className="relative z-30 mt-8 h-[120px] rounded-b-2xl rounded-tr-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] p-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md transition-shadow duration-300 group-hover:shadow-[0_26px_54px_-18px_rgba(112,45,58,0.45)]">
             <div className="flex h-full flex-col justify-end">
               <div className="flex items-end justify-between gap-2">
                 <div>

@@ -18,13 +18,13 @@ export default function SpideyPhoto({ src }: { src: string }) {
       >
         <span
           aria-hidden="true"
-          className="absolute -inset-3 rounded-[28px] bg-[radial-gradient(circle_at_50%_45%,rgba(53,101,240,0.35),transparent_70%)] opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute -inset-3 rounded-lg bg-[radial-gradient(circle_at_50%_45%,rgba(182,154,98,0.4),transparent_70%)] opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-100"
         />
         <img
           src={src}
           alt="Spider-Man in a Santa hat"
           loading="lazy"
-          className="relative w-52 rounded-2xl border border-[var(--surface-border)] shadow-[0_24px_54px_-20px_rgba(53,101,240,0.55)] sm:w-56"
+          className="relative w-52 rounded-md border border-[var(--surface-border)] shadow-[0_24px_54px_-20px_rgba(112,45,58,0.45)] sm:w-56"
         />
       </motion.div>
     </div>

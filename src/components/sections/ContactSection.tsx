@@ -59,9 +59,9 @@ function SocialRow({ social }: { social: SocialLink }) {
       href={social.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-3.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:border-[rgba(53,101,240,0.4)] hover:shadow-[0_10px_24px_-16px_rgba(53,101,240,0.5)]"
+      className="group flex items-center gap-3.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:border-[rgba(112,45,58,0.4)] hover:shadow-[0_10px_24px_-16px_rgba(112,45,58,0.45)]"
     >
-      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[rgba(53,101,240,0.09)] text-[var(--accent)]">
+      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[rgba(112,45,58,0.09)] text-[var(--accent)]">
         <PlatformIcon platform={social.platform} />
       </span>
       <span className="min-w-0 flex-1">
@@ -94,7 +94,7 @@ export default function ContactSection({ content }: { content: Content }) {
       <div className="grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full">
         <section aria-label="Social connections" className="card-light card-sheen h-full p-8">
-          <h3 className="text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>
+          <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>
           <p className="mt-2 text-sm text-[var(--fg-muted)]">
             Find me on these platforms, or send a message by email.
           </p>
@@ -132,9 +132,9 @@ export default function ContactSection({ content }: { content: Content }) {
         <Reveal className="h-full" delay={0.12}>
         <section aria-label="Visitor comments" className="card-light card-sheen h-full p-8">
           <div className="flex items-baseline justify-between">
-            <h3 className="text-2xl font-bold text-[var(--fg)]">Comments</h3>
+            <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Comments</h3>
             {testimonials.length > 0 && (
-              <span className="rounded-full bg-[rgba(53,101,240,0.08)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+              <span className="rounded-full bg-[rgba(112,45,58,0.08)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
                 {testimonials.length}
               </span>
             )}
@@ -151,7 +151,7 @@ export default function ContactSection({ content }: { content: Content }) {
                 <li key={testimonial.id} className="flex gap-3.5 py-5 first:pt-2">
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent)] to-[#1d3f99] text-xs font-bold text-white"
+                    className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent)] to-[#4a1e28] text-xs font-bold text-white"
                   >
                     {testimonial.name.slice(0, 1).toUpperCase()}
                   </span>
@@ -176,10 +176,6 @@ export default function ContactSection({ content }: { content: Content }) {
         </Reveal>
       </div>
 
-      <p className="mt-16 text-center text-xs text-[var(--fg-soft)]">
-        {contact.footerText ||
-          `© ${new Date().getFullYear()} ${profile.fullName}. All Rights Reserved.`}
-      </p>
     </div>
   );
 }

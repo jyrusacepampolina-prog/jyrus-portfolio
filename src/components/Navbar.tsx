@@ -106,12 +106,12 @@ export default function Navbar() {
                 key={item.id}
                 href={hrefFor(item.id)}
                 aria-current={isActive ? "true" : undefined}
-                className="relative flex h-full flex-1 items-center justify-center rounded-full text-[12px] font-semibold transition-colors duration-200"
+                className="relative flex h-full flex-1 items-center justify-center rounded-full font-label text-[11px] font-semibold tracking-wide transition-colors duration-200"
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-[0_8px_22px_-6px_rgba(53,101,240,0.9)]"
+                    className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-[0_8px_22px_-6px_rgba(112,45,58,0.65)]"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}

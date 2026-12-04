@@ -14,7 +14,7 @@ export default function PortraitFrame({ src, alt }: { src: string; alt: string }
       >
         <span
           aria-hidden="true"
-          className="absolute -inset-5 rounded-[36px] bg-[radial-gradient(circle_at_50%_40%,rgba(53,101,240,0.28),transparent_70%)] opacity-60 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute -inset-5 rounded-[36px] bg-[radial-gradient(circle_at_50%_40%,rgba(182,154,98,0.35),transparent_70%)] opacity-60 blur-xl transition-opacity duration-500 group-hover:opacity-100"
         />
         <div className="portrait-ring relative overflow-hidden">
           <img src={src} alt={alt} className="block w-[270px] sm:w-[290px]" />

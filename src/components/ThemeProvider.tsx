@@ -8,10 +8,10 @@ import {
   useState,
 } from "react";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark";
 
 const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
-  theme: "dark",
+  theme: "light",
   toggle: () => {},
 });
 
@@ -24,7 +24,7 @@ export default function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
@@ -34,14 +34,14 @@ export default function ThemeProvider({
       } catch {
         stored = null;
       }
-      setTheme(stored === "light" ? "light" : "dark");
+      setTheme(stored === "dark" ? "dark" : "light");
     });
     return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle("theme-light", theme === "light");
+    root.classList.toggle("theme-dark", theme === "dark");
     root.style.colorScheme = theme;
     try {
       localStorage.setItem("jp-theme", theme);
@@ -51,7 +51,7 @@ export default function ThemeProvider({
   }, [theme]);
 
   const toggle = useCallback(
-    () => setTheme((t) => (t === "dark" ? "light" : "dark")),
+    () => setTheme((t) => (t === "light" ? "dark" : "light")),
     []
   );
 

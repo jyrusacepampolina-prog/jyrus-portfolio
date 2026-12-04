@@ -110,7 +110,10 @@ export default function AboutIntro({ content }: { content: Content }) {
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-24 pt-28">
       <Reveal>
-        <h2 className="text-center text-[40px] font-extrabold leading-tight text-[var(--fg)] sm:text-[44px]">
+        <p className="text-center font-label text-[11px] uppercase tracking-[0.35em] text-[var(--gold-soft)]">
+          Tungkol sa Akin
+        </p>
+        <h2 className="title-shimmer mt-4 text-center font-serif text-[40px] font-bold leading-tight text-[var(--fg)] sm:text-[44px]">
           About Me
         </h2>
       </Reveal>
@@ -118,7 +121,7 @@ export default function AboutIntro({ content }: { content: Content }) {
       <div className="mt-20 grid items-start gap-12 lg:grid-cols-[1fr_1.05fr_0.85fr] lg:gap-10">
         <Reveal className="order-2 lg:order-1" delay={0.05}>
           <div>
-          <h3 className="text-[44px] font-extrabold leading-[1.08] tracking-tight sm:text-[50px]">
+          <h3 className="font-serif text-[42px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">
             <span className="text-[var(--accent-soft)]">Hi, I&rsquo;m</span>
             <span className="mt-1 block text-[var(--fg)]">{profile.fullName}</span>
           </h3>

@@ -25,6 +25,34 @@ function splitQuote(body: string): { quote: string | null; paragraphs: string[] 
   return { quote: null, paragraphs: parts };
 }
 
+type ReflectionPiece =
+  | { kind: "text"; text: string }
+  | { kind: "pull"; text: string; lead: string | null };
+
+const INLINE_QUOTE_RE = /[\u201c"]([^\u201c\u201d"]{15,})[\u201d"]/;
+
+function toPieces(paragraphs: string[]): ReflectionPiece[] {
+  const pieces: ReflectionPiece[] = [];
+  for (const paragraph of paragraphs) {
+    const match = INLINE_QUOTE_RE.exec(paragraph);
+    if (!match) {
+      pieces.push({ kind: "text", text: paragraph });
+      continue;
+    }
+    const before = paragraph.slice(0, match.index).trim();
+    const after = paragraph.slice(match.index + match[0].length).trim();
+    const quote = match[1].trim();
+    if (before && before.length <= 90) {
+      pieces.push({ kind: "pull", text: quote, lead: before.replace(/[\u2014:,\s]+$/, "") });
+    } else {
+      if (before) pieces.push({ kind: "text", text: before });
+      pieces.push({ kind: "pull", text: quote, lead: null });
+    }
+    if (after) pieces.push({ kind: "text", text: after });
+  }
+  return pieces;
+}
+
 export default function JourneyReflections({ content }: { content: Content }) {
   const hasJourney = content.journey.entries.length > 0;
   const hasReflections = content.reflections.entries.length > 0;
@@ -112,25 +140,66 @@ export default function JourneyReflections({ content }: { content: Content }) {
                       </h3>
                       <div className="hairline my-6 w-full max-w-[100px]" />
                       {quote ? (
-                        <blockquote className="relative mb-9 border-l-2 border-[var(--accent)] pl-5 md:pl-6">
-                          <p className="font-serif text-xl italic leading-relaxed text-[var(--accent-soft)] md:text-[22px]">
+                        <blockquote className="relative mb-10 text-center">
+                          <p className="mx-auto max-w-[680px] font-quote text-2xl italic leading-[1.4] text-[var(--accent-soft)] md:text-[28px]">
                             &ldquo;{quote}&rdquo;
                           </p>
+                          <div
+                            aria-hidden="true"
+                            className="mt-6 flex items-center justify-center gap-3"
+                          >
+                            <span className="h-px w-12 bg-[var(--gold)] opacity-60" />
+                            <span className="h-1.5 w-1.5 rotate-45 bg-[var(--gold)]" />
+                            <span className="h-px w-12 bg-[var(--gold)] opacity-60" />
+                          </div>
                         </blockquote>
                       ) : null}
                       <div className="relative">
-                        {paragraphs.map((paragraph, j) => (
-                          <p
-                            key={j}
-                            className={`mb-6 text-[15px] leading-[1.95] tracking-[0.01em] text-[var(--foreground)] md:text-base ${
-                              j === 0
-                                ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:font-normal first-letter:leading-[0.85] first-letter:text-[var(--accent-soft)]"
-                                : ""
-                            }`}
-                          >
-                            {paragraph}
-                          </p>
-                        ))}
+                        {(() => {
+                          const pieces = toPieces(paragraphs);
+                          let textIndex = 0;
+                          return pieces.map((piece, k) => {
+                            if (piece.kind === "pull") {
+                              return (
+                                <div
+                                  key={k}
+                                  className="my-12 flex flex-col items-center text-center"
+                                >
+                                  {piece.lead ? (
+                                    <p className="mb-4 font-label text-[11px] uppercase tracking-[0.3em] text-[var(--gold-soft)]">
+                                      {piece.lead}
+                                    </p>
+                                  ) : null}
+                                  <p className="max-w-[640px] font-quote text-[26px] italic leading-[1.35] text-[var(--accent-soft)] md:text-[30px]">
+                                    &ldquo;{piece.text}&rdquo;
+                                  </p>
+                                  <div
+                                    aria-hidden="true"
+                                    className="mt-7 flex items-center gap-3"
+                                  >
+                                    <span className="h-px w-12 bg-[var(--gold)] opacity-60" />
+                                    <span className="h-1.5 w-1.5 rotate-45 bg-[var(--gold)]" />
+                                    <span className="h-px w-12 bg-[var(--gold)] opacity-60" />
+                                  </div>
+                                </div>
+                              );
+                            }
+                            const isFirstText = textIndex === 0;
+                            textIndex += 1;
+                            return (
+                              <p
+                                key={k}
+                                className={`mb-8 text-[15px] leading-[1.95] tracking-[0.01em] text-[var(--foreground)] md:text-[16.5px] ${
+                                  isFirstText
+                                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:font-normal first-letter:leading-[0.85] first-letter:text-[var(--accent-soft)]"
+                                    : ""
+                                }`}
+                              >
+                                {piece.text}
+                              </p>
+                            );
+                          });
+                        })()}
                       </div>
                     </div>
                   </Reveal>

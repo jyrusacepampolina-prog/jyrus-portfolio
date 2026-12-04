@@ -13,7 +13,7 @@ import {
 const TABS: { id: PortfolioTab; label: string; icon: React.ReactNode }[] = [
   {
     id: "projects",
-    label: "Projects",
+    label: "Mga Gawain",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
@@ -22,7 +22,7 @@ const TABS: { id: PortfolioTab; label: string; icon: React.ReactNode }[] = [
   },
   {
     id: "certificates",
-    label: "Certificates",
+    label: "Mga Sertipiko",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="9" r="5" />
@@ -32,7 +32,7 @@ const TABS: { id: PortfolioTab; label: string; icon: React.ReactNode }[] = [
   },
   {
     id: "awards",
-    label: "Awards",
+    label: "Mga Parangal",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3Z" />
@@ -56,7 +56,7 @@ function ArrowButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "left" ? "Scroll backward" : "Scroll forward"}
-      className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-[0_10px_24px_-8px_rgba(53,101,240,0.7)] transition-all duration-200 hover:scale-105 hover:bg-[var(--accent-soft)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100"
+      className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-[0_10px_24px_-8px_rgba(112,45,58,0.55)] transition-all duration-200 hover:scale-105 hover:bg-[var(--accent-soft)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {direction === "left" ? <path d="M19 12H5m6 6-6-6 6-6" /> : <path d="M5 12h14m-6-6 6 6-6 6" />}
@@ -166,6 +166,14 @@ export default function PortfolioClient({
 
   const [tab, setTab] = useState<PortfolioTab>(initialTab);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
+  const categories = [
+    ...new Set(activities.map((a) => a.category).filter((c): c is string => Boolean(c))),
+  ];
+  const visibleActivities = selectedCategory
+    ? activities.filter((a) => a.category === selectedCategory)
+    : activities;
 
   useEffect(() => {
     const onTabEvent = (e: Event) => {
@@ -187,8 +195,11 @@ export default function PortfolioClient({
 
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-28 pt-24">
-      <h2 className="text-center text-[36px] font-extrabold text-[var(--fg)] sm:text-[40px]">
-        Portfolio
+      <p className="text-center font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold)]">
+        Academic Outputs
+      </p>
+      <h2 className="title-shimmer mt-3 text-center font-serif text-4xl font-bold sm:text-5xl">
+        Mga Gawain at Output
       </h2>
 
       <div
@@ -204,14 +215,14 @@ export default function PortfolioClient({
               role="tab"
               aria-selected={active}
               onClick={() => setTab(t.id)}
-              className={`relative flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors duration-200 ${
+              className={`relative flex items-center justify-center gap-2 rounded-lg px-3 py-3 font-label text-[12px] font-semibold tracking-wide transition-colors duration-200 ${
                 active ? "text-white" : "text-[var(--fg)] hover:text-[var(--accent)]"
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="portfolio-tab"
-                  className="absolute inset-0 rounded-xl bg-[var(--accent)] shadow-[0_10px_24px_-10px_rgba(53,101,240,0.8)]"
+                  className="absolute inset-0 rounded-xl bg-[var(--accent)] shadow-[0_10px_24px_-10px_rgba(112,45,58,0.6)]"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -224,20 +235,50 @@ export default function PortfolioClient({
         })}
       </div>
 
+      {categories.length > 0 && tab === "projects" && (
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory(null)}
+            className={`rounded-full border px-4 py-1.5 font-label text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200 ${
+              selectedCategory === null
+                ? "border-transparent bg-[var(--accent)] text-[#f7f3e9]"
+                : "border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--fg-muted)] hover:border-[var(--gold)] hover:text-[var(--accent)]"
+            }`}
+          >
+            Lahat
+          </button>
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              className={`rounded-full border px-4 py-1.5 font-label text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200 ${
+                selectedCategory === category
+                  ? "border-transparent bg-[var(--accent)] text-[#f7f3e9]"
+                  : "border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--fg-muted)] hover:border-[var(--gold)] hover:text-[var(--accent)]"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="mt-14">
         {tab === "projects" && (
           <Carousel
-            empty={activities.length === 0}
+            empty={visibleActivities.length === 0}
             emptyNote="No academic projects have been published yet. Activities will appear here once they are added through the dashboard from the compiled portfolio document."
           >
-            {activities.map((activity, index) => (
+            {visibleActivities.map((activity, index) => (
               <motion.article
                 key={activity.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
-                className="card-light card-sheen group w-[300px] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(53,101,240,0.45)] sm:w-[330px]"
+                className="card-light card-sheen group w-[300px] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(112,45,58,0.4)] sm:w-[330px]"
               >
                 <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[var(--surface-strong)] to-[var(--section-bg)]">
                   {activity.images[0] ? (
@@ -394,7 +435,7 @@ export default function PortfolioClient({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#050b19]/85 p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#17110d]/90 p-6 backdrop-blur-sm"
             onClick={() => setLightbox(null)}
             role="dialog"
             aria-modal="true"

@@ -11,7 +11,7 @@ export default function SectionHeading({
 }) {
   return (
     <Reveal className="mb-12 md:mb-16">
-      <p className="mb-3 text-[11px] font-medium tracking-[0.35em] text-[var(--gold)] uppercase">
+      <p className="mb-3 font-label text-[11px] font-semibold tracking-[0.35em] text-[var(--gold)] uppercase">
         {eyebrow}
       </p>
       <h2 className="title-shimmer font-serif text-4xl font-light md:text-5xl">
