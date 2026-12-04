@@ -1,6 +1,7 @@
 import type { Content, SocialLink } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import SpideyPhoto from "@/components/sections/SpideyPhoto";
+import GlowOrb from "@/components/sections/GlowOrb";
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -90,8 +91,9 @@ export default function ContactSection({ content }: { content: Content }) {
   const { profile, socials, testimonials, contact } = content;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pb-10 pt-24">
-      <div className="grid gap-7 lg:grid-cols-2">
+    <div className="relative mx-auto max-w-[1100px] px-6 pb-10 pt-24">
+      <GlowOrb className="right-[-160px] top-[-80px] h-[340px] w-[340px] opacity-50" />
+      <div className="relative grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full" direction="left">
         <section aria-label="Social connections" className="card-light card-sheen h-full p-8">
           <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>

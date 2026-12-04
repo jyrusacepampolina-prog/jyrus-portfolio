@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Content } from "@/lib/types";
+import GlowOrb from "@/components/sections/GlowOrb";
 
 export default function Hero({ content }: { content: Content }) {
   const reduce = useReducedMotion();
@@ -30,6 +31,7 @@ export default function Hero({ content }: { content: Content }) {
           />
         </motion.div>
         <div className="absolute inset-0 bg-[#17110d]/45" />
+        <GlowOrb className="bottom-[-140px] left-1/2 h-[420px] w-[420px] -translate-x-1/2" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--section-bg)]" />
       </div>
 
@@ -52,7 +54,7 @@ export default function Hero({ content }: { content: Content }) {
               initial={reduce ? undefined : { y: "112%" }}
               animate={{ y: "0%" }}
               transition={{ delay: 0.45, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
+              className="title-glow block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
             >
               PILING LARANG
             </motion.span>

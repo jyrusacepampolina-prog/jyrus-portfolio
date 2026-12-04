@@ -16,6 +16,8 @@ export default function CursorGlow() {
   const ringY = useSpring(rawY, { stiffness: 260, damping: 26, mass: 0.6 });
   const dotX = useSpring(rawX, { stiffness: 900, damping: 45, mass: 0.3 });
   const dotY = useSpring(rawY, { stiffness: 900, damping: 45, mass: 0.3 });
+  const auraX = useSpring(rawX, { stiffness: 90, damping: 22, mass: 0.9 });
+  const auraY = useSpring(rawY, { stiffness: 90, damping: 22, mass: 0.9 });
 
   useEffect(() => {
     if (reduce) return;
@@ -46,6 +48,17 @@ export default function CursorGlow() {
       className="pointer-events-none fixed inset-0 z-[90]"
       style={{ opacity: visible ? 1 : 0, transition: "opacity 200ms" }}
     >
+      <motion.div
+        aria-hidden="true"
+        className="cursor-aura absolute h-[340px] w-[340px] rounded-full"
+        style={{
+          x: auraX,
+          y: auraY,
+          translateX: "-50%",
+          translateY: "-50%",
+          willChange: "transform",
+        }}
+      />
       <motion.div
         className="absolute h-9 w-9 rounded-full border border-[var(--gold)]"
         style={{

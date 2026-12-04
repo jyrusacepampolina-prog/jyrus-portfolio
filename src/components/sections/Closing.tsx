@@ -1,6 +1,7 @@
 import type { Content } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import DrawLine from "@/components/DrawLine";
+import GlowOrb from "@/components/sections/GlowOrb";
 
 export default function Closing({ content }: { content: Content }) {
   const { profile, contact } = content;
@@ -15,6 +16,7 @@ export default function Closing({ content }: { content: Content }) {
           backgroundSize: "900px 900px",
         }}
       />
+      <GlowOrb className="left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 opacity-40" />
       <div className="relative mx-auto max-w-3xl px-6 py-24 text-center md:py-28">
         <Reveal blur={false}>
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold-soft)]">

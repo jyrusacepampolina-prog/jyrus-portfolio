@@ -2,6 +2,7 @@ import type { Content } from "@/lib/types";
 import FolderCards from "@/components/sections/FolderCards";
 import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
+import GlowOrb from "@/components/sections/GlowOrb";
 
 function formatRange(start: string, endDate: string, status: string) {
   if (status) return status;
@@ -108,7 +109,8 @@ export default function AboutIntro({ content }: { content: Content }) {
   const { profile, education } = content;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pb-24 pt-28">
+    <div className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-28">
+      <GlowOrb className="left-[-180px] top-[-60px] h-[360px] w-[360px] opacity-50" />
       <Reveal>
         <p className="text-center font-label text-[11px] uppercase tracking-[0.35em] text-[var(--gold-soft)]">
           Tungkol sa Akin
