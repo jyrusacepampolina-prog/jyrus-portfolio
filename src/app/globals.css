@@ -173,7 +173,44 @@ body,
 
 .hairline {
   background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+  background-size: 200% 100%;
   height: 1px;
+  animation: hairline-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes hairline-shimmer {
+  0%,
+  100% {
+    background-position: 0% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+
+.title-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--foreground) 25%,
+    var(--accent-soft) 45%,
+    var(--foreground) 65%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: title-shimmer 8s ease-in-out infinite;
+}
+
+@keyframes title-shimmer {
+  0%,
+  100% {
+    background-position: 0% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
 }
 
 .glass-card {
@@ -352,7 +389,9 @@ body,
   .animate-float-slow,
   .animate-pulse-glow,
   .animate-hero-zoom,
-  .portrait-ring {
+  .portrait-ring,
+  .hairline,
+  .title-shimmer {
     animation: none;
   }
 }

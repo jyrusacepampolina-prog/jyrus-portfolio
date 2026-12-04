@@ -14,7 +14,7 @@ export default function SectionHeading({
       <p className="mb-3 text-[11px] font-medium tracking-[0.35em] text-[var(--gold)] uppercase">
         {eyebrow}
       </p>
-      <h2 className="font-serif text-4xl font-light text-[var(--foreground)] md:text-5xl">
+      <h2 className="title-shimmer font-serif text-4xl font-light md:text-5xl">
         {title}
       </h2>
       {subtitle ? (

@@ -10,6 +10,21 @@ function formatDate(date: string | null): string | null {
     : parsed.toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" });
 }
 
+function splitQuote(body: string): { quote: string | null; paragraphs: string[] } {
+  const parts = body
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const first = parts[0] ?? "";
+  if (/^["\u201c\u201d]/.test(first) && parts.length > 1) {
+    return {
+      quote: first.replace(/^["\u201c\u201d]+|["\u201c\u201d]+$/g, ""),
+      paragraphs: parts.slice(1),
+    };
+  }
+  return { quote: null, paragraphs: parts };
+}
+
 export default function JourneyReflections({ content }: { content: Content }) {
   const hasJourney = content.journey.entries.length > 0;
   const hasReflections = content.reflections.entries.length > 0;
@@ -77,23 +92,50 @@ export default function JourneyReflections({ content }: { content: Content }) {
           />
           {hasReflections ? (
             <div className="grid gap-6 md:grid-cols-2">
-              {content.reflections.entries.map((entry, i) => (
-                <Reveal key={entry.id} delay={i * 0.08}>
-                  <div
-                    className={`card-sheen glass-card h-full rounded-3xl p-8 ${
-                      content.reflections.entries.length === 1 ? "md:col-span-2" : ""
-                    }`}
-                  >
-                    <h3 className="font-serif text-2xl font-light text-[var(--gold-soft)]">
-                      {entry.title}
-                    </h3>
-                    <div className="hairline my-5 w-full max-w-[100px]" />
-                    <p className="leading-relaxed whitespace-pre-line text-[var(--foreground)]">
-                      {entry.body}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+              {content.reflections.entries.map((entry, i) => {
+                const { quote, paragraphs } = splitQuote(entry.body);
+                return (
+                  <Reveal key={entry.id} delay={i * 0.08}>
+                    <div
+                      className={`card-sheen glass-card relative h-full rounded-3xl p-8 md:p-12 ${
+                        content.reflections.entries.length === 1 ? "md:col-span-2" : ""
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-6 top-0 select-none font-serif text-[130px] leading-none text-[var(--accent)] opacity-[0.08] md:text-[170px]"
+                      >
+                        &rdquo;
+                      </span>
+                      <h3 className="relative font-serif text-2xl font-light text-[var(--gold-soft)]">
+                        {entry.title}
+                      </h3>
+                      <div className="hairline my-6 w-full max-w-[100px]" />
+                      {quote ? (
+                        <blockquote className="relative mb-9 border-l-2 border-[var(--accent)] pl-5 md:pl-6">
+                          <p className="font-serif text-xl italic leading-relaxed text-[var(--accent-soft)] md:text-[22px]">
+                            &ldquo;{quote}&rdquo;
+                          </p>
+                        </blockquote>
+                      ) : null}
+                      <div className="relative gap-12 lg:columns-2">
+                        {paragraphs.map((paragraph, j) => (
+                          <p
+                            key={j}
+                            className={`mb-5 break-inside-avoid leading-[1.9] text-[var(--foreground)] ${
+                              j === 0
+                                ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:font-normal first-letter:leading-[0.85] first-letter:text-[var(--accent-soft)]"
+                                : ""
+                            }`}
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
           ) : (
             <Reveal delay={0.1}>
