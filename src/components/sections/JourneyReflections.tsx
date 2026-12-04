@@ -118,11 +118,11 @@ export default function JourneyReflections({ content }: { content: Content }) {
                           </p>
                         </blockquote>
                       ) : null}
-                      <div className="relative gap-12 lg:columns-2">
+                      <div className="relative">
                         {paragraphs.map((paragraph, j) => (
                           <p
                             key={j}
-                            className={`mb-5 break-inside-avoid leading-[1.9] text-[var(--foreground)] ${
+                            className={`mb-6 text-[15px] leading-[1.95] tracking-[0.01em] text-[var(--foreground)] md:text-base ${
                               j === 0
                                 ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:font-normal first-letter:leading-[0.85] first-letter:text-[var(--accent-soft)]"
                                 : ""
