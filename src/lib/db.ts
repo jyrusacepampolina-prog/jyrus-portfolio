@@ -97,7 +97,6 @@ Sa huli, natutunan ko na ang bawat salita ay may kakayahang magbigay ng kahuluga
     socials: [],
     testimonials: [],
     gallery: [
-      { id: "gal-1", src: "/gallery-1.jpeg", caption: "" },
       { id: "gal-2", src: "/gallery-2.jpeg", caption: "" },
       { id: "gal-3", src: "/gallery-3.jpeg", caption: "" },
       { id: "gal-4", src: "/gallery-4.jpeg", caption: "" },

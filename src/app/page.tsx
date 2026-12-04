@@ -38,9 +38,9 @@ async function HomeSections() {
     .filter((g) => g.src)
     .map((g) => g.src as string);
   const fallbackBackdrops = [
-    "/gallery-1.jpeg",
     "/gallery-2.jpeg",
     "/gallery-3.jpeg",
+    "/gallery-4.jpeg",
   ];
   const perSection = Math.max(1, Math.ceil(galleryImages.length / 3));
   const backdrops = [0, 1, 2].map((i) => {
