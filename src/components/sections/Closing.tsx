@@ -6,6 +6,7 @@ import type { Content } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import SectionDivider from "@/components/SectionDivider";
 import SectionCurtain from "@/components/SectionCurtain";
+import FluidField from "@/components/FluidField";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
 import SplitChars from "@/components/SplitChars";
@@ -42,6 +43,15 @@ export default function Closing({ content }: { content: Content }) {
         <span />
         <span />
       </div>
+      <FluidField
+        opacity={0.4}
+        colors={[
+          "rgba(182, 154, 98, 0.6)",
+          "rgba(112, 45, 58, 0.55)",
+          "rgba(212, 184, 126, 0.4)",
+          "rgba(52, 76, 61, 0.5)",
+        ]}
+      />
       <GlowOrb className="left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 opacity-40" />
       <GoldDust density={30} />
       <motion.div

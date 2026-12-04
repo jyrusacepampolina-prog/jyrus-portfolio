@@ -3,6 +3,7 @@ import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
 import GlowOrb from "@/components/sections/GlowOrb";
 import MorphBlob from "@/components/MorphBlob";
+import FluidField from "@/components/FluidField";
 import SplitChars from "@/components/SplitChars";
 import Magnetic from "@/components/Magnetic";
 
@@ -16,6 +17,15 @@ export default function AboutIntro({ content }: { content: Content }) {
         <span />
         <span />
       </div>
+      <FluidField
+        opacity={0.3}
+        colors={[
+          "rgba(182, 154, 98, 0.4)",
+          "rgba(112, 45, 58, 0.22)",
+          "rgba(52, 76, 61, 0.26)",
+          "rgba(233, 224, 209, 0.4)",
+        ]}
+      />
       <GlowOrb className="left-[-180px] top-[-60px] h-[360px] w-[360px] opacity-50" />
       <MorphBlob
         className="left-[-170px] top-[320px] hidden h-[430px] w-[430px] lg:block"

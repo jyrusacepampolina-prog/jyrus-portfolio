@@ -779,6 +779,28 @@ body,
   animation: chroma-drift 9s ease-in-out infinite;
 }
 
+.click-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(182, 154, 98, 0.8);
+  box-shadow: 0 0 18px rgba(182, 154, 98, 0.35);
+  animation: click-ripple 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes click-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grain-overlay,
   .aurora span,
