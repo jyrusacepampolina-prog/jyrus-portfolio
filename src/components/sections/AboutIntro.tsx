@@ -1,112 +1,10 @@
 import type { Content } from "@/lib/types";
-import FolderCards from "@/components/sections/FolderCards";
 import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
 import GlowOrb from "@/components/sections/GlowOrb";
 
-function formatRange(start: string, endDate: string, status: string) {
-  if (status) return status;
-  if (start && endDate) return `${start} — ${endDate}`;
-  return start || endDate || "";
-}
-
-function Timeline({
-  title,
-  entries,
-  emptyNote,
-}: {
-  title: string;
-  entries: {
-    id: string;
-    primary: string;
-    secondary: string;
-    range: string;
-    description: string;
-    logo: string | null;
-    status: string;
-  }[];
-  emptyNote: string;
-}) {
-  return (
-    <div>
-      <h3 className="text-xl font-bold text-[var(--fg)]">{title}</h3>
-      <div className="relative mt-7 space-y-9 pl-1">
-        {entries.length === 0 ? (
-          <p className="relative pl-10 text-sm leading-relaxed text-[var(--fg-soft)]">
-            <span
-              aria-hidden="true"
-              className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--surface-border)] bg-[var(--surface-strong)] text-[10px] font-bold text-[var(--fg-soft)]"
-            >
-              1
-            </span>
-            {emptyNote}
-          </p>
-        ) : (
-          entries.map((entry, index) => {
-            const current = index === 0;
-            return (
-              <article key={entry.id} className="relative">
-                {index < entries.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-[11px] top-8 h-[calc(100%-0.5rem)] w-px bg-[var(--surface-border)]"
-                  />
-                )}
-                <div className="flex items-start gap-4">
-                  <span
-                    aria-hidden="true"
-                    className={`relative z-10 mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full text-[10px] font-bold ${
-                      current
-                        ? "bg-[var(--fg)] text-[var(--section-bg)]"
-                        : "border border-[var(--surface-border)] bg-[var(--surface-strong)] text-[var(--fg-muted)]"
-                    }`}
-                  >
-                    {index + 1}
-                  </span>
-                  {entry.logo ? (
-                    <img
-                      src={`/api/media/${entry.logo}`}
-                      alt=""
-                      className="h-10 w-10 flex-none rounded-lg border border-[var(--surface-border)] object-cover"
-                    />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] text-xs font-bold text-[var(--accent-soft)]"
-                    >
-                      {entry.primary.slice(0, 2).toUpperCase()}
-                    </span>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h4 className="text-[15px] font-semibold leading-snug text-[var(--fg)]">
-                        {entry.primary}
-                      </h4>
-                      <span className="flex-none text-[11px] font-medium text-[var(--fg-soft)]">
-                        {entry.range}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-[13px] font-medium text-[var(--accent-soft)]">
-                      {entry.secondary}
-                    </p>
-                    {entry.description ? (
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--fg-soft)]">
-                        {entry.description}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
-              </article>
-            );
-          })
-        )}
-      </div>
-    </div>
-  );
-}
-
 export default function AboutIntro({ content }: { content: Content }) {
-  const { profile, education } = content;
+  const { profile } = content;
 
   return (
     <div className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-28">
@@ -171,23 +69,6 @@ export default function AboutIntro({ content }: { content: Content }) {
         </Reveal>
       </div>
 
-      <Reveal className="mx-auto mt-24 max-w-2xl">
-        <Timeline
-          title="Education"
-          emptyNote="Education entries will appear here once added through the dashboard."
-          entries={education.map((e) => ({
-            id: e.id,
-            primary: e.institution,
-            secondary: e.field || e.qualification,
-            range: formatRange(e.startDate, e.endDate, e.status),
-            description: e.description,
-            logo: e.logo,
-            status: e.status,
-          }))}
-        />
-      </Reveal>
-
-      <FolderCards content={content} />
     </div>
   );
 }

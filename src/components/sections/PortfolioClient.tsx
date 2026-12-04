@@ -175,6 +175,17 @@ export default function PortfolioClient({
     ? activities.filter((a) => a.category === selectedCategory)
     : activities;
 
+  const tabCounts: Record<PortfolioTab, number> = {
+    projects: activities.length,
+    certificates: certificates.length,
+    awards: awards.length,
+  };
+  const visibleTabs = TABS.filter((t) => tabCounts[t.id] > 0);
+  const showTabBar = visibleTabs.length > 1;
+  const effectiveTab = visibleTabs.some((t) => t.id === tab)
+    ? tab
+    : (visibleTabs[0]?.id ?? "projects");
+
   useEffect(() => {
     const onTabEvent = (e: Event) => {
       const detail = (e as CustomEvent).detail as PortfolioTab;
@@ -205,10 +216,13 @@ export default function PortfolioClient({
       <div
         role="tablist"
         aria-label="Portfolio categories"
-        className="mx-auto mt-10 grid w-full max-w-[540px] grid-cols-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-bg)] p-1.5 shadow-[0_16px_40px_-24px_rgba(41,41,41,0.35)]"
+        className={`mx-auto mt-10 grid w-full max-w-[540px] rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-bg)] p-1.5 shadow-[0_16px_40px_-24px_rgba(41,41,41,0.35)] ${
+          showTabBar ? "grid-cols-3" : "hidden"
+        }`}
       >
         {TABS.map((t) => {
-          const active = tab === t.id;
+          if (tabCounts[t.id] === 0) return null;
+          const active = effectiveTab === t.id;
           return (
             <button
               key={t.id}
@@ -235,7 +249,7 @@ export default function PortfolioClient({
         })}
       </div>
 
-      {categories.length > 0 && tab === "projects" && (
+      {categories.length > 0 && effectiveTab === "projects" && (
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
@@ -266,7 +280,7 @@ export default function PortfolioClient({
       )}
 
       <div className="mt-14">
-        {tab === "projects" && (
+        {effectiveTab === "projects" && (
           <Carousel
             empty={visibleActivities.length === 0}
             emptyNote="No academic projects have been published yet. Activities will appear here once they are added through the dashboard from the compiled portfolio document."
@@ -329,7 +343,7 @@ export default function PortfolioClient({
           </Carousel>
         )}
 
-        {tab === "certificates" && (
+        {effectiveTab === "certificates" && (
           <Carousel
             empty={certificates.length === 0}
             emptyNote="Certificates will appear here once they are uploaded through the dashboard. The structure is ready."
@@ -384,7 +398,7 @@ export default function PortfolioClient({
           </Carousel>
         )}
 
-        {tab === "awards" && (
+        {effectiveTab === "awards" && (
           <Carousel
             empty={awards.length === 0}
             emptyNote="Awards and academic recognitions will appear here once they are added through the dashboard."
