@@ -6,6 +6,7 @@ import MusicPlayer from "@/components/MusicPlayer";
 import ThemeProvider from "@/components/ThemeProvider";
 import ScrollProgress from "@/components/ScrollProgress";
 import CursorGlow from "@/components/CursorGlow";
+import GrainOverlay from "@/components/GrainOverlay";
 import SmoothScroll from "@/components/SmoothScroll";
 import BackToTop from "@/components/BackToTop";
 import { site } from "@/lib/site";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SmoothScroll />
           <BackToTop />
           <CursorGlow />
+          <GrainOverlay />
           <Navbar />
           <main className="relative z-10 flex-1">{children}</main>
           <MusicPlayer />

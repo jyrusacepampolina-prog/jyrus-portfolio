@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import ClipReveal from "@/components/ClipReveal";
 
 export default function SpideyPhoto({ src }: { src: string }) {
   const reduce = useReducedMotion();
@@ -24,16 +25,18 @@ export default function SpideyPhoto({ src }: { src: string }) {
           aria-hidden="true"
           className="absolute -inset-3 rounded-lg bg-[radial-gradient(circle_at_50%_45%,rgba(182,154,98,0.4),transparent_70%)] opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-100"
         />
-        <div className="card-sheen relative overflow-hidden rounded-md">
-          <img
-            src={src}
-            alt="Spider-Man in a Santa hat"
-            loading="lazy"
-            className={`relative block w-52 rounded-md border border-[var(--surface-border)] sm:w-56 ${
-              reduce ? "" : "glow-pulse animate-wiggle"
-            }`}
-          />
-        </div>
+        <ClipReveal className="relative rounded-md">
+          <div className="card-sheen relative overflow-hidden rounded-md">
+            <img
+              src={src}
+              alt="Spider-Man in a Santa hat"
+              loading="lazy"
+              className={`relative block w-52 rounded-md border border-[var(--surface-border)] sm:w-56 ${
+                reduce ? "" : "glow-pulse animate-wiggle"
+              }`}
+            />
+          </div>
+        </ClipReveal>
       </motion.div>
     </div>
   );

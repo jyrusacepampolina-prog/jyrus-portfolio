@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import DrawLine from "@/components/DrawLine";
+import SplitChars from "@/components/SplitChars";
 
 export default function SectionHeading({
   eyebrow,
@@ -23,7 +24,7 @@ export default function SectionHeading({
         </span>
       ) : null}
       <p className="mb-3 font-label text-[11px] font-semibold tracking-[0.35em] text-[var(--gold)] uppercase">
-        {eyebrow}
+        <SplitChars text={eyebrow} />
       </p>
       <h2 className="title-shimmer font-serif text-4xl font-light md:text-5xl">
         {title}

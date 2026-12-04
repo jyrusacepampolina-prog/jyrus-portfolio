@@ -150,7 +150,7 @@ export default function JourneyReflections({ content }: { content: Content }) {
                       <div className="hairline my-6 w-full max-w-[100px]" />
                       {quote ? (
                         <blockquote className="relative mb-10 text-center">
-                          <p className="mx-auto max-w-[680px] font-quote text-2xl italic leading-[1.4] text-[var(--accent-soft)] md:text-[28px]">
+                          <p className="quote-shimmer mx-auto max-w-[680px] font-quote text-2xl italic leading-[1.4] md:text-[28px]">
                             &ldquo;{quote}&rdquo;
                           </p>
                           <div
@@ -179,7 +179,7 @@ export default function JourneyReflections({ content }: { content: Content }) {
                                       {piece.lead}
                                     </p>
                                   ) : null}
-                                  <p className="max-w-[640px] font-quote text-[26px] italic leading-[1.35] text-[var(--accent-soft)] md:text-[30px]">
+                                  <p className="quote-shimmer max-w-[640px] font-quote text-[26px] italic leading-[1.35] md:text-[30px]">
                                     &ldquo;{piece.text}&rdquo;
                                   </p>
                                   <div

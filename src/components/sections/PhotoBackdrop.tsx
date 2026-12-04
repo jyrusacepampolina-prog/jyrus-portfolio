@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import type { ReactNode } from "react";
 
 const MAX_ZOOM = 2.1;
@@ -17,6 +22,11 @@ export default function PhotoBackdrop({
 }) {
   const reduce = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const parY = useTransform(scrollYProgress, [0, 1], ["-3.5%", "3.5%"]);
   const [index, setIndex] = useState(0);
   const [capped, setCapped] = useState(false);
   const current = srcs.length > 0 ? index % srcs.length : 0;
@@ -59,6 +69,10 @@ export default function PhotoBackdrop({
           className="absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl"
         />
       ) : null}
+      <motion.div
+        className="absolute inset-0"
+        style={reduce ? undefined : { y: parY, scale: 1.09 }}
+      >
       {srcs.map((src, i) => (
         <img
           key={src}
@@ -77,6 +91,7 @@ export default function PhotoBackdrop({
           } ${i === current ? "opacity-100" : "opacity-0"}`}
         />
       ))}
+      </motion.div>
       <div
         aria-hidden="true"
         className="absolute inset-0"

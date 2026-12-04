@@ -1,15 +1,33 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Content } from "@/lib/types";
 import Reveal from "@/components/Reveal";
-import DrawLine from "@/components/DrawLine";
+import SectionDivider from "@/components/SectionDivider";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
+import SplitChars from "@/components/SplitChars";
 import SplitWords from "@/components/SplitWords";
 
 export default function Closing({ content }: { content: Content }) {
   const { profile, contact } = content;
+  const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end end"],
+  });
+  const endScale = useTransform(scrollYProgress, [0.35, 1], [0.97, 1]);
+  const endOpacity = useTransform(scrollYProgress, [0.35, 0.7], [0.55, 1]);
 
   return (
-    <section id="closing" className="relative bg-[var(--forest)] text-[#f7f3e9]" aria-label="Closing">
+    <section
+      id="closing"
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[var(--forest)] text-[#f7f3e9]"
+      aria-label="Closing"
+    >
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-50"
@@ -18,12 +36,20 @@ export default function Closing({ content }: { content: Content }) {
           backgroundSize: "900px 900px",
         }}
       />
+      <div aria-hidden="true" className="aurora">
+        <span />
+        <span />
+        <span />
+      </div>
       <GlowOrb className="left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 opacity-40" />
       <GoldDust density={30} />
-      <div className="relative mx-auto max-w-3xl px-6 py-24 text-center md:py-28">
+      <motion.div
+        style={reduce ? undefined : { scale: endScale, opacity: endOpacity }}
+        className="relative mx-auto max-w-3xl px-6 py-24 text-center md:py-28"
+      >
         <Reveal blur={false}>
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold-soft)]">
-            Payapang Pagtatapos
+            <SplitChars text="Payapang Pagtatapos" delay={0.1} stagger={0.035} />
           </p>
         </Reveal>
         <Reveal delay={0.12}>
@@ -40,13 +66,13 @@ export default function Closing({ content }: { content: Content }) {
             — Gat Jose Rizal
           </p>
         </Reveal>
-        <DrawLine className="hairline mx-auto mt-10 w-full max-w-[160px]" delay={0.3} />
+        <SectionDivider className="mt-12" />
         <Reveal delay={0.35}>
-          <p className="mt-10 font-quote text-xl italic text-[#f7f3e9]/85">
+          <p className="quote-shimmer-dark mt-10 font-quote text-xl italic">
             {profile.tagline}
           </p>
         </Reveal>
-      </div>
+      </motion.div>
 
       <div className="relative border-t border-[#f7f3e9]/15">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-4 px-6 py-8 text-center">
