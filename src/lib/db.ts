@@ -74,6 +74,11 @@ function defaultContent(): Content {
     awards: [],
     socials: [],
     testimonials: [],
+    gallery: [
+      { id: "gal-1", src: "/gallery-1.jpeg", caption: "" },
+      { id: "gal-2", src: "/gallery-2.jpeg", caption: "" },
+      { id: "gal-3", src: "/gallery-3.jpeg", caption: "" },
+    ],
     contact: {
       note: "Para sa mga katanungan tungkol sa portfolio na ito, maaari akong kontakin sa pamamagitan ng pindutan sa ibaba.",
       footerText: "© 2027 Jyrus Ace P. Pampolina. All Rights Reserved.",
@@ -108,6 +113,7 @@ export function readContent(): Content {
       awards: Array.isArray(raw.awards) ? raw.awards : base.awards,
       socials: Array.isArray(raw.socials) ? raw.socials : base.socials,
       testimonials: Array.isArray(raw.testimonials) ? raw.testimonials : base.testimonials,
+      gallery: Array.isArray(raw.gallery) ? raw.gallery : base.gallery,
       contact: { ...base.contact, ...raw.contact },
       music: { ...base.music, ...raw.music },
     };

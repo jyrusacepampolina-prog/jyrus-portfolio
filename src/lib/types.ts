@@ -74,6 +74,12 @@ export type Award = {
   image: string | null;
 };
 
+export type GalleryImage = {
+  id: string;
+  src: string | null;
+  caption: string;
+};
+
 export type SocialLink = {
   id: string;
   platform: string;
@@ -133,6 +139,7 @@ export type Content = {
   awards: Award[];
   socials: SocialLink[];
   testimonials: Testimonial[];
+  gallery: GalleryImage[];
   contact: {
     note: string;
     footerText: string;

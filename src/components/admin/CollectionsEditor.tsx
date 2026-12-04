@@ -10,7 +10,7 @@ type FieldDef = {
 };
 
 type CollectionDef = {
-  key: "education" | "experience" | "certificates" | "awards" | "socials" | "testimonials";
+  key: "education" | "experience" | "certificates" | "awards" | "socials" | "testimonials" | "gallery";
   label: string;
   addLabel: string;
   fields: FieldDef[];
@@ -70,6 +70,20 @@ const COLLECTIONS: CollectionDef[] = [
       { name: "image", label: "Award image (optional)", type: "image" },
     ],
     make: () => ({ id: newId(), title: "", issuer: "", date: "", description: "", image: null }),
+  },
+  {
+    key: "gallery",
+    label: "Snapshots",
+    addLabel: "Add photo",
+    fields: [
+      { name: "caption", label: "Caption (optional)", type: "text" },
+      { name: "src", label: "Photo", type: "image" },
+    ],
+    make: () => ({
+      id: newId(),
+      src: null,
+      caption: "",
+    }),
   },
   {
     key: "socials",

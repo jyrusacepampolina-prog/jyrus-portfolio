@@ -8,6 +8,7 @@ import ContactSection from "@/components/sections/ContactSection";
 import JourneyReflections from "@/components/sections/JourneyReflections";
 import Archive from "@/components/sections/Archive";
 import Acknowledgments from "@/components/sections/Acknowledgments";
+import Snapshots from "@/components/sections/Snapshots";
 import { readContent } from "@/lib/db";
 import type { Content } from "@/lib/types";
 
@@ -39,9 +40,11 @@ async function HomeSections() {
         <div id="archive" className="mx-auto max-w-[1100px] px-6 pb-24">
           <Archive content={content} />
         </div>
-        <div className="mx-auto max-w-[1100px] px-6 pb-28">
+        <div className="mx-auto max-w-[1100px] px-6 pb-4">
           <Acknowledgments content={content} />
         </div>
+
+        <Snapshots content={content} />
       </div>
 
       <div id="portfolio" className="topo-light theme-light">
