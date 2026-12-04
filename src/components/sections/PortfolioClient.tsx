@@ -230,9 +230,13 @@ export default function PortfolioClient({
             empty={activities.length === 0}
             emptyNote="No academic projects have been published yet. Activities will appear here once they are added through the dashboard from the compiled portfolio document."
           >
-            {activities.map((activity) => (
-              <article
+            {activities.map((activity, index) => (
+              <motion.article
                 key={activity.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
                 className="card-light card-sheen group w-[300px] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(53,101,240,0.45)] sm:w-[330px]"
               >
                 <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[#12234d] to-[#050b19]">
@@ -279,7 +283,7 @@ export default function PortfolioClient({
                     </Link>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </Carousel>
         )}
@@ -289,9 +293,13 @@ export default function PortfolioClient({
             empty={certificates.length === 0}
             emptyNote="Certificates will appear here once they are uploaded through the dashboard. The structure is ready."
           >
-            {certificates.map((certificate) => (
-              <figure
+            {certificates.map((certificate, index) => (
+              <motion.figure
                 key={certificate.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
                 className="card-light group w-[420px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
               >
                 <button
@@ -330,7 +338,7 @@ export default function PortfolioClient({
                   </div>
                   <span className="flex-none text-xs text-[#737373]">{certificate.date}</span>
                 </figcaption>
-              </figure>
+              </motion.figure>
             ))}
           </Carousel>
         )}
@@ -340,9 +348,13 @@ export default function PortfolioClient({
             empty={awards.length === 0}
             emptyNote="Awards and academic recognitions will appear here once they are added through the dashboard."
           >
-            {awards.map((award) => (
-              <article
+            {awards.map((award, index) => (
+              <motion.article
                 key={award.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
                 className="card-light group w-[360px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
               >
                 <div className="flex h-52 items-center justify-center overflow-hidden bg-white p-5">
@@ -370,7 +382,7 @@ export default function PortfolioClient({
                     </p>
                   ) : null}
                 </div>
-              </article>
+              </motion.article>
             ))}
           </Carousel>
         )}

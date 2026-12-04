@@ -1,8 +1,32 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import type { Award, Certificate, Content } from "@/lib/types";
 import { requestPortfolioTab, type PortfolioTab } from "@/lib/portfolio-tab";
+
+function AnimatedNumber({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) {
+      const raf = requestAnimationFrame(() => setDisplay(value));
+      return () => cancelAnimationFrame(raf);
+    }
+    const controls = animate(0, value, {
+      duration: 0.9,
+      ease: "easeOut",
+      onUpdate: (v) => setDisplay(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, value, reduce]);
+
+  return <span ref={ref}>{display}</span>;
+}
 
 type CardDef = {
   tab: PortfolioTab;
@@ -93,7 +117,7 @@ export default function FolderCards({ content }: { content: Content }) {
               <div className="flex items-end justify-between gap-2">
                 <div>
                   <p className="text-3xl font-extrabold leading-none text-white">
-                    {card.count}
+                    <AnimatedNumber value={card.count} />
                   </p>
                   <p className="mt-1.5 text-xs font-semibold text-white/65">
                     {card.label}

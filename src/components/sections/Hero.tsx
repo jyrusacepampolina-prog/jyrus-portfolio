@@ -1,11 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Content } from "@/lib/types";
 
 export default function Hero({ content }: { content: Content }) {
   const reduce = useReducedMotion();
   const { profile } = content;
+  const { scrollY } = useScroll();
+  const bgY = useTransform(scrollY, [0, 700], [0, 130]);
+  const bgScale = useTransform(scrollY, [0, 700], [1.06, 1]);
 
   return (
     <section
@@ -14,11 +17,16 @@ export default function Hero({ content }: { content: Content }) {
       aria-label="Home"
     >
       <div className="absolute inset-0">
-        <img
-          src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
-          alt=""
-          className="h-full w-full object-cover object-center"
-        />
+        <motion.div
+          className="h-full w-full"
+          style={reduce ? undefined : { y: bgY, scale: bgScale }}
+        >
+          <img
+            src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
+            alt=""
+            className="h-full w-full object-cover object-center"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-[#030713]/25" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#050b19]" />
       </div>

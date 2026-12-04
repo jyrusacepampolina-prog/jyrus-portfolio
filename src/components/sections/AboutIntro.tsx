@@ -1,5 +1,6 @@
 import type { Content } from "@/lib/types";
 import FolderCards from "@/components/sections/FolderCards";
+import Reveal from "@/components/Reveal";
 
 function formatRange(start: string, endDate: string, status: string) {
   if (status) return status;
@@ -103,16 +104,19 @@ function Timeline({
 }
 
 export default function AboutIntro({ content }: { content: Content }) {
-  const { profile, education, experience } = content;
+  const { profile, education } = content;
 
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-24 pt-28">
-      <h2 className="text-center text-[40px] font-extrabold leading-tight text-white sm:text-[44px]">
-        About Me
-      </h2>
+      <Reveal>
+        <h2 className="text-center text-[40px] font-extrabold leading-tight text-white sm:text-[44px]">
+          About Me
+        </h2>
+      </Reveal>
 
       <div className="mt-20 grid items-start gap-12 lg:grid-cols-[1fr_1.05fr_0.85fr] lg:gap-10">
-        <div className="order-2 lg:order-1">
+        <Reveal className="order-2 lg:order-1" delay={0.05}>
+          <div>
           <h3 className="text-[44px] font-extrabold leading-[1.08] tracking-tight sm:text-[50px]">
             <span className="text-[var(--accent-soft)]">Hi, I&rsquo;m</span>
             <span className="mt-1 block text-white">{profile.fullName}</span>
@@ -127,9 +131,11 @@ export default function AboutIntro({ content }: { content: Content }) {
             </svg>
             View CV
           </a>
-        </div>
+          </div>
+        </Reveal>
 
-        <div className="order-1 flex justify-center lg:order-2">
+        <Reveal className="order-1 flex justify-center lg:order-2" delay={0.15}>
+          <div className="flex justify-center">
           {profile.portrait ? (
             <img
               src={`/api/media/${profile.portrait}`}
@@ -143,9 +149,11 @@ export default function AboutIntro({ content }: { content: Content }) {
               className="w-[270px] object-cover object-top sm:w-[290px] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
             />
           )}
-        </div>
+          </div>
+        </Reveal>
 
-        <div className="order-3">
+        <Reveal className="order-3" delay={0.25}>
+          <div>
           <p className="text-[15px] leading-[1.85] text-white/70">{profile.aboutIntro}</p>
           <p className="mt-5 text-[15px] leading-[1.85] text-white/70">{profile.goals}</p>
           <ul className="mt-6 space-y-2.5">
@@ -162,10 +170,11 @@ export default function AboutIntro({ content }: { content: Content }) {
             </svg>
             View Projects
           </a>
-        </div>
+          </div>
+        </Reveal>
       </div>
 
-      <div className="mt-24 grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <Reveal className="mx-auto mt-24 max-w-2xl">
         <Timeline
           title="Education"
           emptyNote="Education entries will appear here once added through the dashboard."
@@ -179,20 +188,7 @@ export default function AboutIntro({ content }: { content: Content }) {
             status: e.status,
           }))}
         />
-        <Timeline
-          title="Experience"
-          emptyNote="Experience entries will appear here once added through the dashboard."
-          entries={experience.map((e) => ({
-            id: e.id,
-            primary: e.organization,
-            secondary: e.role,
-            range: formatRange(e.startDate, e.endDate, e.status),
-            description: e.description,
-            logo: e.logo,
-            status: e.status,
-          }))}
-        />
-      </div>
+      </Reveal>
 
       <FolderCards content={content} />
     </div>

@@ -1,4 +1,5 @@
 import type { Content, SocialLink } from "@/lib/types";
+import Reveal from "@/components/Reveal";
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -90,7 +91,8 @@ export default function ContactSection({ content }: { content: Content }) {
   return (
     <div className="mx-auto max-w-[1100px] px-6 pb-10 pt-24">
       <div className="grid gap-7 lg:grid-cols-2">
-        <section aria-label="Social connections" className="card-light p-8">
+        <Reveal className="h-full">
+        <section aria-label="Social connections" className="card-light h-full p-8">
           <h3 className="text-2xl font-bold text-[#292929]">Let&rsquo;s Connect</h3>
           <p className="mt-2 text-sm text-[#737373]">
             Find me on these platforms, or send a message by email.
@@ -129,8 +131,10 @@ export default function ContactSection({ content }: { content: Content }) {
             />
           </div>
         </section>
+        </Reveal>
 
-        <section aria-label="Visitor comments" className="card-light p-8">
+        <Reveal className="h-full" delay={0.12}>
+        <section aria-label="Visitor comments" className="card-light h-full p-8">
           <div className="flex items-baseline justify-between">
             <h3 className="text-2xl font-bold text-[#292929]">Comments</h3>
             {testimonials.length > 0 && (
@@ -180,6 +184,7 @@ export default function ContactSection({ content }: { content: Content }) {
             </ul>
           )}
         </section>
+        </Reveal>
       </div>
 
       <p className="mt-16 text-center text-xs text-[#9c9ca1]">
