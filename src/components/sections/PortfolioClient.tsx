@@ -67,13 +67,13 @@ function ArrowButton({
 
 function EmptyState({ note }: { note: string }) {
   return (
-    <div className="card-light flex flex-col items-center justify-center px-8 py-16 text-center">
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(53,101,240,0.08)] text-[var(--accent)]">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <div className="card-light mx-auto flex max-w-lg flex-col items-center justify-center px-8 py-10 text-center">
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(53,101,240,0.08)] text-[var(--accent)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 5v14m-7-7h14" />
         </svg>
       </span>
-      <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#737373]">{note}</p>
+      <p className="mt-3 text-[13px] leading-relaxed text-[#9c9ca1]">{note}</p>
     </div>
   );
 }

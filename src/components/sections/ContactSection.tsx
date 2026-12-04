@@ -98,20 +98,17 @@ export default function ContactSection({ content }: { content: Content }) {
             Find me on these platforms, or send a message by email.
           </p>
 
-          <div className="mt-6 space-y-3">
-            {socials.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#e2e2e6] px-4 py-6 text-center text-sm text-[#737373]">
-                Social links will appear here once they are added through the
-                dashboard.
-              </p>
-            ) : (
-              socials.map((social) => <SocialRow key={social.id} social={social} />)
-            )}
-          </div>
+          {socials.length > 0 && (
+            <div className="mt-6 space-y-3">
+              {socials.map((social) => (
+                <SocialRow key={social.id} social={social} />
+              ))}
+            </div>
+          )}
 
           <a
             href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jyrusacepampolina@gmail.com"}`}
-            className="btn-accent mt-6"
+            className={`btn-accent ${socials.length > 0 ? "mt-6" : "mt-8"}`}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -145,17 +142,10 @@ export default function ContactSection({ content }: { content: Content }) {
           </div>
 
           {testimonials.length === 0 ? (
-            <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-[#e2e2e6] px-6 py-14 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgba(53,101,240,0.08)] text-[var(--accent)]">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 12a8 8 0 0 1-8 8H4l2.5-2.5A8 8 0 1 1 21 12Z" />
-                </svg>
-              </span>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#737373]">
-                No comments yet. Messages from classmates, teachers, and
-                visitors will appear here once added through the dashboard.
-              </p>
-            </div>
+            <p className="mt-8 text-sm leading-relaxed text-[#9c9ca1]">
+              Messages from classmates, teachers, and visitors will appear here
+              once added through the dashboard.
+            </p>
           ) : (
             <ul className="mt-4 max-h-[560px] divide-y divide-[#eeeef1] overflow-y-auto pr-1">
               {testimonials.map((testimonial) => (

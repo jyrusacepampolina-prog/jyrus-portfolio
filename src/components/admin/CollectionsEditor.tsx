@@ -73,7 +73,7 @@ const COLLECTIONS: CollectionDef[] = [
   },
   {
     key: "gallery",
-    label: "Snapshots",
+    label: "Section backgrounds",
     addLabel: "Add photo",
     fields: [
       { name: "caption", label: "Caption (optional)", type: "text" },
