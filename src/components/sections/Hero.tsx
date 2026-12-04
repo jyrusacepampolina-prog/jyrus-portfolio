@@ -12,7 +12,7 @@ import type { Content } from "@/lib/types";
 import MorphBlob from "@/components/MorphBlob";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
-import SplitWords from "@/components/SplitWords";
+import SplitChars from "@/components/SplitChars";
 import Magnetic from "@/components/Magnetic";
 
 export default function Hero({ content }: { content: Content }) {
@@ -86,11 +86,10 @@ export default function Hero({ content }: { content: Content }) {
         </motion.p>
 
         <h1 className="relative mt-4">
-          <SplitWords
+          <SplitChars
             text="PILING LARANG"
-            delay={0.45}
-            stagger={0.16}
-            depth
+            delay={0.5}
+            stagger={0.05}
             className="title-glow chroma block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
           />
           <motion.span
@@ -108,7 +107,7 @@ export default function Hero({ content }: { content: Content }) {
           transition={{ delay: 0.9, duration: 0.8 }}
           className="mt-3 font-quote text-2xl italic text-[#f7f3e9]/90 md:text-3xl"
         >
-          {profile.filipinoTagline}
+          <SplitChars text={profile.filipinoTagline} delay={1} stagger={0.012} />
         </motion.p>
 
         <motion.div

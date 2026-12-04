@@ -3,6 +3,7 @@ import Reveal from "@/components/Reveal";
 import SpideyPhoto from "@/components/sections/SpideyPhoto";
 import GlowOrb from "@/components/sections/GlowOrb";
 import Magnetic from "@/components/Magnetic";
+import SplitChars from "@/components/SplitChars";
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -97,7 +98,9 @@ export default function ContactSection({ content }: { content: Content }) {
       <div className="relative grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full" direction="left">
         <section aria-label="Social connections" className="card-light card-sheen h-full p-8">
-          <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>
+          <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">
+            <SplitChars text="Let’s Connect" delay={0.1} stagger={0.025} />
+          </h3>
           <p className="mt-2 text-sm text-[var(--fg-muted)]">
             Find me on these platforms, or send a message by email.
           </p>
@@ -139,7 +142,9 @@ export default function ContactSection({ content }: { content: Content }) {
         <Reveal className="h-full" delay={0.12} direction="right">
         <section aria-label="Visitor comments" className="card-light card-sheen h-full p-8">
           <div className="flex items-baseline justify-between">
-            <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">Comments</h3>
+            <h3 className="font-serif text-2xl font-bold text-[var(--fg)]">
+              <SplitChars text="Comments" delay={0.1} stagger={0.025} />
+            </h3>
             {testimonials.length > 0 && (
               <span className="rounded-full bg-[rgba(112,45,58,0.08)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
                 {testimonials.length}

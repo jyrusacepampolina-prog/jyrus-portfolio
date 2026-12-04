@@ -27,7 +27,7 @@ export default function SectionHeading({
         <SplitChars text={eyebrow} />
       </p>
       <h2 className="title-shimmer font-serif text-4xl font-light md:text-5xl">
-        {title}
+        <SplitChars text={title} delay={0.1} stagger={0.022} />
       </h2>
       {subtitle ? (
         <p className="mt-4 max-w-2xl font-serif text-lg italic text-[var(--muted)]">{subtitle}</p>

@@ -9,7 +9,6 @@ import SectionCurtain from "@/components/SectionCurtain";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
 import SplitChars from "@/components/SplitChars";
-import SplitWords from "@/components/SplitWords";
 
 export default function Closing({ content }: { content: Content }) {
   const { profile, contact } = content;
@@ -56,11 +55,10 @@ export default function Closing({ content }: { content: Content }) {
         </Reveal>
         <Reveal delay={0.12}>
           <blockquote className="mt-8 font-quote text-3xl italic leading-snug md:text-4xl">
-            <SplitWords
+            <SplitChars
               text="“Ang hindi marunong magmahal sa sariling wika, ay masahol pa sa malansang isda.”"
               delay={0.2}
-              stagger={0.05}
-              depth
+              stagger={0.014}
             />
           </blockquote>
         </Reveal>

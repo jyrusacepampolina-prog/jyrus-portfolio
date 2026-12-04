@@ -26,7 +26,7 @@ export default function SplitChars({
         <span
           key={`${ch}-${i}`}
           aria-hidden="true"
-          className="inline-block overflow-hidden align-bottom"
+          className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"
         >
           <motion.span
             className="inline-block"

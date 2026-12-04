@@ -3,7 +3,7 @@ import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
 import GlowOrb from "@/components/sections/GlowOrb";
 import MorphBlob from "@/components/MorphBlob";
-import SplitWords from "@/components/SplitWords";
+import SplitChars from "@/components/SplitChars";
 import Magnetic from "@/components/Magnetic";
 
 export default function AboutIntro({ content }: { content: Content }) {
@@ -34,10 +34,10 @@ export default function AboutIntro({ content }: { content: Content }) {
       />
       <Reveal>
         <p className="text-center font-label text-[11px] uppercase tracking-[0.35em] text-[var(--gold-soft)]">
-          Tungkol sa Akin
+          <SplitChars text="Tungkol sa Akin" />
         </p>
         <h2 className="title-shimmer mt-4 text-center font-serif text-[40px] font-bold leading-tight text-[var(--fg)] sm:text-[44px]">
-          About Me
+          <SplitChars text="About Me" delay={0.1} stagger={0.028} />
         </h2>
       </Reveal>
 
@@ -45,10 +45,13 @@ export default function AboutIntro({ content }: { content: Content }) {
         <Reveal className="order-2 lg:order-1" delay={0.05}>
           <div>
           <h3 className="font-serif text-[42px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">
-            <span className="text-[var(--accent-soft)]">Hi, I&rsquo;m</span>
-            <SplitWords
+            <span className="text-[var(--accent-soft)]">
+              <SplitChars text="Hi, I’m" delay={0.1} stagger={0.03} />
+            </span>
+            <SplitChars
               text={profile.fullName}
-              delay={0.15}
+              delay={0.35}
+              stagger={0.028}
               className="mt-1 block text-[var(--fg)]"
             />
           </h3>
@@ -77,7 +80,15 @@ export default function AboutIntro({ content }: { content: Content }) {
         </Reveal>
 
         <Reveal className="order-3" delay={0.25}>
-          <div>
+          <div className="glass-card card-sheen relative rounded-3xl p-7 md:p-8">
+          <span
+            aria-hidden="true"
+            className="absolute left-7 top-0 h-px w-20 bg-gradient-to-r from-[var(--gold)] to-transparent md:left-8"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute right-7 top-0 h-px w-20 bg-gradient-to-l from-[var(--gold)] to-transparent md:right-8"
+          />
           <p className="text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.aboutIntro}</p>
           <p className="mt-5 text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.goals}</p>
           <div className="mt-6 space-y-2.5">

@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import SplitChars from "@/components/SplitChars";
 
 export default function TableOfContents() {
   const items = [
@@ -14,10 +15,10 @@ export default function TableOfContents() {
     <section id="toc" className="topo-section" aria-label="Table of contents">
       <div className="mx-auto max-w-[1100px] px-6 pb-24 pt-24">
         <p className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold)]">
-          Table of Contents
+          <SplitChars text="Table of Contents" />
         </p>
         <h2 className="title-shimmer mt-3 font-serif text-4xl font-bold md:text-5xl">
-          Mga Nilalaman
+          <SplitChars text="Mga Nilalaman" delay={0.1} stagger={0.022} />
         </h2>
 
         <ol className="mt-12 border-y border-[var(--surface-border)]">
