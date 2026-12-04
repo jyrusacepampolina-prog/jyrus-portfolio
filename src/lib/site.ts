@@ -34,11 +34,9 @@ export const site = {
     },
   ],
   nav: [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Activities", href: "#activities" },
-    { label: "Learning Journey", href: "#journey" },
-    { label: "Reflections", href: "#reflections" },
-    { label: "Archive", href: "#archive" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Contact", href: "/contact" },
   ],
 } as const;

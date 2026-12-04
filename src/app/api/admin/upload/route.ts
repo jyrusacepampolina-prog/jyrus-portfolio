@@ -8,6 +8,7 @@ const MAX_SIZE = 50 * 1024 * 1024;
 
 const KIND_RULES: Record<string, { exts: string[]; rename?: (ext: string) => string }> = {
   portrait: { exts: ["jpg", "jpeg", "png", "webp"], rename: () => "portrait" },
+  hero: { exts: ["jpg", "jpeg", "png", "webp"], rename: () => "hero" },
   music: { exts: ["mp3", "wav", "ogg", "m4a"], rename: () => "music" },
   "archive-pdf": { exts: ["pdf"], rename: () => "archive" },
   "activity-pdf": { exts: ["pdf"] },
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
 
   const content = readContent();
   if (kind === "portrait") content.profile.portrait = filename;
+  if (kind === "hero") content.profile.heroImage = filename;
   if (kind === "music") {
     content.music.file = filename;
     const title = String(form.get("title") || "");

@@ -34,6 +34,60 @@ export type ReflectionEntry = {
   body: string;
 };
 
+export type EducationEntry = {
+  id: string;
+  institution: string;
+  logo: string | null;
+  qualification: string;
+  field: string;
+  startDate: string;
+  endDate: string;
+  status: string;
+  description: string;
+};
+
+export type ExperienceEntry = {
+  id: string;
+  organization: string;
+  logo: string | null;
+  role: string;
+  startDate: string;
+  endDate: string;
+  status: string;
+  description: string;
+};
+
+export type Certificate = {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  image: string | null;
+};
+
+export type Award = {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  description: string;
+  image: string | null;
+};
+
+export type SocialLink = {
+  id: string;
+  platform: string;
+  handle: string;
+  url: string;
+};
+
+export type Testimonial = {
+  id: string;
+  name: string;
+  date: string;
+  text: string;
+};
+
 export type Content = {
   version: number;
   updatedAt: string;
@@ -49,6 +103,7 @@ export type Content = {
     goals: string;
     interests: Interest[];
     portrait: string | null;
+    heroImage: string | null;
   };
   teacher: {
     name: string;
@@ -71,6 +126,16 @@ export type Content = {
   archive: {
     pdf: string | null;
     note: string;
+  };
+  education: EducationEntry[];
+  experience: ExperienceEntry[];
+  certificates: Certificate[];
+  awards: Award[];
+  socials: SocialLink[];
+  testimonials: Testimonial[];
+  contact: {
+    note: string;
+    footerText: string;
   };
   music: {
     file: string | null;

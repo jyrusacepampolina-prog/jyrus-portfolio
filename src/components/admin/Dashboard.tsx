@@ -3,14 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Activity, Content } from "@/lib/types";
+import CollectionsEditor from "@/components/admin/CollectionsEditor";
 
-type Tab = "overview" | "activities" | "media" | "content" | "archive" | "settings";
+type Tab = "overview" | "activities" | "media" | "content" | "collections" | "archive" | "settings";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "activities", label: "Activities" },
   { id: "media", label: "Media" },
   { id: "content", label: "Content" },
+  { id: "collections", label: "Collections" },
   { id: "archive", label: "Archive" },
   { id: "settings", label: "Settings" },
 ];
@@ -536,6 +538,22 @@ export default function Dashboard({ email }: { email: string }) {
       {tab === "media" ? (
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="glass-card rounded-2xl p-6">
+            <p className={labelCls}>Hero image (homepage background)</p>
+            {content.profile.heroImage ? (
+              <img
+                src={`/api/media/${content.profile.heroImage}`}
+                alt="Current hero image"
+                className="mb-4 h-44 w-full rounded-xl object-cover"
+              />
+            ) : (
+              <p className="mb-4 text-sm text-[var(--muted)]">
+                No hero image yet — the homepage uses the topographic navy background.
+              </p>
+            )}
+            <HeroUpload onDone={load} />
+          </div>
+
+          <div className="glass-card rounded-2xl p-6">
             <p className={labelCls}>Portrait</p>
             {content.profile.portrait ? (
               <img
@@ -960,6 +978,10 @@ export default function Dashboard({ email }: { email: string }) {
         </div>
       ) : null}
 
+      {tab === "collections" ? (
+        <CollectionsEditor content={content} mutate={mutate} onMessage={setMessage} />
+      ) : null}
+
       {tab === "settings" ? (
         <div className="space-y-6">
           <div className="glass-card rounded-2xl p-6">
@@ -1019,6 +1041,30 @@ function PortraitUpload({ onDone }: { onDone: () => Promise<void> }) {
         const form = new FormData();
         form.set("file", file);
         form.set("kind", "portrait");
+        const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+        if (res.ok) {
+          await onDone();
+          router.refresh();
+        }
+        e.target.value = "";
+      }}
+    />
+  );
+}
+
+function HeroUpload({ onDone }: { onDone: () => Promise<void> }) {
+  const router = useRouter();
+  return (
+    <input
+      type="file"
+      accept="image/*"
+      className="block w-full text-sm text-[var(--muted)] file:mr-4 file:rounded-full file:border-0 file:bg-[var(--glow)] file:px-5 file:py-2.5 file:text-xs file:font-medium file:tracking-[0.15em] file:text-[var(--gold)] file:uppercase"
+      onChange={async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const form = new FormData();
+        form.set("file", file);
+        form.set("kind", "hero");
         const res = await fetch("/api/admin/upload", { method: "POST", body: form });
         if (res.ok) {
           await onDone();

@@ -2,9 +2,10 @@ import "server-only";
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { DATA_DIR } from "@/lib/db";
+import { DATA_DIR, ensureDirs } from "@/lib/db";
 
 const ADMIN_FILE = join(DATA_DIR, "admin.json");
+const SESSION_STATE_FILE = join(DATA_DIR, "session-state.json");
 export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "jyrusacepampolina@gmail.com";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -63,9 +64,30 @@ export function createSessionToken(): string {
   const admin = getAdmin();
   if (!admin) throw new Error("Admin account is not initialized");
   const payload = Buffer.from(
-    JSON.stringify({ exp: Date.now() + SESSION_TTL_MS })
+    JSON.stringify({ exp: Date.now() + SESSION_TTL_MS, v: readSessionVersion() })
   ).toString("base64url");
   return `${payload}.${sign(payload, admin.sessionSecret)}`;
+}
+
+function readSessionVersion(): number {
+  try {
+    if (existsSync(SESSION_STATE_FILE)) {
+      const state = JSON.parse(readFileSync(SESSION_STATE_FILE, "utf-8")) as {
+        version?: number;
+      };
+      if (typeof state.version === "number") return state.version;
+    }
+  } catch {
+    return 0;
+  }
+  return 0;
+}
+
+export function bumpSessionVersion(): number {
+  const version = readSessionVersion() + 1;
+  ensureDirs();
+  writeFileSync(SESSION_STATE_FILE, JSON.stringify({ version }), "utf-8");
+  return version;
 }
 
 export function verifySessionToken(token: string | undefined): boolean {
@@ -81,8 +103,10 @@ export function verifySessionToken(token: string | undefined): boolean {
   try {
     const data = JSON.parse(Buffer.from(payload, "base64url").toString()) as {
       exp: number;
+      v?: number;
     };
-    return typeof data.exp === "number" && data.exp > Date.now();
+    if (typeof data.exp !== "number" || data.exp <= Date.now()) return false;
+    return (data.v ?? 0) === readSessionVersion();
   } catch {
     return false;
   }

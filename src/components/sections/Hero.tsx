@@ -1,133 +1,105 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Content } from "@/lib/types";
 
-const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
-});
-
 export default function Hero({ content }: { content: Content }) {
+  const reduce = useReducedMotion();
   const { profile } = content;
+
+  const fadeUp = (delay: number) => ({
+    initial: reduce ? undefined : { opacity: 0, y: 28 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
+
   return (
-    <section id="home" className="relative flex min-h-screen items-center px-5 pt-28 pb-20 md:px-8">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <motion.p
-            {...fade(0.1)}
-            className="mb-6 text-[11px] font-medium tracking-[0.4em] text-[var(--gold)] uppercase"
-          >
-            {profile.subject} · S.Y. {profile.schoolYear}
-          </motion.p>
+    <section
+      id="home"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
+    >
+      <div className="absolute inset-0" aria-hidden="true">
+        {profile.heroImage ? (
+          <>
+            <img
+              src={`/api/media/${profile.heroImage}`}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-[#050b19]/70" />
+          </>
+        ) : (
+          <>
+            <div className="topo-hero absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-20%,#12234d_0%,#050b19_62%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(48,101,242,0.22)_0%,transparent_55%)]" />
+          </>
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#050b19]" />
+      </div>
 
-          <motion.h1
-            {...fade(0.25)}
-            className="font-display text-5xl leading-[1.05] text-[var(--foreground)] sm:text-6xl lg:text-7xl"
-          >
-            {profile.fullName}
-          </motion.h1>
+      <div className="relative z-10 mx-auto max-w-4xl px-6 pt-28 pb-20 text-center">
+        <motion.p
+          {...fadeUp(0.1)}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-soft)]"
+        >
+          {profile.school}
+        </motion.p>
 
-          <motion.div {...fade(0.4)} className="mt-6 space-y-2">
-            <p className="text-sm font-medium tracking-[0.25em] text-[var(--foreground)] uppercase">
-              {profile.gradeSection}
-            </p>
-            <p className="text-sm tracking-[0.15em] text-[var(--muted)] uppercase">
-              {profile.school}
-            </p>
-          </motion.div>
+        <motion.h1
+          {...fadeUp(0.22)}
+          className="text-balance text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+        >
+          {profile.fullName}
+        </motion.h1>
 
-          <motion.div {...fade(0.55)} className="mt-10">
-            <p className="font-serif text-2xl font-light text-[var(--gold-soft)] italic md:text-3xl">
-              &ldquo;{profile.tagline}&rdquo;
-            </p>
-            <p className="mt-3 font-serif text-base italic text-[var(--muted)]">
-              {profile.filipinoTagline}
-            </p>
-          </motion.div>
+        <motion.p
+          {...fadeUp(0.34)}
+          className="mt-5 text-base font-semibold uppercase tracking-[0.3em] text-white/60"
+        >
+          {profile.gradeSection} · {profile.subject}
+        </motion.p>
 
-          <motion.div {...fade(0.7)} className="mt-12 flex flex-wrap items-center gap-4">
-            <a
-              href="#about"
-              className="group relative inline-flex items-center gap-3 rounded-full border border-[var(--gold-dim)] bg-[var(--glow)] px-8 py-3.5 text-sm font-medium tracking-[0.15em] text-[var(--gold)] uppercase transition-all duration-500 hover:border-[var(--gold)] hover:bg-[var(--gold-dim)]"
-            >
-              Explore Portfolio
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                className="transition-transform duration-500 group-hover:translate-y-0.5"
-              >
-                <path d="M12 5v14M19 12l-7 7-7-7" />
-              </svg>
-            </a>
-            <a
-              href="#activities"
-              className="rounded-full border border-[var(--border-soft)] px-8 py-3.5 text-sm font-medium tracking-[0.15em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--gold-dim)] hover:text-[var(--foreground)]"
-            >
-              View Activities
-            </a>
-          </motion.div>
-        </div>
+        <motion.p
+          {...fadeUp(0.44)}
+          className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/75"
+        >
+          &ldquo;{profile.tagline}&rdquo;
+          <span className="mt-2 block text-sm text-white/50">
+            {profile.filipinoTagline}
+          </span>
+        </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-sm lg:max-w-none"
+          {...fadeUp(0.56)}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
-          <div
-            aria-hidden
-            className="absolute -inset-6 rounded-[2rem] opacity-60 blur-2xl"
-            style={{
-              background: "radial-gradient(ellipse at center, var(--glow), transparent 70%)",
-            }}
-          />
-          <div className="animate-float-slow relative overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)]">
-            {profile.portrait ? (
-              <img
-                src={`/api/media/${profile.portrait}`}
-                alt={`Portrait of ${profile.fullName}`}
-                className="aspect-[4/5] w-full object-cover object-top"
-                loading="eager"
-              />
-            ) : (
-              <div
-                className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-4 text-center"
-                style={{
-                  background:
-                    "linear-gradient(160deg, var(--surface) 0%, var(--background-elevated) 100%)",
-                }}
-              >
-                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--gold-dim)] font-display text-3xl tracking-[0.2em] text-[var(--gold)]">
-                  JP
-                </span>
-                <p className="px-8 font-serif text-sm italic text-[var(--muted)]">
-                  Portrait space reserved.
-                  <br />
-                  Ang larawan ay idadagdag ng may-akda.
-                </p>
-              </div>
-            )}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-[1.75rem]"
-              style={{
-                background:
-                  "linear-gradient(200deg, rgba(245,242,236,0.05) 0%, transparent 40%, rgba(8,8,8,0.4) 100%)",
-              }}
-            />
-          </div>
-          <div
-            aria-hidden
-            className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-[1.75rem] border border-[var(--gold-dim)]"
-          />
+          <Link href="/portfolio" className="btn-accent">
+            View Portfolio
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </Link>
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:bg-white/5"
+          >
+            About Me
+          </Link>
         </motion.div>
       </div>
+
+      <motion.div
+        aria-hidden="true"
+        initial={reduce ? undefined : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 1 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      >
+        <div className="flex h-10 w-6 items-start justify-center rounded-full border border-white/20 p-1.5">
+          <span className="h-2 w-1 animate-bounce rounded-full bg-[var(--accent)]" />
+        </div>
+      </motion.div>
     </section>
   );
 }

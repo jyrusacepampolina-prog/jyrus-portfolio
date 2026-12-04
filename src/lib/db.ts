@@ -29,6 +29,7 @@ function defaultContent(): Content {
         { title: "Research and Writing", filipino: "Pananaliksik at Pagsulat" },
       ],
       portrait: null,
+      heroImage: null,
     },
     teacher: {
       name: "Jose Martin P. Bongao",
@@ -55,6 +56,28 @@ function defaultContent(): Content {
       pdf: null,
       note: "Ang buong orihinal na dokumento ay ilalagay dito pagkatapos ma-upload ang compiled PDF.",
     },
+    education: [
+      {
+        id: "edu-brshs",
+        institution: "Bicol Regional Science High School",
+        logo: null,
+        qualification: "Secondary Education",
+        field: "Grade 12 — Patient",
+        startDate: "",
+        endDate: "",
+        status: "Currently enrolled",
+        description: "School Year 2026–2027. Piling Larang sa Filipino under G. Jose Martin P. Bongao.",
+      },
+    ],
+    experience: [],
+    certificates: [],
+    awards: [],
+    socials: [],
+    testimonials: [],
+    contact: {
+      note: "Para sa mga katanungan tungkol sa portfolio na ito, maaari akong kontakin sa pamamagitan ng pindutan sa ibaba.",
+      footerText: "© 2027 Jyrus Ace P. Pampolina · Bicol Regional Science High School",
+    },
     music: {
       file: null,
       title: "Portfolio Theme",
@@ -79,6 +102,13 @@ export function readContent(): Content {
       reflections: { ...base.reflections, ...raw.reflections },
       acknowledgments: { ...base.acknowledgments, ...raw.acknowledgments },
       archive: { ...base.archive, ...raw.archive },
+      education: Array.isArray(raw.education) ? raw.education : base.education,
+      experience: Array.isArray(raw.experience) ? raw.experience : base.experience,
+      certificates: Array.isArray(raw.certificates) ? raw.certificates : base.certificates,
+      awards: Array.isArray(raw.awards) ? raw.awards : base.awards,
+      socials: Array.isArray(raw.socials) ? raw.socials : base.socials,
+      testimonials: Array.isArray(raw.testimonials) ? raw.testimonials : base.testimonials,
+      contact: { ...base.contact, ...raw.contact },
       music: { ...base.music, ...raw.music },
     };
   } catch {
