@@ -68,6 +68,12 @@ export default function Hero({ content }: { content: Content }) {
           />
         </motion.div>
         <div className="absolute inset-0 bg-[#17110d]/45" />
+        <span aria-hidden="true" className="beam beam-a" />
+        <span aria-hidden="true" className="beam beam-b" />
+        <span
+          aria-hidden="true"
+          className="halo halo-hi left-[calc(50%-290px)] top-[6%] hidden h-[580px] w-[580px] sm:block"
+        />
         <MorphBlob className="bottom-[-130px] right-[-150px] h-[460px] w-[460px]" />
         <GoldDust density={46} />
         <GlowOrb className="bottom-[-140px] left-1/2 h-[420px] w-[420px] -translate-x-1/2" />

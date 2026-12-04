@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import SectionDivider from "@/components/SectionDivider";
 import SectionCurtain from "@/components/SectionCurtain";
 import FluidField from "@/components/FluidField";
+import WaveBand from "@/components/WaveBand";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
 import SplitChars from "@/components/SplitChars";
@@ -30,6 +31,12 @@ export default function Closing({ content }: { content: Content }) {
       aria-label="Closing"
     >
       <SectionCurtain color="var(--section-bg)" variant="layered" />
+      <WaveBand className="absolute inset-x-0 top-0 text-[#f7f3e9]" />
+      <WaveBand flip className="absolute inset-x-0 bottom-0 text-[#f7f3e9]" />
+      <span
+        aria-hidden="true"
+        className="halo left-[calc(50%-300px)] top-[16%] hidden h-[600px] w-[600px] md:block"
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-50"
@@ -44,7 +51,7 @@ export default function Closing({ content }: { content: Content }) {
         <span />
       </div>
       <FluidField
-        opacity={0.4}
+        opacity={0.5}
         colors={[
           "rgba(182, 154, 98, 0.6)",
           "rgba(112, 45, 58, 0.55)",
