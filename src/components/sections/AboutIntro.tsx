@@ -2,6 +2,7 @@ import type { Content } from "@/lib/types";
 import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
 import GlowOrb from "@/components/sections/GlowOrb";
+import MorphBlob from "@/components/MorphBlob";
 import SplitWords from "@/components/SplitWords";
 import Magnetic from "@/components/Magnetic";
 
@@ -11,6 +12,26 @@ export default function AboutIntro({ content }: { content: Content }) {
   return (
     <div className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-28">
       <GlowOrb className="left-[-180px] top-[-60px] h-[360px] w-[360px] opacity-50" />
+      <MorphBlob
+        className="left-[-170px] top-[320px] hidden h-[430px] w-[430px] lg:block"
+        color="rgba(112, 45, 58, 0.07)"
+      />
+      <span
+        aria-hidden="true"
+        className="animate-float-slow pointer-events-none absolute right-[7%] top-24 hidden h-3 w-3 md:block"
+      >
+        <span className="block h-full w-full rotate-45 rounded-[2px] border border-[var(--gold)] opacity-60" />
+      </span>
+      <span
+        aria-hidden="true"
+        className="animate-float-slow pointer-events-none absolute left-[4%] top-[46%] hidden h-14 w-14 rounded-full border border-[var(--gold)]/25 lg:block"
+        style={{ animationDelay: "-2.6s" }}
+      />
+      <span
+        aria-hidden="true"
+        className="animate-float-slow pointer-events-none absolute bottom-16 right-[12%] hidden h-2 w-2 rounded-full bg-[var(--gold)] opacity-50 lg:block"
+        style={{ animationDelay: "-4.4s" }}
+      />
       <Reveal>
         <p className="text-center font-label text-[11px] uppercase tracking-[0.35em] text-[var(--gold-soft)]">
           Tungkol sa Akin

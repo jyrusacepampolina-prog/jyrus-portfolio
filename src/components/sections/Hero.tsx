@@ -1,7 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import type { Content } from "@/lib/types";
+import MorphBlob from "@/components/MorphBlob";
 import GlowOrb from "@/components/sections/GlowOrb";
 import GoldDust from "@/components/GoldDust";
 import SplitWords from "@/components/SplitWords";
@@ -12,20 +20,37 @@ export default function Hero({ content }: { content: Content }) {
   const { profile } = content;
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 700], [0, 130]);
-  const bgScale = useTransform(scrollY, [0, 700], [1.06, 1]);
+  const bgScale = useTransform(scrollY, [0, 500, 1000], [1.06, 1, 1.22]);
+  const bgBlur = useTransform(scrollY, [450, 950], ["blur(0px)", "blur(9px)"]);
   const textY = useTransform(scrollY, [0, 600], [0, -60]);
   const textOpacity = useTransform(scrollY, [0, 450], [1, 0]);
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const smx = useSpring(mx, { stiffness: 55, damping: 18 });
+  const smy = useSpring(my, { stiffness: 55, damping: 18 });
+  const bgMX = useTransform(smx, [-1, 1], [16, -16]);
+  const bgMY = useTransform(smy, [-1, 1], [10, -10]);
+  const fgMX = useTransform(smx, [-1, 1], [-9, 9]);
+  const fgMY = useTransform(smy, [-1, 1], [-6, 6]);
+
+  const onOrient = (event: React.PointerEvent<HTMLElement>) => {
+    if (reduce || event.pointerType === "touch") return;
+    mx.set((event.clientX / window.innerWidth) * 2 - 1);
+    my.set((event.clientY / window.innerHeight) * 2 - 1);
+  };
 
   return (
     <section
       id="home"
       className="relative h-[100svh] min-h-[640px] w-full overflow-hidden"
       aria-label="Home"
+      onPointerMove={onOrient}
     >
       <div className="absolute inset-0">
         <motion.div
           className="h-full w-full"
-          style={reduce ? undefined : { y: bgY, scale: bgScale }}
+          style={reduce ? undefined : { y: bgY, x: bgMX, scale: bgScale, filter: bgBlur }}
           initial={reduce ? undefined : { clipPath: "inset(14% 10% 14% 10%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.7, ease: [0.76, 0, 0.24, 1] }}
@@ -37,14 +62,19 @@ export default function Hero({ content }: { content: Content }) {
           />
         </motion.div>
         <div className="absolute inset-0 bg-[#17110d]/45" />
+        <MorphBlob className="bottom-[-130px] right-[-150px] h-[460px] w-[460px]" />
         <GoldDust density={46} />
         <GlowOrb className="bottom-[-140px] left-1/2 h-[420px] w-[420px] -translate-x-1/2" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--section-bg)]" />
       </div>
 
       <motion.div
+        style={reduce ? undefined : { x: fgMX, y: fgMY }}
+        className="relative z-10 h-full"
+      >
+      <motion.div
         style={reduce ? undefined : { y: textY, opacity: textOpacity }}
-        className="relative z-10 mx-auto flex h-full max-w-[1100px] flex-col justify-end px-6 pb-24 md:pb-28"
+        className="mx-auto flex h-full max-w-[1100px] flex-col justify-end px-6 pb-24 md:pb-28"
       >
         <motion.p
           initial={reduce ? undefined : { opacity: 0, letterSpacing: "0.9em" }}
@@ -61,7 +91,7 @@ export default function Hero({ content }: { content: Content }) {
             delay={0.45}
             stagger={0.16}
             depth
-            className="title-glow block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
+            className="title-glow chroma block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
           />
           <motion.span
             aria-hidden="true"
@@ -112,6 +142,7 @@ export default function Hero({ content }: { content: Content }) {
             </a>
           </Magnetic>
         </motion.div>
+      </motion.div>
       </motion.div>
 
       <motion.a
