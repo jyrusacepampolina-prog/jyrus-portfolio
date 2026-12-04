@@ -120,11 +120,11 @@ export default function ContactSection({ content }: { content: Content }) {
             Opens your email app — the address stays private.
           </p>
 
-          <div className="mt-7 overflow-hidden rounded-xl border border-[var(--surface-border)]">
+          <div className="mt-7 aspect-[4/3] overflow-hidden rounded-xl border border-[var(--surface-border)]">
             <img
-              src={profile.portrait ? `/api/media/${profile.portrait}` : "/portrait-default.jpeg"}
-              alt={`Portrait of ${profile.fullName}`}
-              className="h-44 w-full object-cover object-top"
+              src={profile.portrait ? `/api/media/${profile.portrait}` : "/spiderman.jpeg"}
+              alt="Spider-Man pointing at the contact button"
+              className="h-full w-full object-cover object-[center_65%]"
             />
           </div>
         </section>
