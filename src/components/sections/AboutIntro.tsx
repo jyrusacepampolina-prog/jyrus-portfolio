@@ -2,6 +2,8 @@ import type { Content } from "@/lib/types";
 import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
 import GlowOrb from "@/components/sections/GlowOrb";
+import SplitWords from "@/components/SplitWords";
+import Magnetic from "@/components/Magnetic";
 
 export default function AboutIntro({ content }: { content: Content }) {
   const { profile } = content;
@@ -23,11 +25,16 @@ export default function AboutIntro({ content }: { content: Content }) {
           <div>
           <h3 className="font-serif text-[42px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">
             <span className="text-[var(--accent-soft)]">Hi, I&rsquo;m</span>
-            <span className="mt-1 block text-[var(--fg)]">{profile.fullName}</span>
+            <SplitWords
+              text={profile.fullName}
+              delay={0.15}
+              className="mt-1 block text-[var(--fg)]"
+            />
           </h3>
+          <Magnetic className="mt-9">
           <a
             href={content.archive.pdf ? `/api/media/${content.archive.pdf}` : "#archive"}
-            className="btn-accent mt-9"
+            className="btn-accent"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
@@ -35,6 +42,7 @@ export default function AboutIntro({ content }: { content: Content }) {
             </svg>
             View CV
           </a>
+          </Magnetic>
           </div>
         </Reveal>
 
@@ -59,12 +67,14 @@ export default function AboutIntro({ content }: { content: Content }) {
               </li>
             ))}
           </ul>
-          <a href="#portfolio" className="btn-accent mt-9">
+          <Magnetic className="mt-9">
+          <a href="#portfolio" className="btn-accent">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m8 6-6 6 6 6M16 6l6 6-6 6" />
             </svg>
             View Projects
           </a>
+          </Magnetic>
           </div>
         </Reveal>
       </div>

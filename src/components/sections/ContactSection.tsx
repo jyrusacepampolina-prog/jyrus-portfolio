@@ -2,6 +2,7 @@ import type { Content, SocialLink } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import SpideyPhoto from "@/components/sections/SpideyPhoto";
 import GlowOrb from "@/components/sections/GlowOrb";
+import Magnetic from "@/components/Magnetic";
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -111,9 +112,10 @@ export default function ContactSection({ content }: { content: Content }) {
             </div>
           )}
 
+          <Magnetic className={socials.length > 0 ? "mt-6" : "mt-8"}>
           <a
             href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jyrusacepampolina@gmail.com"}`}
-            className={`btn-accent ${socials.length > 0 ? "mt-6" : "mt-8"}`}
+            className="btn-accent"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -121,6 +123,7 @@ export default function ContactSection({ content }: { content: Content }) {
             </svg>
             Contact Me
           </a>
+          </Magnetic>
           <p className="mt-2 text-[11px] text-[var(--fg-soft)]">
             Opens your email app — the address stays private.
           </p>

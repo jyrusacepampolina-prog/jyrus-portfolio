@@ -3,6 +3,9 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Content } from "@/lib/types";
 import GlowOrb from "@/components/sections/GlowOrb";
+import GoldDust from "@/components/GoldDust";
+import SplitWords from "@/components/SplitWords";
+import Magnetic from "@/components/Magnetic";
 
 export default function Hero({ content }: { content: Content }) {
   const reduce = useReducedMotion();
@@ -31,6 +34,7 @@ export default function Hero({ content }: { content: Content }) {
           />
         </motion.div>
         <div className="absolute inset-0 bg-[#17110d]/45" />
+        <GoldDust density={46} />
         <GlowOrb className="bottom-[-140px] left-1/2 h-[420px] w-[420px] -translate-x-1/2" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--section-bg)]" />
       </div>
@@ -49,16 +53,12 @@ export default function Hero({ content }: { content: Content }) {
         </motion.p>
 
         <h1 className="mt-4">
-          <span className="block overflow-hidden">
-            <motion.span
-              initial={reduce ? undefined : { y: "112%" }}
-              animate={{ y: "0%" }}
-              transition={{ delay: 0.45, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="title-glow block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
-            >
-              PILING LARANG
-            </motion.span>
-          </span>
+          <SplitWords
+            text="PILING LARANG"
+            delay={0.45}
+            stagger={0.16}
+            className="title-glow block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f7f3e9] sm:text-7xl md:text-[92px]"
+          />
         </h1>
 
         <motion.p
@@ -92,12 +92,14 @@ export default function Hero({ content }: { content: Content }) {
           transition={{ delay: 1.3, duration: 0.8 }}
           className="mt-9"
         >
-          <a href="#toc" className="btn-accent">
-            Explore My Portfolio
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </a>
+          <Magnetic>
+            <a href="#toc" className="btn-accent">
+              Explore My Portfolio
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+          </Magnetic>
         </motion.div>
       </motion.div>
 

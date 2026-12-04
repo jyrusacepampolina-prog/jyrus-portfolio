@@ -572,3 +572,28 @@ body,
     animation: none;
   }
 }
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(182, 154, 98, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.tilt-card.is-glowing::after {
+  opacity: 1;
+}
+
+.section-numeral {
+  -webkit-text-stroke: 1px rgba(182, 154, 98, 0.4);
+  color: transparent;
+  user-select: none;
+}

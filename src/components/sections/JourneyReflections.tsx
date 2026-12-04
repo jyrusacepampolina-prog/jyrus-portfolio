@@ -64,6 +64,7 @@ export default function JourneyReflections({ content }: { content: Content }) {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Learning Journey"
+            numeral="03"
             title="Lakbay ng Pagkatuto"
             subtitle={content.journey.intro}
           />
@@ -120,6 +121,7 @@ export default function JourneyReflections({ content }: { content: Content }) {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Reflections"
+            numeral="04"
             title="Mga Repleksyon"
             subtitle={content.reflections.intro}
           />

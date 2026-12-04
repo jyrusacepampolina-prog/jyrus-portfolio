@@ -5,13 +5,23 @@ export default function SectionHeading({
   eyebrow,
   title,
   subtitle,
+  numeral,
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  numeral?: string;
 }) {
   return (
-    <Reveal className="mb-12 md:mb-16">
+    <Reveal className="relative mb-12 md:mb-16">
+      {numeral ? (
+        <span
+          aria-hidden="true"
+          className="section-numeral pointer-events-none absolute -top-14 right-0 hidden font-serif text-[150px] font-bold leading-none opacity-70 md:block"
+        >
+          {numeral}
+        </span>
+      ) : null}
       <p className="mb-3 font-label text-[11px] font-semibold tracking-[0.35em] text-[var(--gold)] uppercase">
         {eyebrow}
       </p>

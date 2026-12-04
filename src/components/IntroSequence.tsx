@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/lib/site";
+import GoldDust from "@/components/GoldDust";
 
 export default function IntroSequence() {
   const reduce = useReducedMotion();
@@ -39,9 +40,9 @@ export default function IntroSequence() {
       {visible && (
         <motion.div
           key="intro"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
+          initial={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+          exit={{ opacity: 0.4, clipPath: "inset(0% 0% 100% 0%)" }}
+          transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
           className="fixed inset-0 z-[300] flex items-center justify-center bg-[#1b1512]"
           role="dialog"
           aria-label="Introduction"
@@ -54,22 +55,32 @@ export default function IntroSequence() {
                 "radial-gradient(ellipse 60% 40% at 50% 55%, rgba(182, 154, 98, 0.12), transparent 70%)",
             }}
           />
+          <GoldDust density={34} />
 
           <div className="relative flex flex-col items-center px-6 text-center">
-            <motion.span
-              initial={{ opacity: 0, scale: 0.85, letterSpacing: "0.2em" }}
-              animate={{ opacity: 1, scale: 1, letterSpacing: "0.5em" }}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-6xl text-[#d4b87e] md:text-8xl"
-            >
-              {site.initials}
-            </motion.span>
+            <span className="flex overflow-hidden">
+              {site.initials.split("").map((letter, i) => (
+                <motion.span
+                  key={`${letter}-${i}`}
+                  initial={{ y: "115%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  transition={{
+                    delay: 0.25 + i * 0.18,
+                    duration: 1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="font-display text-6xl text-[#d4b87e] md:text-8xl"
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </span>
 
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ delay: 0.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 h-px w-48 bg-gradient-to-r from-transparent via-[#b69a62] to-transparent md:w-72"
+              transition={{ delay: 1.05, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-8 h-px w-48 bg-gradient-to-r from-transparent via-[#b69a62] to-transparent shadow-[0_0_14px_rgba(182,154,98,0.5)] md:w-72"
             />
 
             <motion.p

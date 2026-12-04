@@ -8,6 +8,7 @@ export default function Acknowledgments({ content }: { content: Content }) {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Acknowledgments"
+            numeral="06"
           title="Pasasalamat at Paglalaan"
           subtitle="Saludo sa mga taong naging bahagi ng paglalakbay na ito."
         />

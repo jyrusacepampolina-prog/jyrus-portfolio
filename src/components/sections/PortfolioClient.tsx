@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import TiltCard from "@/components/TiltCard";
 import type { Activity, Award, Certificate } from "@/lib/types";
 import {
   PORTFOLIO_TAB_EVENT,
@@ -286,13 +287,13 @@ export default function PortfolioClient({
             emptyNote="No academic projects have been published yet. Activities will appear here once they are added through the dashboard from the compiled portfolio document."
           >
             {visibleActivities.map((activity, index) => (
+              <TiltCard key={activity.id} className="w-[300px] flex-none snap-start sm:w-[330px]">
               <motion.article
-                key={activity.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
-                className="card-light card-sheen group w-[300px] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(112,45,58,0.4)] sm:w-[330px]"
+                className="card-light card-sheen group w-full overflow-hidden transition-shadow duration-300 hover:shadow-[0_24px_50px_-24px_rgba(112,45,58,0.4)]"
               >
                 <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[var(--surface-strong)] to-[var(--section-bg)]">
                   {activity.images[0] ? (
@@ -339,6 +340,7 @@ export default function PortfolioClient({
                   </div>
                 </div>
               </motion.article>
+              </TiltCard>
             ))}
           </Carousel>
         )}
@@ -349,13 +351,13 @@ export default function PortfolioClient({
             emptyNote="Certificates will appear here once they are uploaded through the dashboard. The structure is ready."
           >
             {certificates.map((certificate, index) => (
+              <TiltCard key={certificate.id} className="w-[420px] max-w-[85vw] flex-none snap-start" maxTilt={4}>
               <motion.figure
-                key={certificate.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
-                className="card-light card-sheen group w-[420px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+                className="card-light card-sheen group w-full overflow-hidden"
               >
                 <button
                   type="button"
@@ -394,6 +396,7 @@ export default function PortfolioClient({
                   <span className="flex-none text-xs text-[var(--fg-muted)]">{certificate.date}</span>
                 </figcaption>
               </motion.figure>
+              </TiltCard>
             ))}
           </Carousel>
         )}
@@ -404,13 +407,13 @@ export default function PortfolioClient({
             emptyNote="Awards and academic recognitions will appear here once they are added through the dashboard."
           >
             {awards.map((award, index) => (
+              <TiltCard key={award.id} className="w-[360px] max-w-[85vw] flex-none snap-start" maxTilt={5}>
               <motion.article
-                key={award.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
-                className="card-light card-sheen group w-[360px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+                className="card-light card-sheen group w-full overflow-hidden"
               >
                 <div className="flex h-52 items-center justify-center overflow-hidden bg-[var(--surface-strong)] p-5">
                   {award.image ? (
@@ -438,6 +441,7 @@ export default function PortfolioClient({
                   ) : null}
                 </div>
               </motion.article>
+              </TiltCard>
             ))}
           </Carousel>
         )}

@@ -8,6 +8,7 @@ export default function Archive({ content }: { content: Content }) {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Portfolio Archive"
+            numeral="05"
           title="Orihinal na Dokumento"
           subtitle="Buong compiled portfolio, available para sa pagtingin at pag-download."
         />

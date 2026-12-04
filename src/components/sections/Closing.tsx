@@ -2,6 +2,8 @@ import type { Content } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import DrawLine from "@/components/DrawLine";
 import GlowOrb from "@/components/sections/GlowOrb";
+import GoldDust from "@/components/GoldDust";
+import SplitWords from "@/components/SplitWords";
 
 export default function Closing({ content }: { content: Content }) {
   const { profile, contact } = content;
@@ -17,6 +19,7 @@ export default function Closing({ content }: { content: Content }) {
         }}
       />
       <GlowOrb className="left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 opacity-40" />
+      <GoldDust density={30} />
       <div className="relative mx-auto max-w-3xl px-6 py-24 text-center md:py-28">
         <Reveal blur={false}>
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold-soft)]">
@@ -25,7 +28,11 @@ export default function Closing({ content }: { content: Content }) {
         </Reveal>
         <Reveal delay={0.12}>
           <blockquote className="mt-8 font-quote text-3xl italic leading-snug md:text-4xl">
-            &ldquo;Ang hindi marunong magmahal sa sariling wika, ay masahol pa sa malansang isda.&rdquo;
+            <SplitWords
+              text="“Ang hindi marunong magmahal sa sariling wika, ay masahol pa sa malansang isda.”"
+              delay={0.2}
+              stagger={0.05}
+            />
           </blockquote>
         </Reveal>
         <Reveal delay={0.22} blur={false}>
