@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
+
+const MAX_ZOOM = 2.1;
 
 export default function PhotoBackdrop({
   srcs,
@@ -14,7 +16,9 @@ export default function PhotoBackdrop({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [capped, setCapped] = useState(false);
   const current = srcs.length > 0 ? index % srcs.length : 0;
 
   useEffect(() => {
@@ -26,8 +30,35 @@ export default function PhotoBackdrop({
     return () => clearInterval(id);
   }, [reduce, srcs.length]);
 
+  const measure = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const img = el.querySelector<HTMLImageElement>("img[data-backdrop='active']");
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const zoom = Math.max(
+      el.clientWidth / img.naturalWidth,
+      el.clientHeight / img.naturalHeight
+    );
+    setCapped(zoom > MAX_ZOOM);
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure, current, srcs.length]);
+
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
+      {capped && srcs[current] ? (
+        <img
+          src={srcs[current]}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl"
+        />
+      ) : null}
       {srcs.map((src, i) => (
         <img
           key={src}
@@ -35,19 +66,27 @@ export default function PhotoBackdrop({
           alt=""
           aria-hidden="true"
           loading={i === 0 ? "eager" : "lazy"}
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1600ms] ease-in-out ${
-            i === current ? "opacity-100" : "opacity-0"
-          }`}
+          data-backdrop={i === current ? "active" : undefined}
+          onLoad={i === current ? measure : undefined}
+          className={`saturate-[1.08] contrast-[1.04] transition-opacity duration-[1600ms] ease-in-out ${
+            capped
+              ? "absolute left-0 top-1/2 w-full -translate-y-1/2"
+              : "absolute inset-0 h-full w-full object-cover object-center"
+          } ${i === current ? "opacity-100" : "opacity-0"}`}
         />
       ))}
-      <div className="absolute inset-0 bg-[var(--backdrop-overlay)]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ backgroundImage: "var(--backdrop-veil)" }}
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           backgroundImage: "var(--topo-image)",
           backgroundSize: "900px 900px",
-          opacity: 0.5,
+          opacity: 0.3,
         }}
       />
       <div className="relative">{children}</div>

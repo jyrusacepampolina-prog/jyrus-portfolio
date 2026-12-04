@@ -31,7 +31,12 @@
   --surface-bg: rgba(255, 255, 255, 0.07);
   --surface-border: rgba(255, 255, 255, 0.13);
   --surface-strong: #0d1730;
-  --backdrop-overlay: rgba(5, 11, 25, 0.84);
+  --backdrop-veil: linear-gradient(
+    180deg,
+    rgba(5, 11, 25, 0.4) 0%,
+    rgba(5, 11, 25, 0.6) 55%,
+    rgba(5, 11, 25, 0.85) 100%
+  );
   --nav-bg: rgba(5, 11, 25, 0.72);
   --nav-fg: rgba(255, 255, 255, 0.78);
   --nav-border: rgba(255, 255, 255, 0.1);
@@ -68,7 +73,12 @@ html.theme-light,
   --surface-bg: #ffffff;
   --surface-border: #eeeef1;
   --surface-strong: #f0f0f4;
-  --backdrop-overlay: rgba(251, 250, 251, 0.9);
+  --backdrop-veil: linear-gradient(
+    180deg,
+    rgba(251, 250, 251, 0.52) 0%,
+    rgba(251, 250, 251, 0.78) 55%,
+    rgba(251, 250, 251, 0.93) 100%
+  );
   --nav-bg: rgba(255, 255, 255, 0.9);
   --nav-fg: #292929;
   --nav-border: rgba(0, 0, 0, 0.06);
