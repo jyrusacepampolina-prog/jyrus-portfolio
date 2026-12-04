@@ -300,7 +300,7 @@ export default function PortfolioClient({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
-                className="card-light group w-[420px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+                className="card-light card-sheen group w-[420px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
               >
                 <button
                   type="button"
@@ -355,7 +355,7 @@ export default function PortfolioClient({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: Math.min(index * 0.07, 0.5) }}
-                className="card-light group w-[360px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+                className="card-light card-sheen group w-[360px] max-w-[85vw] flex-none snap-start overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
               >
                 <div className="flex h-52 items-center justify-center overflow-hidden bg-[var(--surface-strong)] p-5">
                   {award.image ? (

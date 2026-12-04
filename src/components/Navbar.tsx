@@ -111,7 +111,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-[var(--accent)]"
+                    className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-[0_8px_22px_-6px_rgba(53,101,240,0.9)]"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}

@@ -1,5 +1,6 @@
 import type { Content, SocialLink } from "@/lib/types";
 import Reveal from "@/components/Reveal";
+import SpideyPhoto from "@/components/sections/SpideyPhoto";
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -58,7 +59,7 @@ function SocialRow({ social }: { social: SocialLink }) {
       href={social.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-3.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3 transition-all duration-200 hover:border-[rgba(53,101,240,0.4)] hover:shadow-[0_10px_24px_-16px_rgba(53,101,240,0.5)]"
+      className="group flex items-center gap-3.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:border-[rgba(53,101,240,0.4)] hover:shadow-[0_10px_24px_-16px_rgba(53,101,240,0.5)]"
     >
       <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[rgba(53,101,240,0.09)] text-[var(--accent)]">
         <PlatformIcon platform={social.platform} />
@@ -92,7 +93,7 @@ export default function ContactSection({ content }: { content: Content }) {
     <div className="mx-auto max-w-[1100px] px-6 pb-10 pt-24">
       <div className="grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full">
-        <section aria-label="Social connections" className="card-light h-full p-8">
+        <section aria-label="Social connections" className="card-light card-sheen h-full p-8">
           <h3 className="text-2xl font-bold text-[var(--fg)]">Let&rsquo;s Connect</h3>
           <p className="mt-2 text-sm text-[var(--fg-muted)]">
             Find me on these platforms, or send a message by email.
@@ -120,18 +121,16 @@ export default function ContactSection({ content }: { content: Content }) {
             Opens your email app — the address stays private.
           </p>
 
-          <div className="mt-7 aspect-[4/3] overflow-hidden rounded-xl border border-[var(--surface-border)]">
-            <img
+          <div className="mt-8 flex justify-center">
+            <SpideyPhoto
               src={profile.portrait ? `/api/media/${profile.portrait}` : "/spiderman.jpeg"}
-              alt="Spider-Man pointing at the contact button"
-              className="h-full w-full object-cover object-[center_65%]"
             />
           </div>
         </section>
         </Reveal>
 
         <Reveal className="h-full" delay={0.12}>
-        <section aria-label="Visitor comments" className="card-light h-full p-8">
+        <section aria-label="Visitor comments" className="card-light card-sheen h-full p-8">
           <div className="flex items-baseline justify-between">
             <h3 className="text-2xl font-bold text-[var(--fg)]">Comments</h3>
             {testimonials.length > 0 && (
