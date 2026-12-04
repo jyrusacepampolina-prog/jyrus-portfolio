@@ -14,19 +14,11 @@ export default function Hero({ content }: { content: Content }) {
       aria-label="Home"
     >
       <div className="absolute inset-0">
-        {profile.heroImage ? (
-          <img
-            src={`/api/media/${profile.heroImage}`}
-            alt=""
-            className="h-full w-full object-cover object-center"
-          />
-        ) : (
-          <img
-            src="/hero-placeholder.svg"
-            alt=""
-            className="h-full w-full object-cover object-center"
-          />
-        )}
+        <img
+          src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
+          alt=""
+          className="h-full w-full object-cover object-center"
+        />
         <div className="absolute inset-0 bg-[#030713]/25" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#050b19]" />
       </div>
