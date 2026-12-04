@@ -1,5 +1,6 @@
 import type { Content } from "@/lib/types";
 import FolderCards from "@/components/sections/FolderCards";
+import PortraitFrame from "@/components/sections/PortraitFrame";
 import Reveal from "@/components/Reveal";
 
 function formatRange(start: string, endDate: string, status: string) {
@@ -136,19 +137,10 @@ export default function AboutIntro({ content }: { content: Content }) {
 
         <Reveal className="order-1 flex justify-center lg:order-2" delay={0.15}>
           <div className="flex justify-center">
-          {profile.portrait ? (
-            <img
-              src={`/api/media/${profile.portrait}`}
+            <PortraitFrame
+              src={profile.portrait ? `/api/media/${profile.portrait}` : "/portrait-default.jpeg"}
               alt={`Portrait of ${profile.fullName}`}
-              className="w-[270px] object-cover object-top sm:w-[290px] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
             />
-          ) : (
-            <img
-              src="/portrait-default.jpeg"
-              alt={`Portrait of ${profile.fullName}`}
-              className="w-[270px] object-cover object-top sm:w-[290px] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
-            />
-          )}
           </div>
         </Reveal>
 

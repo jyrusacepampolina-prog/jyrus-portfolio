@@ -290,6 +290,36 @@ body,
   animation: hero-zoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.portrait-ring {
+  padding: 2px;
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--accent) 0%,
+    rgba(53, 101, 240, 0.08) 22%,
+    var(--accent-soft) 50%,
+    rgba(53, 101, 240, 0.08) 78%,
+    var(--accent) 100%
+  );
+  animation: border-spin 7s linear infinite;
+}
+
+.portrait-ring img {
+  border-radius: calc(1.5rem - 2px);
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
 @keyframes float-slow {
   0%,
   100% {
@@ -321,7 +351,8 @@ body,
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-pulse-glow,
-  .animate-hero-zoom {
+  .animate-hero-zoom,
+  .portrait-ring {
     animation: none;
   }
 }
