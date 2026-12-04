@@ -12,7 +12,11 @@ export default function SpideyPhoto({ src }: { src: string }) {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        whileHover={reduce ? undefined : { scale: 1.06, rotate: -2 }}
+        whileHover={
+          reduce
+            ? undefined
+            : { scale: 1.06, rotate: [0, 3, -3, 1.5, 0], transition: { duration: 0.65 } }
+        }
         whileTap={reduce ? undefined : { scale: 0.97 }}
         className="group relative"
       >
@@ -20,12 +24,16 @@ export default function SpideyPhoto({ src }: { src: string }) {
           aria-hidden="true"
           className="absolute -inset-3 rounded-lg bg-[radial-gradient(circle_at_50%_45%,rgba(182,154,98,0.4),transparent_70%)] opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-100"
         />
-        <img
-          src={src}
-          alt="Spider-Man in a Santa hat"
-          loading="lazy"
-          className="relative w-52 rounded-md border border-[var(--surface-border)] shadow-[0_24px_54px_-20px_rgba(112,45,58,0.45)] sm:w-56"
-        />
+        <div className="card-sheen relative overflow-hidden rounded-md">
+          <img
+            src={src}
+            alt="Spider-Man in a Santa hat"
+            loading="lazy"
+            className={`relative block w-52 rounded-md border border-[var(--surface-border)] sm:w-56 ${
+              reduce ? "" : "glow-pulse animate-wiggle"
+            }`}
+          />
+        </div>
       </motion.div>
     </div>
   );

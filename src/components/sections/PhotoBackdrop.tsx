@@ -71,7 +71,9 @@ export default function PhotoBackdrop({
           className={`saturate-[1.08] contrast-[1.04] transition-opacity duration-[1600ms] ease-in-out ${
             capped
               ? "absolute left-0 top-1/2 w-full -translate-y-1/2"
-              : "absolute inset-0 h-full w-full object-cover object-center"
+              : `absolute inset-0 h-full w-full object-cover object-center ${
+                  i === current ? "animate-breathe" : ""
+                }`
           } ${i === current ? "opacity-100" : "opacity-0"}`}
         />
       ))}
