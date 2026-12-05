@@ -76,7 +76,7 @@ Sa huli, natutunan ko na ang bawat salita ay may kakayahang magbigay ng kahuluga
     },
     archive: {
       pdf: null,
-      note: "Ang buong orihinal na dokumento ay ilalagay dito pagkatapos ma-upload ang compiled PDF.",
+      note: "Ang kumpletong compiled portfolio — lahat ng akademikong gawain sa isang dokumento.",
     },
     education: [
       {

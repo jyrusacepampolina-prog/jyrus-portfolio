@@ -6,6 +6,10 @@ import ArchiveCollection from "@/components/archive/ArchiveCollection";
 import type { Content } from "@/lib/types";
 
 export default function CollectedWorks({ content }: { content: Content }) {
+  // Dashboard upload takes precedence; otherwise serve the bundled compilation.
+  const compiledHref = content.archive.pdf
+    ? `/api/media/${content.archive.pdf}`
+    : "/compiled-portfolio.pdf";
   return (
     <section
       id="archive"
@@ -94,30 +98,22 @@ export default function CollectedWorks({ content }: { content: Content }) {
                   </p>
                 </div>
               </div>
-              {content.archive.pdf ? (
-                <a
-                  href={`/api/media/${content.archive.pdf}`}
+              <a
+                  href={compiledHref}
                   download
                   className="rounded-full border border-[rgba(182,154,98,0.45)] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#d4b87e] transition-colors hover:bg-[rgba(182,154,98,0.15)]"
                 >
                   Download PDF
-                </a>
-              ) : (
-                <span className="font-label text-[10px] uppercase tracking-[0.25em] text-[rgba(240,230,210,0.4)]">
-                  Awaiting the compiled portfolio PDF
-                </span>
-              )}
+            </a>
             </div>
-            {content.archive.pdf ? (
-              <div className="mt-7 overflow-hidden rounded-xl border border-[rgba(182,154,98,0.2)]">
+            <div className="mt-7 overflow-hidden rounded-xl border border-[rgba(182,154,98,0.2)]">
                 <iframe
-                  src={`/api/media/${content.archive.pdf}#view=FitH`}
+                  src={`${compiledHref}#view=FitH`}
                   title="Compiled portfolio PDF viewer"
                   loading="lazy"
                   className="h-[70vh] w-full bg-[#3a2c1e]"
                 />
-              </div>
-            ) : null}
+            </div>
           </div>
         </Reveal>
       </div>
