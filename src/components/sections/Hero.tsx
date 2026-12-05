@@ -64,7 +64,7 @@ export default function Hero({ content }: { content: Content }) {
           <img
             src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
             alt=""
-            className="animate-hero-zoom h-full w-full object-cover object-center"
+            className="animate-hero-zoom h-full w-full object-cover object-center sepia-[0.24] saturate-[1.1] contrast-[1.05]"
           />
         </motion.div>
         <div className="absolute inset-0 bg-[#17110d]/45" />

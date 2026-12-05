@@ -8,6 +8,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import CursorGlow from "@/components/CursorGlow";
 import GrainOverlay from "@/components/GrainOverlay";
 import FilmGrade from "@/components/FilmGrade";
+import VintageFilm from "@/components/VintageFilm";
 import ClickRipples from "@/components/ClickRipples";
 import ScrollAtmosphere from "@/components/ScrollAtmosphere";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CursorGlow />
           <GrainOverlay />
           <FilmGrade />
+          <VintageFilm />
           <ClickRipples />
           <ScrollAtmosphere />
           <Navbar />

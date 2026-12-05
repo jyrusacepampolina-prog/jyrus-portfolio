@@ -779,6 +779,193 @@ body,
   animation: chroma-drift 9s ease-in-out infinite;
 }
 
+.vintage-film {
+  position: fixed;
+  inset: 0;
+  z-index: 238;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vintage-film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 214, 150, 0.55);
+  mix-blend-mode: overlay;
+  opacity: 0.04;
+  animation: projector-flicker 3.6s steps(1) infinite;
+}
+
+@keyframes projector-flicker {
+  0%,
+  100% {
+    opacity: 0.03;
+  }
+  7% {
+    opacity: 0.08;
+  }
+  9% {
+    opacity: 0.02;
+  }
+  23% {
+    opacity: 0.06;
+  }
+  41% {
+    opacity: 0.03;
+  }
+  57% {
+    opacity: 0.09;
+  }
+  59% {
+    opacity: 0.03;
+  }
+  78% {
+    opacity: 0.05;
+  }
+  92% {
+    opacity: 0.02;
+  }
+}
+
+.leak {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  filter: blur(46px);
+  will-change: transform, opacity;
+}
+
+.leak-a {
+  left: -22vmax;
+  top: -24vmax;
+  background: radial-gradient(circle, rgba(255, 172, 92, 0.34), transparent 64%);
+  animation: leak-a 34s ease-in-out infinite;
+}
+
+.leak-b {
+  right: -26vmax;
+  bottom: -30vmax;
+  background: radial-gradient(circle, rgba(255, 124, 64, 0.24), transparent 64%);
+  animation: leak-b 47s ease-in-out infinite;
+}
+
+@keyframes leak-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.12;
+  }
+  30% {
+    opacity: 0.42;
+  }
+  45% {
+    transform: translate(20vw, 9vh) scale(1.18);
+    opacity: 0.14;
+  }
+  70% {
+    opacity: 0.38;
+  }
+  85% {
+    transform: translate(7vw, 15vh) scale(0.95);
+  }
+}
+
+@keyframes leak-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.1;
+  }
+  22% {
+    opacity: 0.34;
+  }
+  48% {
+    transform: translate(-16vw, -10vh) scale(1.12);
+    opacity: 0.12;
+  }
+  76% {
+    opacity: 0.3;
+  }
+  90% {
+    transform: translate(-5vw, -4vh) scale(0.96);
+  }
+}
+
+.scratch {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(247, 243, 233, 0.55);
+  opacity: 0;
+}
+
+.scratch-a {
+  left: 17%;
+  animation: scratch-a 9s steps(1) infinite;
+}
+
+.scratch-b {
+  left: 63%;
+  animation: scratch-b 13s steps(1) infinite;
+}
+
+.scratch-c {
+  left: 85%;
+  animation: scratch-c 17s steps(1) infinite;
+}
+
+@keyframes scratch-a {
+  0%,
+  38%,
+  44%,
+  100% {
+    opacity: 0;
+  }
+  39% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 0.1;
+  }
+  43% {
+    opacity: 0.26;
+  }
+}
+
+@keyframes scratch-b {
+  0%,
+  60%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+  61% {
+    opacity: 0.24;
+  }
+  63% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes scratch-c {
+  0%,
+  24%,
+  27%,
+  100% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.34;
+  }
+  26% {
+    opacity: 0.1;
+  }
+}
+
 .film-grade {
   position: fixed;
   inset: 0;
@@ -960,7 +1147,13 @@ body,
   .halo-hi,
   .beam,
   .wave-a,
-  .wave-b {
+  .wave-b,
+  .vintage-film::before {
     animation: none;
+  }
+
+  .leak,
+  .scratch {
+    display: none;
   }
 }
