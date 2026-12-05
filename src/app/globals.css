@@ -1606,3 +1606,42 @@ html[data-viewer-open] *::after {
     transform: none;
   }
 }
+
+/* ============================================================
+   MOBILE GPU BUDGET — phones get the same atmosphere through
+   cheaper rendering. Desktop rules above are untouched; each
+   substitution below is visually imperceptible at these
+   opacities but removes per-frame full-screen compositing.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Frosted cards: backdrop-filter re-blurs the scrolling content
+     behind every visible card on every frame. A slightly more
+     opaque surface renders the same frosted tone for a fraction
+     of the cost. */
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+  }
+
+  /* Projector flicker: mix-blend-mode on a fixed full-screen layer
+     forces whole-page recompositing while scrolling. At 3–9% opacity
+     the plain warm wash is indistinguishable. */
+  .vintage-film::before {
+    mix-blend-mode: normal;
+  }
+
+  /* Film grade tint: same reasoning at 6% alpha. */
+  .film-grade::after {
+    mix-blend-mode: normal;
+  }
+
+  /* Aurora and ambient orbs: same glow, smaller blur radius. */
+  .aurora span {
+    filter: blur(44px);
+  }
+
+  .ambient-orb {
+    filter: blur(24px);
+  }
+}
