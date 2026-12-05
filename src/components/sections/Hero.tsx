@@ -21,7 +21,7 @@ export default function Hero({ content }: { content: Content }) {
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 700], [0, 130]);
   const bgScale = useTransform(scrollY, [0, 500, 1000], [1.06, 1, 1.22]);
-  const bgBlur = useTransform(scrollY, [450, 950], ["blur(0px)", "blur(9px)"]);
+  const bgBlurFade = useTransform(scrollY, [450, 950], [0, 1]);
   const textY = useTransform(scrollY, [0, 600], [0, -60]);
   const textOpacity = useTransform(scrollY, [0, 450], [1, 0]);
   const recede = useTransform(scrollY, [0, 520], [1, 0.9]);
@@ -56,7 +56,7 @@ export default function Hero({ content }: { content: Content }) {
       <div className="absolute inset-0">
         <motion.div
           className="h-full w-full"
-          style={reduce ? undefined : { y: bgY, x: bgMX, scale: bgScale, filter: bgBlur }}
+          style={reduce ? undefined : { y: bgY, x: bgMX, scale: bgScale }}
           initial={reduce ? undefined : { clipPath: "inset(14% 10% 14% 10%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.7, ease: [0.76, 0, 0.24, 1] }}
@@ -65,6 +65,15 @@ export default function Hero({ content }: { content: Content }) {
             src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
             alt=""
             className="animate-hero-zoom h-full w-full object-cover object-center sepia-[0.24] saturate-[1.1] contrast-[1.05]"
+          />
+          {/* Pre-blurred duplicate crossfades in on scroll — avoids animating
+              a blur filter over a full-viewport image (expensive repaint). */}
+          <motion.img
+            src={profile.heroImage ? `/api/media/${profile.heroImage}` : "/hero-default.jpeg"}
+            alt=""
+            aria-hidden="true"
+            className="animate-hero-zoom absolute inset-0 h-full w-full scale-[1.04] object-cover object-center blur-[9px] sepia-[0.24] saturate-[1.1] contrast-[1.05]"
+            style={reduce ? { opacity: 0 } : { opacity: bgBlurFade }}
           />
         </motion.div>
         <div className="absolute inset-0 bg-[#17110d]/45" />

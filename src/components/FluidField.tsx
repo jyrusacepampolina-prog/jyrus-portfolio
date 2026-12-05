@@ -13,6 +13,15 @@ type Blob = {
   drift: number;
 };
 
+const DEFAULT_PALETTE = [
+  "rgba(182, 154, 98, 0.55)",
+  "rgba(112, 45, 58, 0.45)",
+  "rgba(52, 76, 61, 0.5)",
+  "rgba(182, 154, 98, 0.3)",
+];
+
+const FRAME_MIN_INTERVAL = 1000 / 30; // cap ambient fluid at ~30fps
+
 export default function FluidField({
   className = "",
   colors,
@@ -24,6 +33,8 @@ export default function FluidField({
 }) {
   const reduce = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Stable primitive key so inline color arrays never re-trigger the engine
+  const colorsKey = (colors ?? []).join("|");
 
   useEffect(() => {
     if (reduce) return;
@@ -32,18 +43,15 @@ export default function FluidField({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const palette =
-      colors ?? [
-        "rgba(182, 154, 98, 0.55)",
-        "rgba(112, 45, 58, 0.45)",
-        "rgba(52, 76, 61, 0.5)",
-        "rgba(182, 154, 98, 0.3)",
-      ];
+    const palette = colorsKey ? colorsKey.split("|") : DEFAULT_PALETTE;
 
     let w = 2;
     let h = 2;
     let raf = 0;
-    let running = true;
+    let running = true; // tab visible
+    let visible = false; // section on screen
+    let last = 0;
+    let t = Math.random() * 1000;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -78,46 +86,71 @@ export default function FluidField({
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerleave", onLeave);
 
-    const onVisibility = () => {
-      running = !document.hidden;
-      if (running) raf = requestAnimationFrame(frame);
-    };
-    document.addEventListener("visibilitychange", onVisibility);
+    const frame = (now: number) => {
+      raf = 0;
+      if (!running || !visible) return;
+      if (now - last >= FRAME_MIN_INTERVAL) {
+        last = now;
+        t += 1;
+        pointer.x += (pointer.tx - pointer.x) * 0.03;
+        pointer.y += (pointer.ty - pointer.y) * 0.03;
 
-    let t = Math.random() * 1000;
-    const frame = () => {
-      if (!running) return;
-      t += 1;
-      pointer.x += (pointer.tx - pointer.x) * 0.03;
-      pointer.y += (pointer.ty - pointer.y) * 0.03;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "lighter";
 
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = "lighter";
-
-      const maxR = Math.max(w, h);
-      for (const b of blobs) {
-        const bx = (b.x + Math.cos(t * b.drift * 60 + b.phase) * b.orbit + pointer.x * 0.14) * w;
-        const by = (b.y + Math.sin(t * b.drift * 52 + b.phase * 1.3) * b.orbit + pointer.y * 0.14) * h;
-        const br = b.r * maxR;
-        const grad = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-        grad.addColorStop(0, b.color);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
+        const maxR = Math.max(w, h);
+        for (const b of blobs) {
+          const bx = (b.x + Math.cos(t * b.drift * 60 + b.phase) * b.orbit + pointer.x * 0.14) * w;
+          const by = (b.y + Math.sin(t * b.drift * 52 + b.phase * 1.3) * b.orbit + pointer.y * 0.14) * h;
+          const br = b.r * maxR;
+          const grad = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+          grad.addColorStop(0, b.color);
+          grad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+        }
       }
       raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+
+    const start = () => {
+      if (!raf && running && visible) raf = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        if (visible) start();
+        else stop();
+      },
+      { rootMargin: "100px" }
+    );
+    io.observe(canvas);
+
+    const onVisibility = () => {
+      running = !document.hidden;
+      if (running) start();
+      else stop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    start();
 
     return () => {
-      running = false;
-      cancelAnimationFrame(raf);
+      stop();
+      io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [reduce, colors]);
+  }, [reduce, colorsKey]);
 
   if (reduce) return null;
 

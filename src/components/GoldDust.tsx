@@ -13,6 +13,8 @@ type Particle = {
   alpha: number;
 };
 
+const FRAME_MIN_INTERVAL = 1000 / 30; // cap ambient dust at ~30fps
+
 export default function GoldDust({ density = 42 }: { density?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
@@ -26,7 +28,9 @@ export default function GoldDust({ density = 42 }: { density?: number }) {
 
     let width = 0;
     let height = 0;
-    let frame = 0;
+    let raf = 0;
+    let visible = false; // section on screen
+    let last = 0;
     let particles: Particle[] = [];
 
     const resize = () => {
@@ -48,36 +52,61 @@ export default function GoldDust({ density = 42 }: { density?: number }) {
       }));
     };
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      const t = performance.now() / 1000;
-      for (const p of particles) {
-        p.y -= p.speed;
-        p.x += p.drift + Math.sin(t * 0.6 + p.phase) * 0.08;
-        if (p.y < -6) {
-          p.y = height + 6;
-          p.x = Math.random() * width;
+    const draw = (now: number) => {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      if (now - last >= FRAME_MIN_INTERVAL) {
+        last = now;
+        ctx.clearRect(0, 0, width, height);
+        const t = performance.now() / 1000;
+        for (const p of particles) {
+          p.y -= p.speed;
+          p.x += p.drift + Math.sin(t * 0.6 + p.phase) * 0.08;
+          if (p.y < -6) {
+            p.y = height + 6;
+            p.x = Math.random() * width;
+          }
+          const twinkle = 0.55 + 0.45 * Math.sin(t * 1.4 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 184, 126, ${(p.alpha * twinkle).toFixed(3)})`;
+          ctx.fill();
         }
-        const twinkle = 0.55 + 0.45 * Math.sin(t * 1.4 + p.phase);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(212, 184, 126, ${(p.alpha * twinkle).toFixed(3)})`;
-        ctx.fill();
       }
-      frame = requestAnimationFrame(draw);
+      raf = requestAnimationFrame(draw);
     };
 
+    const start = () => {
+      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        if (visible) start();
+        else stop();
+      },
+      { rootMargin: "100px" }
+    );
+    io.observe(canvas);
+
     resize();
-    draw();
     window.addEventListener("resize", resize);
     const onVisibility = () => {
-      cancelAnimationFrame(frame);
-      if (!document.hidden) frame = requestAnimationFrame(draw);
+      if (document.hidden) stop();
+      else start();
     };
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      io.disconnect();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
     };

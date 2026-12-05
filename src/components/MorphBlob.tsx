@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const PATHS = [
   "M421,306 Q392,362 336,395 Q280,428 215,407 Q150,386 113,327 Q76,268 105,206 Q134,144 199,116 Q264,88 330,113 Q396,138 423,199 Q450,260 421,306 Z",
@@ -16,11 +17,20 @@ export default function MorphBlob({
   color?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  // Only interpolate paths while the blob is actually on screen —
+  // the SVG morph runs on the main thread, so offscreen instances
+  // fall back to a static path (visually identical: it's offscreen).
+  const inView = useInView(ref, { margin: "120px" });
 
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute ${className}`}>
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${className}`}
+    >
       <svg viewBox="0 0 512 512" className="h-full w-full">
-        {reduce ? (
+        {reduce || !inView ? (
           <path d={PATHS[0]} fill={color} />
         ) : (
           <motion.path
