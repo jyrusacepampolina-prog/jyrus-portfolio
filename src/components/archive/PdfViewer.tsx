@@ -172,7 +172,7 @@ export default function PdfViewer({
             </div>
 
             {/* Mobile note */}
-            <div className="flex-none bg-[#241a12] px-4 py-2 text-center font-label text-[10px] uppercase tracking-[0.18em] text-[rgba(240,230,210,0.55)]">
+            <div className="flex-none bg-[#241a12] px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 text-center font-label text-[10px] uppercase tracking-[0.18em] text-[rgba(240,230,210,0.55)]">
               Kung hindi mag-load ang dokumento, pindutin ang ↗ upang buksan ang orihinal na PDF
             </div>
           </motion.div>

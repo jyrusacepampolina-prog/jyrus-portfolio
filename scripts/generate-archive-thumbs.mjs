@@ -10,7 +10,7 @@ import path from "node:path";
 
 const DIR = "public/archive";
 const OUT = path.join(DIR, "thumbs");
-const WIDTH = 480;
+const WIDTH = 960;
 
 const files = readdirSync(DIR).filter((f) => f.endsWith(".pdf")).sort();
 

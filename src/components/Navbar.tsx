@@ -106,7 +106,7 @@ export default function Navbar() {
       : `#${id}`;
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-7 z-50 flex justify-center px-4">
+    <header className="pointer-events-none fixed inset-x-0 top-[calc(1.75rem+env(safe-area-inset-top))] z-50 flex justify-center px-4">
       <div className="pointer-events-auto relative flex flex-col items-center">
         <div
           className="relative z-10 mb-[-12px] flex h-10 w-10 items-center justify-center rounded-full border border-[var(--surface-border)] bg-[var(--surface-strong)] shadow-lg shadow-black/30 transition-colors duration-300"
@@ -201,7 +201,7 @@ export default function Navbar() {
             aria-modal="true"
             aria-label="Full menu"
           >
-            <div className="flex items-center justify-between px-6 pt-7 md:px-10">
+            <div className="flex items-center justify-between px-6 pt-[calc(1.75rem+env(safe-area-inset-top))] md:px-10">
               <span className="font-label text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--gold)]">
                 Piling Larang sa Filipino
               </span>

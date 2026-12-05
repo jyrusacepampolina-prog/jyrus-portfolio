@@ -91,6 +91,17 @@ export default function ArchiveCollection() {
     return map;
   }, []);
 
+  // Reveal the parchment thumbnail (and its vintage veil) only once the
+  // image has actually decoded — until then the frame stays a clean
+  // placeholder instead of showing a half-rendered preview under the
+  // darkening overlay. The ref callback also covers cached images that
+  // finish before React attaches the onLoad handler.
+  const markThumbLoaded = (img: HTMLImageElement | null) => {
+    if (img && img.complete && img.naturalWidth > 0) {
+      img.closest(".archive-thumb-frame")?.setAttribute("data-loaded", "");
+    }
+  };
+
   return (
     <div id="collection" className="scroll-mt-24">
       {/* Counter */}
@@ -172,6 +183,12 @@ export default function ArchiveCollection() {
                     alt={`First page of ${doc.title}`}
                     loading="lazy"
                     decoding="async"
+                    ref={markThumbLoaded}
+                    onLoad={(e) =>
+                      e.currentTarget
+                        .closest(".archive-thumb-frame")
+                        ?.setAttribute("data-loaded", "")
+                    }
                     className="archive-thumb"
                   />
                   <span className="archive-thumb-veil" aria-hidden="true" />

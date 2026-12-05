@@ -33,12 +33,12 @@ export default function CollectedWorks({ content }: { content: Content }) {
           </p>
         </Reveal>
 
-        <h2 className="mt-5">
+        <h2 className="mt-5 w-full">
           <SplitChars
             text="COLLECTED WORKS"
             delay={0.15}
             stagger={0.035}
-            className="archive-title block font-serif text-[13vw] font-bold leading-[0.95] tracking-tight text-[#f0e6d2] sm:text-7xl md:text-[88px]"
+            className="archive-title block max-w-full font-serif text-[clamp(2.05rem,10.5vw,4.25rem)] font-bold leading-[0.95] tracking-tight text-[#f0e6d2] sm:text-6xl md:text-[88px]"
           />
         </h2>
 

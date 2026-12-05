@@ -1419,7 +1419,14 @@ body,
   object-fit: cover;
   object-position: top;
   filter: sepia(0.22) saturate(0.92) contrast(1.04);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease, opacity 0.45s ease;
+  opacity: 0;
+}
+
+/* Thumbnails fade in only after they have decoded — no half-rendered
+   previews under the veil while scrolling. */
+.archive-thumb-frame[data-loaded] .archive-thumb {
+  opacity: 1;
 }
 
 .archive-card:hover .archive-thumb {
@@ -1432,6 +1439,11 @@ body,
   inset: 0;
   background: linear-gradient(180deg, transparent 45%, rgba(28, 19, 12, 0.55));
   transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+.archive-thumb-frame[data-loaded] .archive-thumb-veil {
+  opacity: 1;
 }
 
 .archive-card:hover .archive-thumb-veil {
