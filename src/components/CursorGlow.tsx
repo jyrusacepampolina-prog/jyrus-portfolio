@@ -6,22 +6,25 @@ import { useReducedMotion } from "framer-motion";
 const INTERACTIVE = "a, button, [role='button'], input, textarea, select, [data-cursor]";
 const MEDIA = "img, .tilt-card, figure, .glass-card";
 
-const TRAIL_COUNT = 12;
 const SPARK_COUNT = 12;
+const TRAIL_POINTS = 64;
+const TRAIL_DECAY = 0.024; // per frame — roughly 0.7s of visible light
 
 /**
- * Cinematic glowing cursor — layered antique-gold light that follows the
- * pointer: a bright core, a reactive ring, a large diffuse halo, a fading
- * luminous trail, and occasional tiny golden sparks when moving quickly.
+ * Cinematic glowing cursor — a layered antique-gold light system:
+ * a bright core, a reactive ring, a large diffuse halo, a CONTINUOUS
+ * golden neon line painted along the exact pointer path (canvas),
+ * and occasional tiny golden sparks when moving quickly.
  *
  * Performance contract:
  *  - One requestAnimationFrame loop drives every layer through direct DOM
- *    transforms; React state only changes when the hover kind or visibility
- *    actually changes (never per pointer move).
- *  - Trail dots and sparks are fixed-size pooled elements that are reused,
- *    never allocated during motion.
- *  - The loop stops entirely once the pointer is idle and the light has
- *    settled, and restarts on the next move.
+ *    transforms and one canvas; React state only changes when the hover kind
+ *    or visibility actually changes (never per pointer move).
+ *  - Trail points and sparks live in fixed-size pools — nothing is allocated
+ *    during motion, and the canvas is capped-resolution and cleared once
+ *    per frame.
+ *  - The loop stops entirely once the pointer is idle and all light has
+ *    faded, restarting on the next move.
  *  - Desktop only (pointer: fine), disabled for reduced motion, and it fades
  *    out before iframes (PDF viewer) where pointer events are swallowed —
  *    so it can never freeze mid-screen.
@@ -33,10 +36,10 @@ export default function CursorGlow() {
   const lastKind = useRef<"none" | "link" | "media">("none");
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const auraRef = useRef<HTMLDivElement>(null);
-  const trailRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const sparkRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
@@ -46,16 +49,17 @@ export default function CursorGlow() {
     const dot = dotRef.current;
     const ring = ringRef.current;
     const aura = auraRef.current;
-    if (!dot || !ring || !aura) return;
+    const canvas = canvasRef.current;
+    if (!dot || !ring || !aura || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    const trailEls = trailRefs.current.filter(Boolean) as HTMLSpanElement[];
     const sparkEls = sparkRefs.current.filter(Boolean) as HTMLSpanElement[];
 
     const target = { x: -200, y: -200 };
     const dotPos = { x: -200, y: -200 };
     const ringPos = { x: -200, y: -200 };
     const auraPos = { x: -200, y: -200 };
-    const trailPos = trailEls.map(() => ({ x: -200, y: -200 }));
     const sparks = sparkEls.map(() => ({
       x: -200,
       y: -200,
@@ -65,13 +69,63 @@ export default function CursorGlow() {
       active: false,
     }));
 
+    // Neon line trail — fixed pool of path points reused forever.
+    const points: { x: number; y: number; life: number }[] = [];
+    let lastPushed = { x: -200, y: -200 };
+
     let speed = 0;
     let lastMove = 0;
     let raf = 0;
     let running = false;
 
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
     const place = (el: HTMLElement, x: number, y: number) => {
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+
+    const pushPoint = (x: number, y: number) => {
+      const dx = x - lastPushed.x;
+      const dy = y - lastPushed.y;
+      if (dx * dx + dy * dy < 2.5) return; // ignore sub-pixel jitter
+      lastPushed = { x, y };
+      if (points.length >= TRAIL_POINTS) points.shift();
+      points.push({ x, y, life: 1 });
+    };
+
+    const paintTrail = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (points.length < 2) return;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      // Three layered passes make the line read as illuminated rather than
+      // painted: wide amber halo, golden glow, bright defined core.
+      const passes = [
+        { scale: 6.5, alpha: 0.055, color: "190, 140, 66" },
+        { scale: 3, alpha: 0.16, color: "212, 184, 126" },
+        { scale: 1, alpha: 0.9, color: "255, 232, 176" },
+      ];
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1];
+        const b = points[i];
+        const life = b.life;
+        if (life <= 0.02) continue;
+        for (const p of passes) {
+          ctx.strokeStyle = `rgba(${p.color}, ${(p.alpha * life).toFixed(3)})`;
+          ctx.lineWidth = Math.max(p.scale * life, 0.4);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
     };
 
     const frame = (now: number) => {
@@ -93,32 +147,26 @@ export default function CursorGlow() {
       place(ring, ringPos.x, ringPos.y);
       place(aura, auraPos.x, auraPos.y);
 
-      // Luminous trail: each dot chases the one ahead of it, so the trace
-      // curves fluidly instead of snapping. Opacity rides on speed — fast
-      // movement leaves a bright, expressive wake; stopping lets it settle.
-      let px = dotPos.x;
-      let py = dotPos.y;
-      const energy = Math.min(speed / 42, 1);
-      for (let i = 0; i < trailEls.length; i++) {
-        const p = trailPos[i];
-        p.x += (px - p.x) * 0.38;
-        p.y += (py - p.y) * 0.38;
-        place(trailEls[i], p.x, p.y);
-        trailEls[i].style.opacity = String(
-          (1 - i / TRAIL_COUNT) * energy * 0.75
-        );
-        px = p.x;
-        py = p.y;
+      // Neon line: decay every point, then repaint the whole stroke.
+      let pointsAlive = false;
+      for (const pt of points) {
+        if (pt.life > 0) {
+          pt.life -= TRAIL_DECAY;
+          if (pt.life > 0) pointsAlive = true;
+          else pt.life = 0;
+        }
       }
+      // Prune fully-faded tail points so the array stays small.
+      while (points.length > 0 && points[0].life <= 0) points.shift();
+      paintTrail();
 
       // Occasional golden sparks shed while moving fast — pooled, brief,
       // drifting against the direction of travel like disturbed dust.
-      if (energy > 0.3) {
+      if (speed > 14) {
         const chance = Math.min((speed - 14) / 200, 0.3);
         if (Math.random() < chance) {
           const spark = sparks.find((s) => !s.active);
           if (spark) {
-            const idx = sparks.indexOf(spark);
             const dirX = (target.x - dotPos.x) / (dist || 1);
             const dirY = (target.y - dotPos.y) / (dist || 1);
             spark.x = dotPos.x + (Math.random() - 0.5) * 14;
@@ -127,7 +175,6 @@ export default function CursorGlow() {
             spark.vy = -dirY * (0.8 + Math.random() * 1.8) - 0.35 - Math.random() * 0.5;
             spark.life = 0;
             spark.active = true;
-            void idx;
           }
         }
       }
@@ -150,10 +197,11 @@ export default function CursorGlow() {
         sparkEls[i].style.opacity = String((1 - s.life) * 0.85);
       }
 
-      // Idle shutdown: once the pointer has rested and the light settled,
-      // stop the loop completely (zero cost at rest).
-      if (now - lastMove > 1400 && speed < 0.6 && !sparksAlive) {
-        for (const el of trailEls) el.style.opacity = "0";
+      // Idle shutdown: once the pointer has rested and ALL light (line,
+      // sparks) has faded, stop the loop completely (zero cost at rest).
+      if (now - lastMove > 1400 && speed < 0.6 && !sparksAlive && !pointsAlive) {
+        points.length = 0;
+        paintTrail();
         running = false;
         return;
       }
@@ -173,6 +221,8 @@ export default function CursorGlow() {
     const onMove = (event: MouseEvent) => {
       setVisible(true);
       wake(event.clientX, event.clientY);
+      // The line records the exact pointer path, not the lagging glow.
+      pushPoint(event.clientX, event.clientY);
 
       // Only classify the target when the hover kind actually changes —
       // no per-event closest() churn beyond a change boundary.
@@ -197,12 +247,15 @@ export default function CursorGlow() {
     const onLeave = () => setVisible(false);
     const onDown = () => containerRef.current?.classList.add("is-press");
     const onUp = () => containerRef.current?.classList.remove("is-press");
+    const onResize = () => resize();
 
     document.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseout", onOut, { passive: true });
     document.addEventListener("pointerdown", onDown, { passive: true });
     document.addEventListener("pointerup", onUp, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
+    window.addEventListener("resize", onResize);
+
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
@@ -210,7 +263,8 @@ export default function CursorGlow() {
       document.removeEventListener("mouseout", onOut);
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("pointerup", onUp);
-      document.removeEventListener("mouseleave", onLeave);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("resize", onResize);
     };
   }, [reduce]);
 
@@ -229,22 +283,13 @@ export default function CursorGlow() {
       aria-hidden="true"
       className={`cursor-lux pointer-events-none fixed inset-0 z-[250] ${visible ? "is-visible" : ""}`}
     >
+      {/* Continuous golden neon line — the exact pointer path, fading behind */}
+      <canvas ref={canvasRef} className="cursor-lux-canvas absolute inset-0 h-full w-full" />
+
       {/* Large diffuse halo */}
       <div ref={auraRef} className={`cursor-lux-aura absolute left-0 top-0${hoverClass}`}>
         <span className="cursor-lux-bloom" />
       </div>
-
-      {/* Fading luminous trail (pooled) */}
-      {Array.from({ length: TRAIL_COUNT }, (_, i) => (
-        <span
-          key={`trail-${i}`}
-          ref={(el) => {
-            trailRefs.current[i] = el;
-          }}
-          className="cursor-lux-trail absolute left-0 top-0"
-          style={{ opacity: 0 }}
-        />
-      ))}
 
       {/* Occasional golden sparks (pooled) */}
       {Array.from({ length: SPARK_COUNT }, (_, i) => (
