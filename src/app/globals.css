@@ -495,8 +495,140 @@ body,
   }
 }
 
-.cursor-aura {
-  background: radial-gradient(circle, rgba(182, 154, 98, 0.1) 0%, rgba(182, 154, 98, 0.04) 45%, transparent 70%);
+/* ============================================================
+   CINEMATIC CURSOR LIGHT — layered antique-gold glow with trail
+   All layers are compositor-only (transform + opacity). The
+   requestAnimationFrame loop in CursorGlow pauses when idle.
+   ============================================================ */
+
+.cursor-lux {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-lux.is-visible {
+  opacity: 1;
+}
+
+.cursor-lux-aura {
+  width: 440px;
+  height: 440px;
+  margin: -220px 0 0 -220px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 184, 126, 0.16) 0%,
+    rgba(212, 184, 126, 0.07) 38%,
+    rgba(212, 184, 126, 0.025) 58%,
+    transparent 70%
+  );
+  will-change: transform;
+}
+
+/* Hot bloom at the halo's heart — brightens on interactive hover. */
+.cursor-lux-bloom {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 168, 0.2) 0%,
+    rgba(212, 184, 126, 0.08) 45%,
+    transparent 70%
+  );
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-lux-aura.is-link .cursor-lux-bloom,
+.cursor-lux-aura.is-media .cursor-lux-bloom {
+  opacity: 1.6;
+  transform: scale(1.25);
+}
+
+.cursor-lux-ring {
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(228, 199, 148, 0.75);
+  box-shadow:
+    0 0 16px rgba(212, 184, 126, 0.4),
+    inset 0 0 12px rgba(212, 184, 126, 0.22);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.cursor-lux-ring.is-link {
+  transform: scale(1.55);
+  border-color: rgba(255, 226, 168, 0.95);
+  box-shadow:
+    0 0 22px rgba(212, 184, 126, 0.55),
+    inset 0 0 14px rgba(212, 184, 126, 0.3);
+}
+
+.cursor-lux-ring.is-media {
+  transform: scale(2.05);
+  border-color: rgba(228, 199, 148, 0.6);
+  background: rgba(212, 184, 126, 0.1);
+  box-shadow:
+    0 0 26px rgba(212, 184, 126, 0.45),
+    inset 0 0 18px rgba(212, 184, 126, 0.25);
+}
+
+.cursor-lux-core {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffe6b8 0%, #d9b877 60%, #b69a62 100%);
+  box-shadow:
+    0 0 10px rgba(255, 226, 168, 0.95),
+    0 0 26px rgba(212, 184, 126, 0.6),
+    0 0 60px rgba(212, 184, 126, 0.3);
+  transition: transform 0.25s ease;
+}
+
+.cursor-lux.is-press .cursor-lux-core {
+  transform: scale(0.65);
+}
+
+.cursor-lux.is-press .cursor-lux-ring {
+  transform: scale(0.82);
+}
+
+.cursor-lux-trail {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 168, 0.85) 0%,
+    rgba(212, 184, 126, 0.35) 55%,
+    transparent 78%
+  );
+  box-shadow: 0 0 9px rgba(212, 184, 126, 0.45);
+  will-change: transform, opacity;
+}
+
+.cursor-lux-spark {
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffe9c0 0%, rgba(212, 184, 126, 0.6) 60%, transparent 100%);
+  box-shadow: 0 0 7px rgba(255, 226, 168, 0.7);
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
