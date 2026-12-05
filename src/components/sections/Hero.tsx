@@ -118,7 +118,13 @@ export default function Hero({ content }: { content: Content }) {
             className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#f7f3e9]/15 to-transparent"
             initial={reduce ? undefined : { x: "-180%", opacity: 0 }}
             animate={{ x: "440%", opacity: [0, 1, 1, 0] }}
-            transition={{ delay: 2, duration: 1.25, ease: "easeInOut" }}
+            transition={{
+              delay: 2,
+              duration: 1.35,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatDelay: 8,
+            }}
           />
         </h1>
 

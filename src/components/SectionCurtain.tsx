@@ -70,6 +70,29 @@ export default function SectionCurtain({
     />
   );
 
+  // Golden light streak whipping across the full viewport as the cut happens
+  const streak = (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-y-0 left-0 z-[46] w-[46vw] -skew-x-12"
+      style={{
+        background:
+          "linear-gradient(90deg, transparent, rgba(212,184,126,0.1) 32%, rgba(255,240,214,0.24) 50%, rgba(212,184,126,0.1) 68%, transparent)",
+      }}
+      variants={{
+        hidden: { x: "-170%", opacity: 0 },
+        show: {
+          x: "330%",
+          opacity: [0, 1, 1, 0],
+          transition: {
+            x: { duration: 1.15, delay: 0.08, ease: [0.65, 0, 0.35, 1] },
+            opacity: { duration: 1.15, delay: 0.08, times: [0, 0.2, 0.75, 1] },
+          },
+        },
+      }}
+    />
+  );
+
   if (variant === "layered") {
     return (
       <motion.div
@@ -110,6 +133,7 @@ export default function SectionCurtain({
           }}
         />
         {flash}
+        {streak}
       </motion.div>
     );
   }
@@ -140,6 +164,7 @@ export default function SectionCurtain({
         />
       ) : null}
       {flash}
+      {streak}
     </motion.div>
   );
 }
