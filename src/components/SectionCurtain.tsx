@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 type Variant = "wipe" | "diagonal" | "circle" | "layered";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
+const VIEWPORT = { once: true, margin: "-12%" } as const;
 
 const CLIPS: Record<Exclude<Variant, "layered">, [string, string]> = {
   wipe: ["inset(0% 0% 0% 0%)", "inset(0% 0% 100% 0%)"],
@@ -27,36 +28,89 @@ export default function SectionCurtain({
   const reduce = useReducedMotion();
   if (reduce) return null;
 
+  const letterbox = (
+    <>
+      <motion.div
+        className="pointer-events-none fixed inset-x-0 top-0 z-[45] bg-[#0d0908]"
+        variants={{
+          hidden: { height: 0 },
+          show: {
+            height: [0, "6vh", "6vh", 0],
+            transition: { duration: 1.7, times: [0, 0.22, 0.65, 1], ease: "easeInOut" },
+          },
+        }}
+      />
+      <motion.div
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[45] bg-[#0d0908]"
+        variants={{
+          hidden: { height: 0 },
+          show: {
+            height: [0, "6vh", "6vh", 0],
+            transition: { duration: 1.7, times: [0, 0.22, 0.65, 1], ease: "easeInOut" },
+          },
+        }}
+      />
+    </>
+  );
+
+  const flash = (
+    <motion.div
+      className="pointer-events-none absolute inset-x-0 top-0 z-[21] h-[38vh]"
+      style={{
+        background:
+          "radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255, 240, 214, 0.85), transparent 70%)",
+      }}
+      variants={{
+        hidden: { opacity: 0 },
+        show: {
+          opacity: [0, 0.3, 0],
+          transition: { duration: 1.1, delay: 0.5, times: [0, 0.25, 1], ease: "easeOut" },
+        },
+      }}
+    />
+  );
+
   if (variant === "layered") {
     return (
-      <div
+      <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[38vh]"
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT}
       >
+        {letterbox}
         <motion.div
           className="absolute inset-0"
           style={{ background: accent }}
-          initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          whileInView={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          viewport={{ once: true, margin: "-12%" }}
-          transition={{ duration: 0.9, ease: EASE }}
+          variants={{
+            hidden: { clipPath: "inset(0% 0% 0% 0%)" },
+            show: {
+              clipPath: "inset(0% 0% 100% 0%)",
+              transition: { duration: 0.9, ease: EASE },
+            },
+          }}
         />
         <motion.div
           className="absolute inset-0"
           style={{ background: color }}
-          initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          whileInView={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          viewport={{ once: true, margin: "-12%" }}
-          transition={{ duration: 0.9, delay: 0.18, ease: EASE }}
+          variants={{
+            hidden: { clipPath: "inset(0% 0% 0% 0%)" },
+            show: {
+              clipPath: "inset(0% 0% 100% 0%)",
+              transition: { duration: 0.9, delay: 0.18, ease: EASE },
+            },
+          }}
         />
         <motion.span
           className="curtain-edge"
-          initial={{ top: "100%" }}
-          whileInView={{ top: "0%" }}
-          viewport={{ once: true, margin: "-12%" }}
-          transition={{ duration: 0.9, delay: 0.18, ease: EASE }}
+          variants={{
+            hidden: { top: "100%" },
+            show: { top: "0%", transition: { duration: 0.9, delay: 0.18, ease: EASE } },
+          }}
         />
-      </div>
+        {flash}
+      </motion.div>
     );
   }
 
@@ -67,20 +121,25 @@ export default function SectionCurtain({
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[38vh]"
       style={{ background: color }}
-      initial={{ clipPath: from }}
-      whileInView={{ clipPath: to }}
-      viewport={{ once: true, margin: "-12%" }}
-      transition={{ duration: 1, ease: EASE }}
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEWPORT}
+      variants={{
+        hidden: { clipPath: from },
+        show: { clipPath: to, transition: { duration: 1, ease: EASE } },
+      }}
     >
+      {letterbox}
       {variant === "wipe" ? (
         <motion.span
           className="curtain-edge"
-          initial={{ top: "100%" }}
-          whileInView={{ top: "0%" }}
-          viewport={{ once: true, margin: "-12%" }}
-          transition={{ duration: 1, ease: EASE }}
+          variants={{
+            hidden: { top: "100%" },
+            show: { top: "0%", transition: { duration: 1, ease: EASE } },
+          }}
         />
       ) : null}
+      {flash}
     </motion.div>
   );
 }
