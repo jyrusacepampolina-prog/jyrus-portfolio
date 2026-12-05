@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f3e9",
+  themeColor: "#1b1512",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -81,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("jp-theme")==="dark"){document.documentElement.classList.add("theme-dark");document.documentElement.style.colorScheme="dark"}}catch(e){}',
+              'try{if(localStorage.getItem("jp-theme")!=="light"){document.documentElement.classList.add("theme-dark");document.documentElement.style.colorScheme="dark"}}catch(e){document.documentElement.classList.add("theme-dark")}',
           }}
         />
         <ThemeProvider>

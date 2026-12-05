@@ -11,7 +11,7 @@ import {
 type Theme = "light" | "dark";
 
 const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
-  theme: "light",
+  theme: "dark",
   toggle: () => {},
 });
 
@@ -24,7 +24,8 @@ export default function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  // Dark mode is the default; only an explicit stored "light" overrides it.
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
@@ -34,7 +35,7 @@ export default function ThemeProvider({
       } catch {
         stored = null;
       }
-      setTheme(stored === "dark" ? "dark" : "light");
+      setTheme(stored === "light" ? "light" : "dark");
     });
     return () => cancelAnimationFrame(raf);
   }, []);
