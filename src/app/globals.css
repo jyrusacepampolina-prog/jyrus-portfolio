@@ -1215,6 +1215,7 @@ body,
   border-radius: 9999px;
   filter: blur(90px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .archive-glow-a {
@@ -1523,8 +1524,7 @@ body,
 .archive-compilation {
   border-radius: 1.25rem;
   border: 1px solid rgba(182, 154, 98, 0.25);
-  background: rgba(240, 230, 210, 0.045);
-  backdrop-filter: blur(10px);
+  background: rgba(36, 26, 18, 0.6);
   padding: 1.75rem;
 }
 

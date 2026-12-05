@@ -103,14 +103,14 @@ export default function ArchiveCollection() {
       </div>
 
       {/* Grid */}
-      <motion.div layout className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+      <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence>
           {filtered.map((doc, index) => (
             <motion.article
-              layout
               key={doc.id}
               initial={{ opacity: 0, y: 26, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.22 } }}
               transition={{
                 duration: 0.5,
@@ -130,6 +130,7 @@ export default function ArchiveCollection() {
                     src={doc.thumb}
                     alt={`First page of ${doc.title}`}
                     loading="lazy"
+                    decoding="async"
                     className="archive-thumb"
                   />
                   <span className="archive-thumb-veil" aria-hidden="true" />
@@ -179,7 +180,7 @@ export default function ArchiveCollection() {
             </motion.article>
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       {filtered.length === 0 ? (
         <p className="mt-14 text-center font-serif text-lg italic text-[rgba(240,230,210,0.6)]">
