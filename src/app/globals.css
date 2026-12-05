@@ -566,7 +566,7 @@ body,
 }
 
 .animate-wiggle-demand {
-  animation: wiggle-demand 2.4s ease-in-out infinite;
+  animation: wiggle-demand 0.75s ease-in-out infinite;
   will-change: transform;
 }
 
