@@ -134,7 +134,7 @@ export default function AboutIntro({ content }: { content: Content }) {
           <p className="text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.aboutIntro}</p>
           <p className="mt-5 text-[15px] leading-[1.85] text-[var(--fg-muted)]">{profile.goals}</p>
           <Magnetic className="mt-9">
-          <a href="#portfolio" className="btn-accent">
+          <a href="#archive" className="btn-accent">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m8 6-6 6 6 6M16 6l6 6-6 6" />
             </svg>

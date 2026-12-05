@@ -8,18 +8,17 @@ import { useTheme } from "@/components/ThemeProvider";
 const ITEMS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "portfolio", label: "Portfolio" },
+  { id: "archive", label: "Portfolio" },
   { id: "contact", label: "Contact" },
 ];
 
 const MENU_LINKS = [
   { id: "home", num: "01", label: "Home", fil: "Simula" },
   { id: "about", num: "02", label: "About Me", fil: "Tungkol sa Akin" },
-  { id: "portfolio", num: "03", label: "Academic Outputs", fil: "Mga Gawain" },
-  { id: "journey", num: "04", label: "Learning Journey", fil: "Lakbay ng Pagkatuto" },
-  { id: "reflections", num: "05", label: "Reflection", fil: "Repleksyon" },
-  { id: "archive", num: "06", label: "Portfolio Archive", fil: "Arkibo" },
-  { id: "contact", num: "07", label: "Contact", fil: "Makipag-ugnayan" },
+  { id: "journey", num: "03", label: "Learning Journey", fil: "Lakbay ng Pagkatuto" },
+  { id: "reflections", num: "04", label: "Reflection", fil: "Repleksyon" },
+  { id: "archive", num: "05", label: "Portfolio Archive", fil: "Arkibo" },
+  { id: "contact", num: "06", label: "Contact", fil: "Makipag-ugnayan" },
 ];
 
 function SunIcon() {

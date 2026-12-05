@@ -8,11 +8,10 @@ import GoldDust from "@/components/GoldDust";
 
 const ITEMS = [
   { n: "01", label: "About Me", fil: "Tungkol sa Akin", href: "#about" },
-  { n: "02", label: "Academic Outputs", fil: "Mga Gawain", href: "#portfolio" },
-  { n: "03", label: "Learning Journey", fil: "Lakbay ng Pagkatuto", href: "#journey" },
-  { n: "04", label: "Reflection", fil: "Repleksyon", href: "#reflections" },
-  { n: "05", label: "Portfolio Archive", fil: "Arkibo", href: "#archive" },
-  { n: "06", label: "Contact", fil: "Makipag-ugnayan", href: "#contact" },
+  { n: "02", label: "Learning Journey", fil: "Lakbay ng Pagkatuto", href: "#journey" },
+  { n: "03", label: "Reflection", fil: "Repleksyon", href: "#reflections" },
+  { n: "04", label: "Portfolio Archive", fil: "Arkibo", href: "#archive" },
+  { n: "05", label: "Contact", fil: "Makipag-ugnayan", href: "#contact" },
 ];
 
 function Heading() {

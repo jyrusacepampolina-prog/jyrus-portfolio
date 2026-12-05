@@ -5,7 +5,6 @@ import Hero from "@/components/sections/Hero";
 import TableOfContents from "@/components/sections/TableOfContents";
 import Marquee from "@/components/sections/Marquee";
 import AboutIntro from "@/components/sections/AboutIntro";
-import PortfolioClient from "@/components/sections/PortfolioClient";
 import ContactSection from "@/components/sections/ContactSection";
 import JourneyReflections from "@/components/sections/JourneyReflections";
 import CollectedWorks from "@/components/sections/CollectedWorks";
@@ -21,18 +20,6 @@ import type { Content } from "@/lib/types";
 async function HomeSections() {
   await connection();
   const content: Content = readContent();
-  const published = content.activities
-    .filter((a) => a.published)
-    .sort((a, b) => a.number - b.number)
-    .map((a) => ({
-      id: a.id,
-      number: a.number,
-      title: a.title,
-      category: a.category,
-      date: a.date,
-      preview: a.preview,
-      images: a.images,
-    }));
 
   const galleryImages = content.gallery
     .filter((g) => g.src)
@@ -84,15 +71,6 @@ async function HomeSections() {
       </div>
 
       <KineticStrip text="Mga Gawain Akademiko" className="topo-section" />
-
-      <div id="portfolio" className="topo-section relative overflow-hidden">
-        <SectionCurtain color="var(--surface)" variant="diagonal" />
-        <PortfolioClient
-          activities={published}
-          certificates={content.certificates}
-          awards={content.awards}
-        />
-      </div>
 
       <div id="contact" className="topo-section relative overflow-hidden">
         <SectionCurtain color="var(--surface)" variant="circle" />

@@ -1575,6 +1575,16 @@ body,
   padding: 1.75rem;
 }
 
+/* While the PDF viewer is open, every decorative CSS animation pauses so
+   the device spends its GPU budget rendering the document. Framer-motion
+   uses JS/WAAPI (not CSS animations), so the viewer's own transitions are
+   unaffected. */
+html[data-viewer-open] *,
+html[data-viewer-open] *::before,
+html[data-viewer-open] *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;

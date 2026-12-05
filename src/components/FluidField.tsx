@@ -89,6 +89,12 @@ export default function FluidField({
     const frame = (now: number) => {
       raf = 0;
       if (!running || !visible) return;
+      // While the PDF viewer is open it owns the screen — skip rendering
+      // entirely (the loop stays alive and resumes the moment it closes).
+      if (document.documentElement.hasAttribute("data-viewer-open")) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (now - last >= FRAME_MIN_INTERVAL) {
         last = now;
         t += 1;

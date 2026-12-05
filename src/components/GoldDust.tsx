@@ -63,9 +63,19 @@ export default function GoldDust({ density = 42 }: { density?: number }) {
       }));
     };
 
+    const viewerOpen = () =>
+      typeof document !== "undefined" &&
+      document.documentElement.hasAttribute("data-viewer-open");
+
     const draw = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      // While the PDF viewer is open it owns the screen — skip rendering
+      // entirely (the loop stays alive and resumes the moment it closes).
+      if (viewerOpen()) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
       if (now - last >= FRAME_MIN_INTERVAL) {
         last = now;
         ctx.clearRect(0, 0, width, height);

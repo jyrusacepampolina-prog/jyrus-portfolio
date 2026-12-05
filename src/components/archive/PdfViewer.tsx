@@ -31,9 +31,14 @@ export default function PdfViewer({
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Flag the document while the viewer is open: decorative engines
+    // (dust canvases, CSS grain/marquee/wiggle animations) check this and
+    // pause themselves so the device spends its GPU budget on the PDF.
+    document.documentElement.setAttribute("data-viewer-open", "");
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      document.documentElement.removeAttribute("data-viewer-open");
     };
   }, [doc, onKey]);
 
