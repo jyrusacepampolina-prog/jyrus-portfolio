@@ -113,7 +113,7 @@ export default function Navbar() {
           className="relative z-10 mb-[-12px] flex h-10 w-10 items-center justify-center rounded-full border border-[var(--surface-border)] bg-[var(--surface-strong)] shadow-lg shadow-black/30 transition-colors duration-300"
           aria-hidden="true"
         >
-          <span className="text-[11px] font-bold tracking-tight text-[var(--fg)]">
+          <span className="text-[11px] font-bold tracking-tight text-[var(--fg)] sm:text-xs">
             {site.initials}
           </span>
           <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--section-bg)] bg-[var(--accent)]" />
@@ -121,7 +121,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="flex h-10 w-[316px] max-w-[calc(100vw-6rem)] items-center rounded-full border border-[var(--nav-border)] bg-[var(--nav-bg)] p-1 shadow-md backdrop-blur-md transition-colors duration-300"
+          className="hidden h-10 w-[316px] items-center rounded-full border border-[var(--nav-border)] bg-[var(--nav-bg)] p-1 shadow-md backdrop-blur-md transition-colors duration-300 sm:flex"
         >
           {ITEMS.map((item) => {
             const isActive = active === item.id;

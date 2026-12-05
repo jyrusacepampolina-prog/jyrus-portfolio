@@ -60,7 +60,7 @@ async function HomeSections() {
 
       <TableOfContents />
 
-      <div id="about" className="topo-section relative">
+      <div id="about" className="topo-section relative overflow-hidden">
         <SectionCurtain color="var(--surface)" variant="wipe" />
         <AboutIntro content={content} />
         <PhotoBackdrop srcs={backdrops[0]}>
@@ -82,7 +82,7 @@ async function HomeSections() {
 
       <KineticStrip text="Mga Gawain Akademiko" className="topo-section" />
 
-      <div id="portfolio" className="topo-section relative">
+      <div id="portfolio" className="topo-section relative overflow-hidden">
         <SectionCurtain color="var(--surface)" variant="diagonal" />
         <PortfolioClient
           activities={published}
@@ -91,7 +91,7 @@ async function HomeSections() {
         />
       </div>
 
-      <div id="contact" className="topo-section relative">
+      <div id="contact" className="topo-section relative overflow-hidden">
         <SectionCurtain color="var(--surface)" variant="circle" />
         <SectionDivider className="pt-16" />
         <ContactSection content={content} />
