@@ -1196,3 +1196,351 @@ body,
     display: none;
   }
 }
+
+/* ============================================================
+   COLLECTED WORKS — THE ACADEMIC ARCHIVE
+   Espresso, parchment, and antique gold
+   ============================================================ */
+
+.archive-section {
+  background:
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(112, 45, 58, 0.16), transparent 60%),
+    radial-gradient(ellipse 110% 60% at 50% 110%, rgba(52, 76, 61, 0.12), transparent 60%),
+    linear-gradient(180deg, #241a12 0%, #1c130c 50%, #221810 100%);
+  color: #f0e6d2;
+}
+
+.archive-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.archive-glow-a {
+  top: -140px;
+  left: -120px;
+  width: 480px;
+  height: 480px;
+  background: rgba(182, 154, 98, 0.14);
+  animation: archive-drift 26s ease-in-out infinite alternate;
+}
+
+.archive-glow-b {
+  bottom: -160px;
+  right: -140px;
+  width: 520px;
+  height: 520px;
+  background: rgba(112, 45, 58, 0.2);
+  animation: archive-drift 34s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes archive-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(70px, 50px) scale(1.15);
+  }
+}
+
+.archive-title {
+  text-shadow:
+    0 0 60px rgba(212, 184, 126, 0.22),
+    0 2px 30px rgba(0, 0, 0, 0.5);
+}
+
+.archive-counter {
+  font-family: var(--font-label), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 210, 0.55);
+}
+
+.archive-counter strong {
+  color: #d4b87e;
+  font-size: 15px;
+  margin-right: 0.5em;
+}
+
+.archive-counter-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #b69a62;
+  box-shadow: 0 0 10px rgba(212, 184, 126, 0.7);
+}
+
+.archive-search {
+  border: 1px solid rgba(182, 154, 98, 0.3);
+  border-radius: 9999px;
+  padding: 0.7rem 1.25rem;
+  background: rgba(240, 230, 210, 0.04);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.archive-search:focus-within {
+  border-color: rgba(212, 184, 126, 0.65);
+  background: rgba(240, 230, 210, 0.07);
+  box-shadow: 0 0 24px rgba(212, 184, 126, 0.12);
+}
+
+.archive-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  border: 1px solid rgba(182, 154, 98, 0.28);
+  border-radius: 9999px;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-label), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 210, 0.68);
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.archive-tab:hover {
+  color: #f0e6d2;
+  border-color: rgba(212, 184, 126, 0.6);
+  transform: translateY(-1px);
+}
+
+.archive-tab-active,
+.archive-tab-active:hover {
+  background: linear-gradient(135deg, #b69a62, #96794a);
+  border-color: transparent;
+  color: #241a12;
+  box-shadow: 0 8px 24px -8px rgba(182, 154, 98, 0.55);
+}
+
+.archive-tab-count {
+  font-size: 9px;
+  opacity: 0.75;
+}
+
+/* Document cards — parchment sheets in an espresso room */
+
+.archive-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(240, 230, 210, 0.16);
+  background: linear-gradient(170deg, #f4ecda 0%, #ece0c8 100%);
+  box-shadow:
+    0 24px 50px -24px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.archive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 140% 90% at 20% -20%, rgba(255, 250, 238, 0.5), transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(112, 45, 58, 0.012) 2px 4px);
+}
+
+.archive-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 184, 126, 0.55);
+  box-shadow:
+    0 36px 70px -26px rgba(0, 0, 0, 0.65),
+    0 0 40px -12px rgba(212, 184, 126, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.archive-thumb-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #3a2c1e;
+}
+
+.archive-thumb {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: sepia(0.22) saturate(0.92) contrast(1.04);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+}
+
+.archive-card:hover .archive-thumb {
+  transform: scale(1.06);
+  filter: sepia(0.1) saturate(1) contrast(1.02);
+}
+
+.archive-thumb-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(28, 19, 12, 0.55));
+  transition: opacity 0.5s ease;
+}
+
+.archive-card:hover .archive-thumb-veil {
+  opacity: 0.35;
+}
+
+.archive-view-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border: 1px solid rgba(240, 230, 210, 0.5);
+  border-radius: 9999px;
+  background: rgba(28, 19, 12, 0.55);
+  backdrop-filter: blur(6px);
+  padding: 0.5rem 1.1rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #f0e6d2;
+  opacity: 0;
+  transition: opacity 0.35s ease, background 0.35s ease;
+}
+
+.archive-card:hover .archive-view-hint,
+.archive-card:focus-within .archive-view-hint {
+  opacity: 1;
+}
+
+.archive-num {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.8rem;
+  font-family: var(--font-serif), serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(240, 230, 210, 0.92);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.archive-cat {
+  font-family: var(--font-label), sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #702d3a;
+  background: rgba(112, 45, 58, 0.09);
+  border: 1px solid rgba(112, 45, 58, 0.18);
+  border-radius: 9999px;
+  padding: 0.28rem 0.65rem;
+}
+
+.archive-type {
+  font-family: var(--font-label), sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(43, 29, 16, 0.5);
+  text-align: right;
+}
+
+.archive-meta {
+  margin-top: 0.9rem;
+  font-family: var(--font-label), sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(43, 29, 16, 0.42);
+}
+
+.archive-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  flex: 1;
+  border-radius: 9999px;
+  border: 1px solid rgba(112, 45, 58, 0.25);
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-label), sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5a3a20;
+  transition: all 0.3s ease;
+}
+
+.archive-action:hover {
+  border-color: rgba(112, 45, 58, 0.55);
+  background: rgba(112, 45, 58, 0.08);
+  color: #702d3a;
+}
+
+.archive-action-primary {
+  background: #702d3a;
+  border-color: #702d3a;
+  color: #f7f3e9;
+  box-shadow: 0 10px 22px -10px rgba(112, 45, 58, 0.6);
+}
+
+.archive-action-primary:hover {
+  background: #5a1f2c;
+  border-color: #5a1f2c;
+  color: #f7f3e9;
+  box-shadow: 0 14px 30px -10px rgba(112, 45, 58, 0.7);
+}
+
+.archive-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  border: 1px solid rgba(212, 184, 126, 0.5);
+  border-radius: 9999px;
+  padding: 0.85rem 1.9rem;
+  font-family: var(--font-label), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #e9dcc0;
+  box-shadow: 0 0 26px rgba(212, 184, 126, 0.12);
+  transition: all 0.35s ease;
+}
+
+.archive-cta:hover {
+  background: rgba(212, 184, 126, 0.14);
+  border-color: rgba(212, 184, 126, 0.85);
+  box-shadow: 0 0 40px rgba(212, 184, 126, 0.25);
+}
+
+.archive-compilation {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(182, 154, 98, 0.25);
+  background: rgba(240, 230, 210, 0.045);
+  backdrop-filter: blur(10px);
+  padding: 1.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-glow-a,
+  .archive-glow-b {
+    animation: none;
+  }
+
+  .archive-card,
+  .archive-card:hover {
+    transform: none;
+  }
+
+  .archive-thumb,
+  .archive-card:hover .archive-thumb {
+    transform: none;
+  }
+}

@@ -8,7 +8,7 @@ import AboutIntro from "@/components/sections/AboutIntro";
 import PortfolioClient from "@/components/sections/PortfolioClient";
 import ContactSection from "@/components/sections/ContactSection";
 import JourneyReflections from "@/components/sections/JourneyReflections";
-import Archive from "@/components/sections/Archive";
+import CollectedWorks from "@/components/sections/CollectedWorks";
 import Acknowledgments from "@/components/sections/Acknowledgments";
 import Closing from "@/components/sections/Closing";
 import SectionCurtain from "@/components/SectionCurtain";
@@ -68,11 +68,14 @@ async function HomeSections() {
             <JourneyReflections content={content} />
           </div>
         </PhotoBackdrop>
-        <PhotoBackdrop srcs={backdrops[1]}>
-          <div id="archive" className="mx-auto max-w-[1100px] px-6 pb-24">
-            <Archive content={content} />
-          </div>
-        </PhotoBackdrop>
+      </div>
+
+      <div id="archive" className="topo-section relative overflow-hidden">
+        <SectionCurtain color="#221810" variant="wipe" />
+        <CollectedWorks content={content} />
+      </div>
+
+      <div id="about-tail" className="topo-section relative">
         <PhotoBackdrop srcs={backdrops[2]}>
           <div className="mx-auto max-w-[1100px] px-6 pb-24">
             <Acknowledgments content={content} />
