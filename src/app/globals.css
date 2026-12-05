@@ -1657,3 +1657,37 @@ html[data-viewer-open] *::after {
     filter: blur(24px);
   }
 }
+
+/* ============================================================
+   MUSIC PLAYER — equalizer bars
+   ============================================================ */
+.music-eq {
+  display: flex;
+  align-items: flex-end;
+}
+
+.music-eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--gold);
+  transform-origin: bottom;
+  animation: music-eq-bob 0.9s ease-in-out infinite;
+}
+
+@keyframes music-eq-bob {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-eq span {
+    animation: none;
+    transform: scaleY(0.5);
+  }
+}
