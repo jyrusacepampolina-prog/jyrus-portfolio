@@ -3,17 +3,23 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Invisible background music with a three-track queue:
+ * Invisible background music with a four-track queue:
  *   1. "Kalendaryo" (bundled) — plays first, once through.
- *   2. "Totoong Tayo" (bundled) — plays second, once through.
- *   3. The configured track (/api/media/music — dashboard upload or the
- *      seeded default, "Pahintulot") — plays third and loops forever.
+ *   2. "Panaginip" (bundled) — plays second, once through.
+ *   3. "Totoong Tayo" (bundled) — plays third, once through.
+ *   4. The configured track (/api/media/music — dashboard upload or the
+ *      seeded default, "Pahintulot") — plays last and loops forever.
  *
  * Browsers block audible autoplay until the visitor interacts with the page,
  * so if the initial attempt is rejected we start playback on the very first
  * pointer press, key press, or scroll. No visible player UI.
  */
-const PLAYLIST = ["/music-kalendaryo.mp3", "/music-totoong-tayo.mp3", "/api/media/music"];
+const PLAYLIST = [
+  "/music-kalendaryo.mp3",
+  "/music-panaginip.mp3",
+  "/music-totoong-tayo.mp3",
+  "/api/media/music",
+];
 
 export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
