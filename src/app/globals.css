@@ -884,6 +884,21 @@ body,
     height: 38vmax;
     filter: blur(30px);
   }
+
+  /* Archive glows: same espresso atmosphere, far cheaper blur on phones */
+  .archive-glow {
+    filter: blur(48px);
+  }
+
+  .archive-glow-a {
+    width: 300px;
+    height: 300px;
+  }
+
+  .archive-glow-b {
+    width: 320px;
+    height: 320px;
+  }
 }
 
 .leak-a {

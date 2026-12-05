@@ -538,7 +538,7 @@ export default function PortfolioClient({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#17110d]/90 p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#17110d]/95 p-6"
             onClick={() => setLightbox(null)}
             role="dialog"
             aria-modal="true"

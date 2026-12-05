@@ -3,6 +3,7 @@ import GoldDust from "@/components/GoldDust";
 import SplitChars from "@/components/SplitChars";
 import Magnetic from "@/components/Magnetic";
 import ArchiveCollection from "@/components/archive/ArchiveCollection";
+import CompilationPreview from "@/components/archive/CompilationPreview";
 import type { Content } from "@/lib/types";
 
 export default function CollectedWorks({ content }: { content: Content }) {
@@ -107,12 +108,7 @@ export default function CollectedWorks({ content }: { content: Content }) {
             </a>
             </div>
             <div className="mt-7 overflow-hidden rounded-xl border border-[rgba(182,154,98,0.2)]">
-                <iframe
-                  src={`${compiledHref}#view=FitH`}
-                  title="Compiled portfolio PDF viewer"
-                  loading="lazy"
-                  className="h-[70vh] w-full bg-[#3a2c1e]"
-                />
+                <CompilationPreview href={compiledHref} />
             </div>
           </div>
         </Reveal>

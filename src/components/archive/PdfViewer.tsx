@@ -51,13 +51,16 @@ export default function PdfViewer({
   return (
     <AnimatePresence>
       {doc ? (
+        // No backdrop-filter here — a fullscreen blur composites the entire
+        // live page (canvases, particles, PDFs) every frame while a document
+        // is open. The overlay is near-opaque, so the look is unchanged.
         <motion.div
           key="pdf-viewer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-[rgba(18,12,8,0.9)] p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-[rgba(14,9,6,0.94)] p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Document viewer: ${doc.title}`}
