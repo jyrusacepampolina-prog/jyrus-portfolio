@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ARCHIVE_CATEGORIES,
@@ -15,6 +15,7 @@ export default function ArchiveCollection() {
   const [category, setCategory] = useState<ArchiveCategoryId | "all">("all");
   const [query, setQuery] = useState("");
   const [openDoc, setOpenDoc] = useState<ArchiveDoc | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -28,6 +29,51 @@ export default function ArchiveCollection() {
       return inCategory && inQuery;
     });
   }, [category, query]);
+
+  // Card entrances run as compositor-driven CSS animations instead of
+  // 18 simultaneous framer-motion JS animations — visually identical
+  // (same keyframes, easing, and stagger), but with zero main-thread
+  // animation work while the visitor scrolls through the grid.
+  useEffect(() => {
+    const root = gridRef.current;
+    if (!root) return;
+    const els = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof IntersectionObserver === "undefined") {
+      for (const el of els) {
+        el.classList.add("archive-card-in");
+        el.removeAttribute("data-reveal");
+      }
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          el.classList.add("archive-card-in");
+          // Once the entrance finishes, drop the animation entirely so its
+          // fill state can never override the framer-motion exit animation
+          // used when the visitor switches category or search filters.
+          el.addEventListener(
+            "animationend",
+            () => {
+              el.classList.remove("archive-card-in");
+              el.removeAttribute("data-reveal");
+            },
+            { once: true }
+          );
+          io.unobserve(el);
+        }
+      },
+      // Shrink the bottom edge by 40px — same trigger point as before.
+      { rootMargin: "0px 0px -40px 0px" }
+    );
+    for (const el of els) {
+      if (!el.classList.contains("archive-card-in")) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [filtered]);
 
   const openIndex = openDoc ? filtered.findIndex((d) => d.id === openDoc.id) : -1;
 
@@ -103,20 +149,15 @@ export default function ArchiveCollection() {
       </div>
 
       {/* Grid */}
-      <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      <div ref={gridRef} className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence>
           {filtered.map((doc, index) => (
             <motion.article
               key={doc.id}
-              initial={{ opacity: 0, y: 26, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-40px" }}
+              initial={false}
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.22 } }}
-              transition={{
-                duration: 0.5,
-                delay: Math.min(index * 0.05, 0.45),
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              data-reveal
+              style={{ "--reveal-delay": `${Math.min(index * 50, 450)}ms` } as CSSProperties}
               className="archive-card group"
             >
               <button

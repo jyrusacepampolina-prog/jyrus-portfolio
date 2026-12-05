@@ -34,10 +34,21 @@ export default function GoldDust({ density = 42 }: { density?: number }) {
     let particles: Particle[] = [];
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Dust specks are soft glowing dots — they don't need retina-sharp
+      // backing pixels. Tall sections (the archive spans several thousand
+      // px) would otherwise allocate a canvas of 40M+ pixels and clear all
+      // of them 30x per second, so the backing store is capped to a budget.
+      // The canvas still stretches to the same CSS size, so every speck
+      // keeps its exact on-screen position and size.
+      const MAX_BACKING_PIXELS = 2_600_000; // ≈ 10MB GPU memory
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
+      const rawPixels = width * height * dpr * dpr;
+      if (rawPixels > MAX_BACKING_PIXELS) {
+        dpr *= Math.sqrt(MAX_BACKING_PIXELS / rawPixels);
+      }
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

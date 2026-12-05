@@ -1349,6 +1349,29 @@ body,
 
 /* Document cards — parchment sheets in an espresso room */
 
+/* Entrance runs as a compositor-driven CSS animation (same keyframes,
+   easing, and stagger the framer-motion version used) so eighteen cards
+   animating during a fast scroll never touch the main thread. */
+[data-reveal]:not(.archive-card-in) {
+  opacity: 0;
+}
+
+.archive-card-in {
+  animation: archive-card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes archive-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .archive-card {
   position: relative;
   overflow: hidden;
@@ -1553,6 +1576,11 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
   .archive-glow-a,
   .archive-glow-b {
     animation: none;
