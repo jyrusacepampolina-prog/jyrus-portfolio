@@ -39,8 +39,69 @@ function defaultContent(): Content {
     activities: [],
     journey: {
       intro:
-        "Ang bahaging ito ay ibabatay lamang sa mga aktwal na gawain at impormasyong makikita sa compiled portfolio document.",
-      entries: [],
+        "Isang paglalakbay sa mga aktwal na gawain, aral, at tagumpay mula sa Piling Larang — batay sa mga dokumentadong output sa archive.",
+      entries: [
+        {
+          id: "journey-01",
+          title: "Pagkilala sa Panitikan: Talambuhay ni Lualhati Bautista",
+          date: null,
+          body: "Sinimulan ko ang paglalakbay sa Piling Larang sa pag-aaral ng buhay at mga ambag ni Lualhati Bautista sa panitikang Filipino. Sa gawaing ito, mas naunawaan ko kung paano naghuhugpong ang buhay ng isang manunulat sa kanyang mga akda.",
+        },
+        {
+          id: "journey-02",
+          title: "Pagsulat ng mga Memorandum",
+          date: null,
+          body: "Sanay ako sa pagsulat ng mga memorandum — mula sa kahilingan sa paggamit ng silid-aklatan hanggang sa memorandum para sa mga guro. Dito ko natutunan ang pormal at maingat na wika ng administratibong komunikasyon.",
+        },
+        {
+          id: "journey-03",
+          title: "Panukalang Proyekto: Pamamahala ng Basura sa Brgy. 6",
+          date: null,
+          body: "Bumuo ako ng panukalang proyekto tungkol sa pamamahala ng basura sa Barangay 6. Natutunan ko rito ang tamang estructura ng isang proposisyon — mula sa layunin hanggang sa mga hakbang ng pagpapatupad.",
+        },
+        {
+          id: "journey-04",
+          title: "Project LINIS para sa BRSHS",
+          date: null,
+          body: "Mas pinalawak ko ang aking kasanayan sa pamamagitan ng Project LINIS — isang mas malaking panukalang proyekto para sa Bicol Regional Science High School. Anim na pahina ng maingat na pagpaplano at pagsusulat.",
+        },
+        {
+          id: "journey-05",
+          title: "Position Paper: Tutol sa Pagbabalik ng Death Penalty",
+          date: null,
+          body: "Isa sa mga pinakamalaking gawain: isang position paper na tumututol sa pagbabalik ng death penalty sa Pilipinas. Ginawa ko muna itong draft, pagkatapos hinasa hanggang sa pangwakas na bersyon — natutunan kong paiigtingin ang isang argumento gamit ang ebidensya.",
+        },
+        {
+          id: "journey-06",
+          title: "Mga Quiz at Perpektong Skor",
+          date: "2026-10-16",
+          body: "Dumaan ako sa mga quiz at pagsusulit — kasama ang isang perpektong 15 sa 15, at isang quiz noong Oktubre 16, 2026 na may 9 sa 10. Bawat pagsusulit ay pagsasanay sa pagbasa nang mabuti at pagsagot nang may katiyakan.",
+        },
+        {
+          id: "journey-07",
+          title: "Mga Lagumang Pagsusulit at Term Examination",
+          date: null,
+          body: "Naisagawa ko ang unang lagumang pagsusulit na may kumpletong sagutang papel, at ang ikalawang terming pagsusulit sa Filipino sa Piling Larang. Patunay ang mga ito ng patuloy na pagsisikap sa buong semestre.",
+        },
+        {
+          id: "journey-08",
+          title: "Talumpati: Bato-bato sa Langit",
+          date: null,
+          body: "Nagsulat at nagtalumpati ako ng 'Bato-bato sa Langit' sa harap ng klase, at tinasa ng mga kapwa mag-aaral sa pamamagitan ng peer evaluation. Natutunan ko rito ang confidence sa paghahatid ng mensahe sa madla.",
+        },
+        {
+          id: "journey-09",
+          title: "Mga Malikhaing Gawa: Video Analysis at Larawang Sanaysay",
+          date: null,
+          body: "Nagsuri ako ng video tungkol sa kalikasan at pakikipagsapalaran sa Bataan, at gumawa ng larawang sanaysay mula sa aking personal na koleksyon. Patunay ang mga ito na ang pagkatuto ay maaari ring malikha at makita.",
+        },
+        {
+          id: "journey-10",
+          title: "Pagsulat ng Sintesis at Replektibong Sanaysay",
+          date: null,
+          body: "Isinulat ko ang sintesis tungkol sa epekto ng teknolohiya sa edukasyon, at ang replektibong sanaysay na 'Sa Hampas ng Alon, Sa Aral ng Lupa.' Sa mga huling gawaing ito, pinagsama ko ang lahat ng natutunan sa pagsusulat — pagsusuri, pagsasama-sama ng ideya, at paglalahad ng sariling pananaw.",
+        },
+      ],
     },
     reflections: {
       intro: "Mga personal na realisasyon at pananaw mula sa pag-aaral.",
