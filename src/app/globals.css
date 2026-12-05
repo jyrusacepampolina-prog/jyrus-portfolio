@@ -533,6 +533,43 @@ body,
   will-change: transform;
 }
 
+/* Attention-seeking wiggle — eager, bouncy, impossible to ignore */
+@keyframes wiggle-demand {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+  8% {
+    transform: rotate(-6deg) translateY(-4px) scale(1.04);
+  }
+  18% {
+    transform: rotate(5.5deg) translateY(-1px) scale(1.02);
+  }
+  28% {
+    transform: rotate(-5deg) translateY(-5px) scale(1.05);
+  }
+  38% {
+    transform: rotate(4.5deg) translateY(-2px) scale(1.03);
+  }
+  50% {
+    transform: rotate(-3.5deg) translateY(-4px) scale(1.04);
+  }
+  62% {
+    transform: rotate(3deg) translateY(-1px) scale(1.02);
+  }
+  76% {
+    transform: rotate(-2deg) translateY(-3px) scale(1.03);
+  }
+  88% {
+    transform: rotate(1.5deg) translateY(0) scale(1.01);
+  }
+}
+
+.animate-wiggle-demand {
+  animation: wiggle-demand 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
 @keyframes glow-pulse {
   0%,
   100% {
@@ -568,6 +605,7 @@ body,
 
 @media (prefers-reduced-motion: reduce) {
   .animate-wiggle,
+  .animate-wiggle-demand,
   .glow-pulse,
   .animate-breathe {
     animation: none;

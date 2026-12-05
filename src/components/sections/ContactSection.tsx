@@ -1,6 +1,6 @@
 import type { Content, SocialLink } from "@/lib/types";
 import Reveal from "@/components/Reveal";
-import SpideyPhoto from "@/components/sections/SpideyPhoto";
+import CatPhoto from "@/components/sections/CatPhoto";
 import GlowOrb from "@/components/sections/GlowOrb";
 import Magnetic from "@/components/Magnetic";
 import SplitChars from "@/components/SplitChars";
@@ -147,8 +147,8 @@ export default function ContactSection({ content }: { content: Content }) {
           </p>
 
           <div className="mt-8 flex justify-center">
-            <SpideyPhoto
-              src={profile.portrait ? `/api/media/${profile.portrait}` : "/spiderman.jpeg"}
+            <CatPhoto
+              src={profile.portrait ? `/api/media/${profile.portrait}` : "/cat.jpeg"}
             />
           </div>
         </section>

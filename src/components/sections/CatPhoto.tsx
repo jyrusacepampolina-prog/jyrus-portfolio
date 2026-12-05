@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import ClipReveal from "@/components/ClipReveal";
 
-export default function SpideyPhoto({ src }: { src: string }) {
+export default function CatPhoto({ src }: { src: string }) {
   const reduce = useReducedMotion();
 
   return (
@@ -16,7 +16,7 @@ export default function SpideyPhoto({ src }: { src: string }) {
         whileHover={
           reduce
             ? undefined
-            : { scale: 1.06, rotate: [0, 3, -3, 1.5, 0], transition: { duration: 0.65 } }
+            : { scale: 1.08, rotate: [0, 4, -4, 2, 0], transition: { duration: 0.6 } }
         }
         whileTap={reduce ? undefined : { scale: 0.97 }}
         className="group relative"
@@ -29,10 +29,10 @@ export default function SpideyPhoto({ src }: { src: string }) {
           <div className="card-sheen relative overflow-hidden rounded-md">
             <img
               src={src}
-              alt="Spider-Man in a Santa hat"
+              alt="Playful cat seeking attention"
               loading="lazy"
               className={`relative block w-52 rounded-md border border-[var(--surface-border)] sm:w-56 ${
-                reduce ? "" : "glow-pulse animate-wiggle"
+                reduce ? "" : "glow-pulse animate-wiggle-demand"
               }`}
             />
           </div>
