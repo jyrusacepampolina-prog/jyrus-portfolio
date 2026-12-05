@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 const INTERACTIVE = "a, button, [role='button'], input, textarea, select, [data-cursor]";
@@ -10,6 +10,7 @@ export default function CursorGlow() {
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [hoverKind, setHoverKind] = useState<"none" | "link" | "media">("none");
+  const lastKind = useRef<"none" | "link" | "media">("none");
 
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
@@ -28,18 +29,34 @@ export default function CursorGlow() {
       rawX.set(event.clientX);
       rawY.set(event.clientY);
       setVisible(true);
+      // Only classify the target when the hover kind actually changes —
+      // this avoids per-event closest() scans and redundant re-renders.
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest(INTERACTIVE)) setHoverKind("link");
-      else if (target?.closest(MEDIA)) setHoverKind("media");
-      else setHoverKind("none");
+      const kind = target?.closest(INTERACTIVE)
+        ? "link"
+        : target?.closest(MEDIA)
+          ? "media"
+          : "none";
+      if (kind !== lastKind.current) {
+        lastKind.current = kind;
+        setHoverKind(kind);
+      }
+    };
+    // Moving into an iframe (PDF viewer, embedded documents) stops mousemove
+    // events from reaching the page — fade the custom cursor out instead of
+    // letting it freeze mid-screen. Any mousemove over the page fades it back.
+    const onOut = (event: MouseEvent) => {
+      if (!event.relatedTarget) setVisible(false);
     };
     const onLeave = () => setVisible(false);
 
     document.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseout", onOut, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     return () => {
       document.removeEventListener("mousemove", onMove);
-      document.documentElement.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseout", onOut);
+      document.removeEventListener("mouseleave", onLeave);
     };
   }, [rawX, rawY, reduce]);
 

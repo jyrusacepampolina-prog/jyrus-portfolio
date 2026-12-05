@@ -154,6 +154,10 @@ export default function FluidField({
 
   if (reduce) return null;
 
+  // Smaller blur radius on phones — same liquid atmosphere, far less GPU work.
+  const isSmall =
+    typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
+
   return (
     <canvas
       ref={canvasRef}
@@ -161,7 +165,7 @@ export default function FluidField({
       className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
       style={{
         opacity,
-        filter: "blur(52px) saturate(1.15)",
+        filter: `blur(${isSmall ? 34 : 52}px) saturate(1.15)`,
         transform: "scale(1.12)",
       }}
     />

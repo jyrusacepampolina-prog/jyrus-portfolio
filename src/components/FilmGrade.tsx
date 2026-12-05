@@ -23,7 +23,10 @@ import {
  */
 export default function FilmGrade() {
   const reduce = useReducedMotion();
-  const [ramping, setRamping] = useState(false);
+  // Mount the speed layers once, on the first fast scroll — after that they
+  // stay mounted and simply fade to opacity 0 at rest. Mounting/unmounting
+  // full-screen layers mid-scroll causes visible freezes on weaker GPUs.
+  const [engaged, setEngaged] = useState(false);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const speed = useSpring(useTransform(velocity, (v) => Math.min(Math.abs(v) / 2400, 1)), {
@@ -32,7 +35,7 @@ export default function FilmGrade() {
   });
 
   useMotionValueEvent(speed, "change", (v) => {
-    setRamping(v > 0.035);
+    if (!engaged && v > 0.035) setEngaged(true);
   });
 
   if (reduce) return <div aria-hidden="true" className="film-grade" />;
@@ -40,7 +43,7 @@ export default function FilmGrade() {
   return (
     <>
       <div aria-hidden="true" className="film-grade" />
-      {ramping ? <SpeedLayers speed={speed} /> : null}
+      {engaged ? <SpeedLayers speed={speed} /> : null}
     </>
   );
 }

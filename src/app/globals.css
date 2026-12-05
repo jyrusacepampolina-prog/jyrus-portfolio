@@ -877,6 +877,15 @@ body,
   will-change: transform, opacity;
 }
 
+/* Phones: same light-leak atmosphere at a fraction of the GPU cost */
+@media (max-width: 768px) {
+  .leak {
+    width: 38vmax;
+    height: 38vmax;
+    filter: blur(30px);
+  }
+}
+
 .leak-a {
   left: -22vmax;
   top: -24vmax;

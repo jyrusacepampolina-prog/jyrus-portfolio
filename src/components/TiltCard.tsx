@@ -14,6 +14,7 @@ export default function TiltCard({
   maxTilt?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const reduce = useReducedMotion();
   const [glow, setGlow] = useState(false);
 
@@ -27,7 +28,8 @@ export default function TiltCard({
   const onMove = (event: React.MouseEvent) => {
     const el = ref.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
+    // Cached on enter — avoids a forced layout read on every mousemove.
+    const rect = rectRef.current ?? el.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width;
     const py = (event.clientY - rect.top) / rect.height;
     ry.set((px - 0.5) * maxTilt * 2);
@@ -39,6 +41,7 @@ export default function TiltCard({
   const reset = () => {
     rx.set(0);
     ry.set(0);
+    rectRef.current = null;
     setGlow(false);
   };
 
@@ -49,7 +52,10 @@ export default function TiltCard({
         className={`tilt-card relative ${glow ? "is-glowing" : ""} ${className ?? ""}`}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d", willChange: "transform" }}
         onMouseMove={onMove}
-        onMouseEnter={() => setGlow(true)}
+        onMouseEnter={() => {
+          rectRef.current = ref.current?.getBoundingClientRect() ?? null;
+          setGlow(true);
+        }}
         onMouseLeave={reset}
       >
         {children}
