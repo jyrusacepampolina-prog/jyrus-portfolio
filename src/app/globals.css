@@ -779,6 +779,49 @@ body,
   animation: chroma-drift 9s ease-in-out infinite;
 }
 
+.film-grade {
+  position: fixed;
+  inset: 0;
+  z-index: 235;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 135% 105% at 50% 50%, transparent 55%, rgba(23, 17, 13, 0.3) 100%),
+    linear-gradient(
+      180deg,
+      rgba(23, 17, 13, 0.13),
+      transparent 10%,
+      transparent 90%,
+      rgba(23, 17, 13, 0.13)
+    );
+}
+
+.film-grade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(212, 184, 126, 0.06),
+    transparent 42%,
+    rgba(52, 76, 61, 0.06) 78%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.curtain-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 184, 126, 0.95),
+    transparent
+  );
+  box-shadow: 0 0 22px rgba(212, 184, 126, 0.75);
+}
+
 .halo {
   position: absolute;
   border-radius: 9999px;

@@ -49,6 +49,13 @@ export default function SectionCurtain({
           viewport={{ once: true, margin: "-12%" }}
           transition={{ duration: 0.9, delay: 0.18, ease: EASE }}
         />
+        <motion.span
+          className="curtain-edge"
+          initial={{ top: "100%" }}
+          whileInView={{ top: "0%" }}
+          viewport={{ once: true, margin: "-12%" }}
+          transition={{ duration: 0.9, delay: 0.18, ease: EASE }}
+        />
       </div>
     );
   }
@@ -64,6 +71,16 @@ export default function SectionCurtain({
       whileInView={{ clipPath: to }}
       viewport={{ once: true, margin: "-12%" }}
       transition={{ duration: 1, ease: EASE }}
-    />
+    >
+      {variant === "wipe" ? (
+        <motion.span
+          className="curtain-edge"
+          initial={{ top: "100%" }}
+          whileInView={{ top: "0%" }}
+          viewport={{ once: true, margin: "-12%" }}
+          transition={{ duration: 1, ease: EASE }}
+        />
+      ) : null}
+    </motion.div>
   );
 }
